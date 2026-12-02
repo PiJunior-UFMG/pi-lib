@@ -1,0 +1,3146 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentação técnica e guias da Pi Júnior">
+      
+      
+        <meta name="author" content="Diretoria de Projetos">
+      
+      
+      
+        <link rel="prev" href="../devtools/">
+      
+      
+        <link rel="next" href="../docs/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Ambientes virtuais Python e uv - pi-lib</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ambientes-virtuais-python-e-uv" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="pi-lib" class="md-header__button md-logo" aria-label="pi-lib" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            pi-lib
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ambientes virtuais Python e uv
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Mudar para o modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Mudar para o modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../git-github/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Ferramentas
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../poc/piimportadora/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Projetos Conceito
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="pi-lib" class="md-nav__button md-logo" aria-label="pi-lib" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    pi-lib
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ferramentas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ferramentas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versionamento e colaboração
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Versionamento e colaboração
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git e GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contêineres e deploy
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contêineres e deploy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dockerhub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Hub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desenvolvimento e depuração
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Desenvolvimento e depuração
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terminal-bash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminal Bash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chrome DevTools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambientes e dependências
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ambientes e dependências
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambientes virtuais Python e uv
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambientes virtuais Python e uv
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introducao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introdução
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-fundamentos-dos-ambientes-virtuais-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Fundamentos dos Ambientes Virtuais Python
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Fundamentos dos Ambientes Virtuais Python">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-o-que-sao-dependencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. O que são dependências?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-o-problema-do-compartilhamento-de-dependencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. O problema do compartilhamento de dependências
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-o-que-sao-ambientes-virtuais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. O que são ambientes virtuais?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-como-funciona-a-pasta-venv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Como funciona a pasta .venv?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-isolamento-e-versoes-do-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Isolamento e versões do Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-instalacao-e-importacao-de-bibliotecas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Instalação e Importação de Bibliotecas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Instalação e Importação de Bibliotecas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-o-que-e-o-pypi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. O que é o PyPI?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-como-funciona-a-instalacao-de-uma-biblioteca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Como funciona a instalação de uma biblioteca?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-diferenca-entre-instalar-e-importar-uma-biblioteca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Diferença entre instalar e importar uma biblioteca
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-nome-do-pacote-e-nome-de-importacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Nome do pacote e nome de importação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-gerenciamento-de-dependencias-e-versoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Gerenciamento de dependências e versões
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-organizacao-de-projetos-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Organização de Projetos Python
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Organização de Projetos Python">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-estrutura-recomendada-de-diretorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Estrutura recomendada de diretórios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-por-que-nao-devemos-versionar-a-pasta-venv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Por que não devemos versionar a pasta .venv?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-configurando-o-gitignore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Configurando o .gitignore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-o-que-deve-ser-enviado-ao-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. O que deve ser enviado ao GitHub?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-reproduzindo-o-ambiente-em-outra-maquina" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5. Reproduzindo o ambiente em outra máquina
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-conhecendo-o-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Conhecendo o uv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Conhecendo o uv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-o-que-e-o-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. O que é o uv?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-como-o-uv-se-relaciona-com-outras-ferramentas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Como o uv se relaciona com outras ferramentas?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-instalacao-do-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Instalação do uv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Instalação do uv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-instalacao-no-linux-e-macos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Instalação no Linux e macOS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-instalacao-no-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Instalação no Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-verificando-a-instalacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. Verificando a instalação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-criando-e-gerenciando-um-projeto-com-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Criando e Gerenciando um Projeto com uv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Criando e Gerenciando um Projeto com uv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-criando-um-projeto-com-uv-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Criando um projeto com uv init
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-adicionando-dependencias-com-uv-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Adicionando dependências com uv add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-removendo-dependencias-com-uv-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Removendo dependências com uv remove
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-sincronizando-o-ambiente-com-uv-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Sincronizando o ambiente com uv sync
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-executando-comandos-com-uv-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. Executando comandos com uv run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-resumo-dos-principais-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6. Resumo dos principais comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#77-fluxo-de-trabalho-recomendado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7. Fluxo de trabalho recomendado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-arquivos-de-configuracao-e-gerenciamento-do-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Arquivos de Configuração e Gerenciamento do uv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Arquivos de Configuração e Gerenciamento do uv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-o-arquivo-pyprojecttoml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. O arquivo pyproject.toml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-o-arquivo-uvlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. O arquivo uv.lock
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2. O arquivo uv.lock">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#por-que-versionar-o-uvlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por que versionar o uv.lock?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-o-arquivo-python-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. O arquivo .python-version
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-como-os-tres-arquivos-trabalham-juntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. Como os três arquivos trabalham juntos?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-boas-praticas-para-projetos-da-pi-junior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5. Boas práticas para projetos da Pi Júnior
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-referencias-principais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Referências Principais
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentação
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentação
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MkDocs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inteligência artificial
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inteligência artificial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentes-skills-llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engenharia de contexto, skills e agentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projetos Conceito
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projetos Conceito
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../poc/piimportadora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chatbots - Pi Importadora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../poc/ifood-scraping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extração iFood e Mitmproxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introducao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introdução
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-fundamentos-dos-ambientes-virtuais-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Fundamentos dos Ambientes Virtuais Python
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Fundamentos dos Ambientes Virtuais Python">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-o-que-sao-dependencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. O que são dependências?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-o-problema-do-compartilhamento-de-dependencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. O problema do compartilhamento de dependências
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-o-que-sao-ambientes-virtuais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. O que são ambientes virtuais?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-como-funciona-a-pasta-venv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Como funciona a pasta .venv?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-isolamento-e-versoes-do-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Isolamento e versões do Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-instalacao-e-importacao-de-bibliotecas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Instalação e Importação de Bibliotecas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Instalação e Importação de Bibliotecas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-o-que-e-o-pypi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. O que é o PyPI?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-como-funciona-a-instalacao-de-uma-biblioteca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Como funciona a instalação de uma biblioteca?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-diferenca-entre-instalar-e-importar-uma-biblioteca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Diferença entre instalar e importar uma biblioteca
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-nome-do-pacote-e-nome-de-importacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Nome do pacote e nome de importação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-gerenciamento-de-dependencias-e-versoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Gerenciamento de dependências e versões
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-organizacao-de-projetos-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Organização de Projetos Python
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Organização de Projetos Python">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-estrutura-recomendada-de-diretorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Estrutura recomendada de diretórios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-por-que-nao-devemos-versionar-a-pasta-venv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Por que não devemos versionar a pasta .venv?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-configurando-o-gitignore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Configurando o .gitignore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-o-que-deve-ser-enviado-ao-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. O que deve ser enviado ao GitHub?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-reproduzindo-o-ambiente-em-outra-maquina" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5. Reproduzindo o ambiente em outra máquina
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-conhecendo-o-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Conhecendo o uv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Conhecendo o uv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-o-que-e-o-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. O que é o uv?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-como-o-uv-se-relaciona-com-outras-ferramentas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Como o uv se relaciona com outras ferramentas?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-instalacao-do-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Instalação do uv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Instalação do uv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-instalacao-no-linux-e-macos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Instalação no Linux e macOS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-instalacao-no-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Instalação no Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-verificando-a-instalacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. Verificando a instalação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-criando-e-gerenciando-um-projeto-com-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Criando e Gerenciando um Projeto com uv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Criando e Gerenciando um Projeto com uv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-criando-um-projeto-com-uv-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Criando um projeto com uv init
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-adicionando-dependencias-com-uv-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Adicionando dependências com uv add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-removendo-dependencias-com-uv-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Removendo dependências com uv remove
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-sincronizando-o-ambiente-com-uv-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Sincronizando o ambiente com uv sync
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-executando-comandos-com-uv-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. Executando comandos com uv run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-resumo-dos-principais-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6. Resumo dos principais comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#77-fluxo-de-trabalho-recomendado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7. Fluxo de trabalho recomendado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-arquivos-de-configuracao-e-gerenciamento-do-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Arquivos de Configuração e Gerenciamento do uv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Arquivos de Configuração e Gerenciamento do uv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-o-arquivo-pyprojecttoml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. O arquivo pyproject.toml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-o-arquivo-uvlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. O arquivo uv.lock
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2. O arquivo uv.lock">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#por-que-versionar-o-uvlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por que versionar o uv.lock?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-o-arquivo-python-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. O arquivo .python-version
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-como-os-tres-arquivos-trabalham-juntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. Como os três arquivos trabalham juntos?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-boas-praticas-para-projetos-da-pi-junior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5. Boas práticas para projetos da Pi Júnior
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-referencias-principais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Referências Principais
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ambientes-virtuais-python-e-uv">Ambientes Virtuais Python e uv<a class="headerlink" href="#ambientes-virtuais-python-e-uv" title="Permanent link">&para;</a></h1>
+<h2 id="1-introducao">1. Introdução<a class="headerlink" href="#1-introducao" title="Permanent link">&para;</a></h2>
+<p>O Python é uma linguagem de programação amplamente utilizada no desenvolvimento de aplicações, automação de tarefas, análise de dados e inteligência artificial. Durante o desenvolvimento de projetos, é comum utilizar bibliotecas externas que oferecem funcionalidades adicionais, evitando a necessidade de implementar tudo do zero.</p>
+<p>Entretanto, à medida que diferentes projetos são desenvolvidos, surge um problema: cada projeto pode depender de bibliotecas diferentes ou até mesmo de versões distintas de uma mesma biblioteca. Sem um mecanismo de isolamento, essas dependências podem entrar em conflito, comprometendo o funcionamento das aplicações.</p>
+<p>Para resolver esse problema, o Python utiliza ambientes virtuais (<em>virtual environments</em>), que permitem separar as dependências de cada projeto.</p>
+<p>A Pi Júnior adota o <strong>uv</strong> como ferramenta padrão para gerenciamento de projetos, ambientes virtuais e dependências Python. O objetivo deste guia é apresentar os conceitos necessários para compreender esse funcionamento e ensinar a utilizar o uv no desenvolvimento de projetos da empresa.</p>
+<h2 id="2-fundamentos-dos-ambientes-virtuais-python">2. Fundamentos dos Ambientes Virtuais Python<a class="headerlink" href="#2-fundamentos-dos-ambientes-virtuais-python" title="Permanent link">&para;</a></h2>
+<h3 id="21-o-que-sao-dependencias">2.1. O que são dependências?<a class="headerlink" href="#21-o-que-sao-dependencias" title="Permanent link">&para;</a></h3>
+<p>Uma dependência é uma biblioteca ou pacote externo que um projeto utiliza para executar determinada funcionalidade.</p>
+<p>Por exemplo, considere um projeto Python que precisa realizar operações com tabelas e dados. Em vez de implementar todas essas operações manualmente, o desenvolvedor pode utilizar a biblioteca <code>pandas</code>, que oferece ferramentas para manipulação e análise de dados.</p>
+<p>Outros exemplos de bibliotecas bastante utilizadas são:</p>
+<ul>
+<li><code>numpy</code>: operações matemáticas e computação numérica.</li>
+<li><code>requests</code>: realização de requisições HTTP.</li>
+<li><code>matplotlib</code>: criação de gráficos e visualizações.</li>
+<li><code>flask</code>: desenvolvimento de aplicações web.</li>
+</ul>
+<p>Essas bibliotecas precisam ser instaladas no ambiente Python para que possam ser utilizadas no código por meio do comando <code>import</code>.</p>
+<h3 id="22-o-problema-do-compartilhamento-de-dependencias">2.2. O problema do compartilhamento de dependências<a class="headerlink" href="#22-o-problema-do-compartilhamento-de-dependencias" title="Permanent link">&para;</a></h3>
+<p>Imagine que um desenvolvedor esteja trabalhando simultaneamente em dois projetos:</p>
+<ul>
+<li><strong>Projeto A:</strong> utiliza a versão 1.x de determinada biblioteca.</li>
+<li><strong>Projeto B:</strong> precisa da versão 2.x da mesma biblioteca.</li>
+</ul>
+<p>Se as duas versões forem instaladas diretamente no ambiente global do Python, uma instalação poderá substituir a outra. Isso pode fazer com que um dos projetos deixe de funcionar corretamente.</p>
+<p>Esse problema acontece porque, sem isolamento, diferentes projetos podem compartilhar o mesmo conjunto de bibliotecas instaladas.</p>
+<p>Além disso, instalar todas as dependências globalmente pode gerar outros problemas:</p>
+<ul>
+<li>Conflitos entre versões de bibliotecas.</li>
+<li>Dificuldade para reproduzir o ambiente de desenvolvimento em outra máquina.</li>
+<li>Acúmulo de pacotes que não são utilizados por todos os projetos.</li>
+<li>Alterações em dependências que podem afetar aplicações que já estavam funcionando.</li>
+</ul>
+<h3 id="23-o-que-sao-ambientes-virtuais">2.3. O que são ambientes virtuais?<a class="headerlink" href="#23-o-que-sao-ambientes-virtuais" title="Permanent link">&para;</a></h3>
+<p>Um ambiente virtual é uma estrutura isolada que mantém suas próprias bibliotecas, pacotes e executáveis Python, separando as dependências de um projeto das dependências de outros projetos e da instalação global do Python.</p>
+<p>Na prática, cada projeto pode possuir seu próprio ambiente virtual, permitindo utilizar versões específicas de bibliotecas sem interferir nos demais.</p>
+<p>Por exemplo:</p>
+<ul>
+<li>Projeto A possui um ambiente virtual com <code>pandas</code> na versão 1.x.</li>
+<li>Projeto B possui outro ambiente virtual com <code>pandas</code> na versão 2.x.</li>
+</ul>
+<p>Mesmo utilizando a mesma máquina, os dois projetos conseguem manter suas dependências separadas.</p>
+<p><strong>Representação da estrutura:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>computador/
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>│
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── projeto-a/
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── .venv/
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   │   └── bibliotecas do projeto A
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   └── main.py
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>└── projeto-b/
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    ├── .venv/
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    │   └── bibliotecas do projeto B
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    └── main.py
+</code></pre></div>
+<p>Cada diretório <code>.venv</code> representa um ambiente virtual independente.</p>
+<h3 id="24-como-funciona-a-pasta-venv">2.4. Como funciona a pasta <code>.venv</code>?<a class="headerlink" href="#24-como-funciona-a-pasta-venv" title="Permanent link">&para;</a></h3>
+<p>Por convenção, ambientes virtuais Python são frequentemente armazenados em diretórios chamados <code>.venv</code>, localizados na raiz do projeto.</p>
+<p>Esse diretório contém os arquivos necessários para executar o Python naquele ambiente e armazenar suas dependências.</p>
+<p>Sua estrutura interna varia conforme o sistema operacional. Em sistemas Linux e macOS, é comum encontrar:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>├── bin/
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>│   ├── python
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>│   ├── pip
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>│   └── activate
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>├── lib/
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>│   └── pythonX.Y/
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>│       └── site-packages/
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>└── pyvenv.cfg
+</code></pre></div>
+<p>No Windows, os executáveis e scripts ficam normalmente em <code>Scripts/</code>, em vez de <code>bin/</code>.</p>
+<p>Os principais componentes são:</p>
+<ul>
+<li><strong>bin/ ou Scripts/:</strong> contém os executáveis e scripts utilizados pelo ambiente, incluindo o interpretador Python e o script de ativação.</li>
+<li><strong>lib/:</strong> armazena as bibliotecas instaladas no ambiente, geralmente dentro de <code>site-packages/</code>.</li>
+<li><strong>pyvenv.cfg:</strong> arquivo de configuração que registra informações sobre o ambiente virtual e a instalação base do Python utilizada para criá-lo.</li>
+</ul>
+<p>O interpretador presente no ambiente virtual está associado a uma instalação base do Python. Dependendo do sistema operacional, ele pode ser copiado ou vinculado à instalação original. As bibliotecas instaladas, entretanto, ficam isoladas no ambiente.</p>
+<p><strong>Importante:</strong> o diretório <code>.venv</code> não deve ser enviado ao Git. Ele contém arquivos específicos da máquina e pode ser recriado a partir das informações de dependências do projeto.</p>
+<h3 id="25-isolamento-e-versoes-do-python">2.5. Isolamento e versões do Python<a class="headerlink" href="#25-isolamento-e-versoes-do-python" title="Permanent link">&para;</a></h3>
+<p>Além das versões das bibliotecas, projetos diferentes também podem exigir versões distintas do próprio Python.</p>
+<p>Por exemplo:</p>
+<ul>
+<li>Projeto A utiliza Python 3.10.</li>
+<li>Projeto B utiliza Python 3.12.</li>
+</ul>
+<p>Os ambientes virtuais permitem associar cada projeto a uma instalação específica do interpretador Python, mantendo suas dependências separadas.</p>
+<p>É importante compreender que o ambiente virtual não instala necessariamente uma versão completamente independente do Python: ele utiliza um interpretador base disponível no sistema ou instalado por uma ferramenta de gerenciamento.</p>
+<p>No caso do uv, é possível instalar e selecionar versões do Python para cada projeto, facilitando esse gerenciamento.</p>
+<p>Essa separação permite que diferentes projetos sejam desenvolvidos na mesma máquina sem exigir que todos utilizem as mesmas versões de Python e de suas bibliotecas.</p>
+<h2 id="3-instalacao-e-importacao-de-bibliotecas">3. Instalação e Importação de Bibliotecas<a class="headerlink" href="#3-instalacao-e-importacao-de-bibliotecas" title="Permanent link">&para;</a></h2>
+<h3 id="31-o-que-e-o-pypi">3.1. O que é o PyPI?<a class="headerlink" href="#31-o-que-e-o-pypi" title="Permanent link">&para;</a></h3>
+<p>O <strong>Python Package Index (PyPI)</strong> é o repositório público oficial de pacotes Python. Ele permite que desenvolvedores publiquem e compartilhem bibliotecas para que outras pessoas possam utilizá-las em seus projetos.</p>
+<p>Quando um desenvolvedor precisa utilizar uma biblioteca externa, normalmente pode buscá-la no PyPI e instalá-la por meio de um gerenciador de pacotes.</p>
+<p>O endereço oficial é: https://pypi.org/</p>
+<p>Cada projeto publicado no PyPI possui uma página com informações como:</p>
+<ul>
+<li>Nome do pacote.</li>
+<li>Versões disponíveis.</li>
+<li>Descrição e funcionalidades.</li>
+<li>Instruções de instalação.</li>
+<li>Dependências necessárias.</li>
+<li>Informações sobre os desenvolvedores.</li>
+</ul>
+<p>Por exemplo, ao pesquisar por <code>requests</code>, encontramos uma biblioteca que facilita a realização de requisições HTTP em Python.</p>
+<h3 id="32-como-funciona-a-instalacao-de-uma-biblioteca">3.2. Como funciona a instalação de uma biblioteca?<a class="headerlink" href="#32-como-funciona-a-instalacao-de-uma-biblioteca" title="Permanent link">&para;</a></h3>
+<p>Tradicionalmente, o Python utiliza o <code>pip</code> como gerenciador de pacotes. Ele permite buscar, baixar e instalar bibliotecas disponíveis no PyPI.</p>
+<p>Por exemplo, para instalar a biblioteca <code>requests</code>, podemos executar:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>requests
+</code></pre></div>
+<p>O processo acontece da seguinte maneira:</p>
+<ol>
+<li>O gerenciador de pacotes recebe o nome da biblioteca solicitada.</li>
+<li>Consulta o índice de pacotes configurado, normalmente o PyPI.</li>
+<li>Identifica uma versão compatível com os requisitos informados.</li>
+<li>Baixa o pacote e suas dependências necessárias.</li>
+<li>Instala os arquivos no ambiente Python selecionado.</li>
+</ol>
+<p>É importante observar que uma biblioteca pode depender de outras bibliotecas para funcionar. Essas dependências também precisam ser instaladas, formando uma árvore de dependências.</p>
+<p>Por exemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>meu-projeto
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>│
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>└── requests
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    ├── certifi
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    ├── charset-normalizer
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    ├── idna
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    └── urllib3
+</code></pre></div>
+<p>Nesse exemplo, ao instalar <code>requests</code>, o gerenciador também instala os pacotes necessários para seu funcionamento.</p>
+<p><strong>Atenção:</strong> a instalação deve ocorrer no ambiente virtual correspondente ao projeto. Dessa forma, as bibliotecas não são adicionadas indiscriminadamente à instalação global do Python.</p>
+<h3 id="33-diferenca-entre-instalar-e-importar-uma-biblioteca">3.3. Diferença entre instalar e importar uma biblioteca<a class="headerlink" href="#33-diferenca-entre-instalar-e-importar-uma-biblioteca" title="Permanent link">&para;</a></h3>
+<p>Instalar e importar são operações diferentes, embora estejam relacionadas.</p>
+<ul>
+<li><strong>Instalar:</strong> disponibiliza os arquivos da biblioteca no ambiente Python.</li>
+<li><strong>Importar:</strong> permite utilizar as funcionalidades dessa biblioteca dentro de um programa.</li>
+</ul>
+<p>Depois de instalar <code>requests</code>, por exemplo, podemos utilizá-la no código:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">resposta</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"https://example.com"</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">resposta</span><span class="o">.</span><span class="n">status_code</span><span class="p">)</span>
+</code></pre></div>
+<p>O comando <code>import requests</code> não instala a biblioteca. Ele apenas solicita ao interpretador Python que carregue o módulo para utilização no programa.</p>
+<p>Se a biblioteca não estiver instalada no ambiente utilizado, o Python poderá apresentar um erro como:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ModuleNotFoundError: No module named 'requests'
+</code></pre></div>
+<p>Esse erro indica que o interpretador não encontrou o módulo solicitado nos caminhos de importação disponíveis.</p>
+<h3 id="34-nome-do-pacote-e-nome-de-importacao">3.4. Nome do pacote e nome de importação<a class="headerlink" href="#34-nome-do-pacote-e-nome-de-importacao" title="Permanent link">&para;</a></h3>
+<p>Nem sempre o nome utilizado para instalar uma biblioteca é igual ao nome utilizado no código Python.</p>
+<p>Por exemplo:</p>
+<table>
+<thead>
+<tr>
+<th>Pacote instalado</th>
+<th>Importação no código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requests</code></td>
+<td><code>import requests</code></td>
+</tr>
+<tr>
+<td><code>beautifulsoup4</code></td>
+<td><code>from bs4 import BeautifulSoup</code></td>
+</tr>
+<tr>
+<td><code>Pillow</code></td>
+<td><code>from PIL import Image</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isso acontece porque o nome de distribuição do pacote e o nome do módulo ou pacote de importação são conceitos diferentes.</p>
+<p>Por isso, ao utilizar uma biblioteca pela primeira vez, é importante consultar sua documentação para verificar a forma correta de importação.</p>
+<h3 id="35-gerenciamento-de-dependencias-e-versoes">3.5. Gerenciamento de dependências e versões<a class="headerlink" href="#35-gerenciamento-de-dependencias-e-versoes" title="Permanent link">&para;</a></h3>
+<p>Além de instalar bibliotecas, é necessário controlar quais dependências cada projeto utiliza e quais versões são compatíveis.</p>
+<p>Considere um projeto que utiliza:</p>
+<ul>
+<li><code>requests</code> na versão 2.x.</li>
+<li><code>pandas</code> na versão 2.x.</li>
+<li><code>numpy</code> na versão 1.x.</li>
+</ul>
+<p>Essas informações precisam ser registradas para que outros desenvolvedores consigam reproduzir o ambiente.</p>
+<p>Sem esse controle, uma instalação futura pode selecionar versões diferentes das utilizadas originalmente, causando incompatibilidades ou alterações no comportamento da aplicação.</p>
+<p>É nesse contexto que ferramentas como o <code>uv</code> são importantes: elas permitem declarar, resolver, registrar e sincronizar as dependências de um projeto.</p>
+<h2 id="4-organizacao-de-projetos-python">4. Organização de Projetos Python<a class="headerlink" href="#4-organizacao-de-projetos-python" title="Permanent link">&para;</a></h2>
+<h3 id="41-estrutura-recomendada-de-diretorios">4.1. Estrutura recomendada de diretórios<a class="headerlink" href="#41-estrutura-recomendada-de-diretorios" title="Permanent link">&para;</a></h3>
+<p>Um projeto Python deve possuir uma estrutura organizada, separando o código-fonte, os testes, a documentação e os arquivos de configuração.</p>
+<p>Uma estrutura possível para projetos da Pi Júnior é:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>meu-projeto/
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>│
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>├── .venv/
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>│
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>├── src/
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>│   └── meu_projeto/
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>│       ├── __init__.py
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>│       └── main.py
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>│
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>├── tests/
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>│   └── test_main.py
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>│
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>├── .gitignore
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>├── .python-version
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>├── pyproject.toml
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>├── uv.lock
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>└── README.md
+</code></pre></div>
+<p>Os principais elementos são:</p>
+<ul>
+<li><strong>src/:</strong> diretório que concentra o código-fonte do projeto.</li>
+<li><strong>meu_projeto/:</strong> pacote Python que contém os módulos da aplicação.</li>
+<li><strong>tests/:</strong> diretório destinado aos testes automatizados.</li>
+<li><strong>.venv/:</strong> ambiente virtual utilizado pelo projeto.</li>
+<li><strong>.gitignore:</strong> arquivo que define quais arquivos e diretórios não devem ser acompanhados pelo Git.</li>
+<li><strong>.python-version:</strong> registra a versão padrão do Python utilizada pelo projeto.</li>
+<li><strong>pyproject.toml:</strong> contém os metadados, configurações e declarações de dependências do projeto.</li>
+<li><strong>uv.lock:</strong> registra as versões exatas das dependências resolvidas.</li>
+<li><strong>README.md:</strong> apresenta informações sobre o projeto, sua finalidade e instruções de utilização.</li>
+</ul>
+<p>Essa é uma estrutura de referência. Projetos menores ou scripts simples podem utilizar organizações mais enxutas.</p>
+<h3 id="42-por-que-nao-devemos-versionar-a-pasta-venv">4.2. Por que não devemos versionar a pasta <code>.venv</code>?<a class="headerlink" href="#42-por-que-nao-devemos-versionar-a-pasta-venv" title="Permanent link">&para;</a></h3>
+<p>O Git deve armazenar os arquivos necessários para compartilhar e manter o projeto, mas não precisa armazenar todas as bibliotecas instaladas na máquina de cada desenvolvedor.</p>
+<p>A pasta <code>.venv</code> não deve ser adicionada ao repositório porque:</p>
+<ul>
+<li>Pode ocupar bastante espaço devido à quantidade de bibliotecas instaladas.</li>
+<li>Contém executáveis e caminhos específicos do sistema operacional.</li>
+<li>Pode estar associada a uma instalação específica do Python na máquina.</li>
+<li>Pode ser recriada a partir das informações de dependências do projeto.</li>
+</ul>
+<p>Em vez de compartilhar a pasta <code>.venv</code>, compartilhamos os arquivos de configuração e controle de dependências.</p>
+<p>No fluxo com uv, os principais arquivos são <code>pyproject.toml</code> e <code>uv.lock</code>. Com eles, outro desenvolvedor pode recriar o ambiente utilizando <code>uv sync</code>.</p>
+<h3 id="43-configurando-o-gitignore">4.3. Configurando o <code>.gitignore</code><a class="headerlink" href="#43-configurando-o-gitignore" title="Permanent link">&para;</a></h3>
+<p>Para impedir que a pasta <code>.venv</code> seja enviada ao Git, devemos incluí-la no arquivo <code>.gitignore</code>, localizado na raiz do projeto.</p>
+<p>Exemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a># Ambientes virtuais Python
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>.venv/
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a># Arquivos de cache do Python
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>__pycache__/
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>*.py[cod]
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a># Arquivos de configuração de editores
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>.vscode/
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>.idea/
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a># Arquivos de ambiente e possíveis segredos
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>.env
+</code></pre></div>
+<p>O <code>.gitignore</code> informa ao Git quais arquivos e diretórios devem ser ignorados quando ainda não estão sendo acompanhados pelo controle de versão.</p>
+<p><strong>Importante:</strong> o <code>.gitignore</code> não remove automaticamente arquivos que já foram adicionados ao Git anteriormente. Caso a <code>.venv</code> já esteja sendo versionada, será necessário removê-la do índice do Git.</p>
+<h3 id="44-o-que-deve-ser-enviado-ao-github">4.4. O que deve ser enviado ao GitHub?<a class="headerlink" href="#44-o-que-deve-ser-enviado-ao-github" title="Permanent link">&para;</a></h3>
+<p>Em um projeto Python gerenciado pelo uv, devemos versionar os arquivos necessários para que os demais desenvolvedores compreendam e reproduzam o ambiente.</p>
+<table>
+<thead>
+<tr>
+<th>Arquivo ou diretório</th>
+<th>Versionar?</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/</code></td>
+<td>Sim</td>
+<td>Contém o código-fonte.</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>Sim</td>
+<td>Contém os testes do projeto.</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>Sim</td>
+<td>Documentação inicial.</td>
+</tr>
+<tr>
+<td><code>pyproject.toml</code></td>
+<td>Sim</td>
+<td>Declara dependências e configurações.</td>
+</tr>
+<tr>
+<td><code>uv.lock</code></td>
+<td>Sim</td>
+<td>Registra as versões resolvidas.</td>
+</tr>
+<tr>
+<td><code>.python-version</code></td>
+<td>Sim</td>
+<td>Indica a versão padrão do Python.</td>
+</tr>
+<tr>
+<td><code>.gitignore</code></td>
+<td>Sim</td>
+<td>Define arquivos ignorados pelo Git.</td>
+</tr>
+<tr>
+<td><code>.venv/</code></td>
+<td>Não</td>
+<td>Ambiente virtual recriável e específico da máquina.</td>
+</tr>
+<tr>
+<td><code>__pycache__/</code></td>
+<td>Não</td>
+<td>Arquivos de cache gerados pelo Python.</td>
+</tr>
+<tr>
+<td><code>.env</code></td>
+<td>Não</td>
+<td>Pode conter variáveis e informações sensíveis.</td>
+</tr>
+</tbody>
+</table>
+<p>Atenção: arquivos <code>.env</code> não devem ser compartilhados quando contêm senhas, tokens ou outras credenciais. Caso o projeto precise de variáveis de ambiente, podemos disponibilizar um arquivo de exemplo, como <code>.env.example</code>, sem valores secretos.</p>
+<h3 id="45-reproduzindo-o-ambiente-em-outra-maquina">4.5. Reproduzindo o ambiente em outra máquina<a class="headerlink" href="#45-reproduzindo-o-ambiente-em-outra-maquina" title="Permanent link">&para;</a></h3>
+<p>Imagine que uma pessoa da equipe acabou de clonar um repositório Python que utiliza uv.</p>
+<p>Ela não precisa receber a pasta <code>.venv</code> de quem desenvolveu o projeto. Basta ter o uv instalado e executar, na raiz do repositório:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>uv<span class="w"> </span>sync
+</code></pre></div>
+<p>O uv utiliza as informações declaradas no projeto e no arquivo de lock para instalar as dependências e preparar o ambiente virtual.</p>
+<p>Dessa forma, todos os integrantes da equipe podem trabalhar com as mesmas versões resolvidas de dependências, reduzindo problemas de incompatibilidade entre máquinas.</p>
+<p>Esse processo torna o desenvolvimento colaborativo mais previsível e facilita a manutenção dos projetos.</p>
+<h2 id="5-conhecendo-o-uv">5. Conhecendo o uv<a class="headerlink" href="#5-conhecendo-o-uv" title="Permanent link">&para;</a></h2>
+<h3 id="51-o-que-e-o-uv">5.1. O que é o uv?<a class="headerlink" href="#51-o-que-e-o-uv" title="Permanent link">&para;</a></h3>
+<p>O <strong>uv</strong> é uma ferramenta de gerenciamento de projetos e pacotes Python, desenvolvida pela Astral e escrita em Rust. Seu objetivo é reunir em uma única ferramenta diversas operações que tradicionalmente exigiriam programas diferentes.</p>
+<p>Com o uv, podemos:</p>
+<ul>
+<li>Instalar e gerenciar versões do Python.</li>
+<li>Criar e gerenciar ambientes virtuais.</li>
+<li>Instalar, adicionar e remover bibliotecas.</li>
+<li>Resolver conflitos entre dependências.</li>
+<li>Registrar versões de pacotes em arquivos de lock.</li>
+<li>Executar scripts e comandos dentro do ambiente do projeto.</li>
+</ul>
+<p>Uma das principais vantagens do uv é centralizar essas operações em uma interface simples, utilizando comandos como <code>uv init</code>, <code>uv add</code>, <code>uv remove</code>, <code>uv sync</code> e <code>uv run</code>.</p>
+<h3 id="52-como-o-uv-se-relaciona-com-outras-ferramentas">5.2. Como o uv se relaciona com outras ferramentas?<a class="headerlink" href="#52-como-o-uv-se-relaciona-com-outras-ferramentas" title="Permanent link">&para;</a></h3>
+<p>Antes do uv, era comum utilizar diferentes ferramentas para realizar tarefas relacionadas ao gerenciamento de projetos Python:</p>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Finalidade tradicional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pip</code></td>
+<td>Instalar pacotes Python.</td>
+</tr>
+<tr>
+<td><code>venv</code></td>
+<td>Criar ambientes virtuais.</td>
+</tr>
+<tr>
+<td><code>pyenv</code></td>
+<td>Gerenciar versões do Python.</td>
+</tr>
+<tr>
+<td><code>pip-tools</code></td>
+<td>Gerenciar e fixar versões de dependências.</td>
+</tr>
+<tr>
+<td><code>uv</code></td>
+<td>Reunir diversas dessas funcionalidades em uma única ferramenta.</td>
+</tr>
+</tbody>
+</table>
+<p>O uv não exige que o desenvolvedor abandone imediatamente todas as ferramentas anteriores. Ele também oferece uma interface compatível com operações comuns do pip, mas este guia utilizará principalmente o gerenciamento de projetos próprio do uv.</p>
+<h2 id="6-instalacao-do-uv">6. Instalação do uv<a class="headerlink" href="#6-instalacao-do-uv" title="Permanent link">&para;</a></h2>
+<h3 id="61-requisitos">6.1. Requisitos<a class="headerlink" href="#61-requisitos" title="Permanent link">&para;</a></h3>
+<p>O uv pode ser instalado em sistemas Linux, macOS e Windows.</p>
+<p>Uma característica importante é que o uv pode ser instalado sem que o Python esteja previamente instalado, pois os instaladores oficiais disponibilizam executáveis prontos para diferentes sistemas.</p>
+<p>Para utilizar os comandos de instalação apresentados a seguir, é necessário ter acesso à internet e a um terminal.</p>
+<h3 id="62-instalacao-no-linux-e-macos">6.2. Instalação no Linux e macOS<a class="headerlink" href="#62-instalacao-no-linux-e-macos" title="Permanent link">&para;</a></h3>
+<p>A instalação oficial pode ser realizada pelo terminal utilizando <code>curl</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>curl<span class="w"> </span>-LsSf<span class="w"> </span>https://astral.sh/uv/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+</code></pre></div>
+<p>Esse comando executa as seguintes operações:</p>
+<ol>
+<li><code>curl</code>: realiza uma requisição para baixar o instalador.</li>
+<li><code>-L</code>: permite acompanhar redirecionamentos.</li>
+<li><code>-s</code>: executa de forma silenciosa.</li>
+<li><code>-S</code>: apresenta mensagens de erro caso ocorram problemas.</li>
+<li><code>-f</code>: faz a requisição falhar diante de erros HTTP.</li>
+<li><code>| sh</code>: encaminha o conteúdo baixado para o interpretador de comandos <code>sh</code>, que executa o instalador.</li>
+</ol>
+<p>Caso o sistema não possua <code>curl</code>, também é possível utilizar <code>wget</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>wget<span class="w"> </span>-qO-<span class="w"> </span>https://astral.sh/uv/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+</code></pre></div>
+<p>Após a instalação, pode ser necessário abrir um novo terminal ou atualizar a sessão do shell para que o executável seja reconhecido pelo sistema.</p>
+<h3 id="63-instalacao-no-windows">6.3. Instalação no Windows<a class="headerlink" href="#63-instalacao-no-windows" title="Permanent link">&para;</a></h3>
+<p>No Windows, a instalação oficial pode ser realizada pelo PowerShell:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">powershell</span> <span class="n">-ExecutionPolicy</span> <span class="n">ByPass</span> <span class="n">-c</span> <span class="s2">"irm https://astral.sh/uv/install.ps1 | iex"</span>
+</code></pre></div>
+<p>Nesse comando:</p>
+<ul>
+<li><code>irm</code> é um alias de <code>Invoke-RestMethod</code>, utilizado para obter o conteúdo do instalador.</li>
+<li><code>iex</code> é um alias de <code>Invoke-Expression</code>, utilizado para executar o conteúdo recebido.</li>
+<li><code>-ExecutionPolicy ByPass</code> permite executar o script sem aplicar as restrições usuais da política de execução naquela chamada.</li>
+</ul>
+<p>É importante executar o comando em um terminal PowerShell, e não no Prompt de Comando tradicional (CMD).</p>
+<h3 id="64-verificando-a-instalacao">6.4. Verificando a instalação<a class="headerlink" href="#64-verificando-a-instalacao" title="Permanent link">&para;</a></h3>
+<p>Independentemente do sistema operacional, podemos verificar se o uv foi instalado corretamente executando:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>uv<span class="w"> </span>--version
+</code></pre></div>
+<p>O terminal deverá apresentar a versão instalada, por exemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>uv 0.x.x
+</code></pre></div>
+<p>O número exibido varia conforme a versão disponível no momento da instalação.</p>
+<p>Caso o terminal informe que o comando <code>uv</code> não foi encontrado, verifique se o diretório de instalação foi adicionado à variável de ambiente <code>PATH</code> e abra uma nova sessão do terminal.</p>
+<h2 id="7-criando-e-gerenciando-um-projeto-com-uv">7. Criando e Gerenciando um Projeto com uv<a class="headerlink" href="#7-criando-e-gerenciando-um-projeto-com-uv" title="Permanent link">&para;</a></h2>
+<p>Nesta seção, será apresentado um fluxo de trabalho completo utilizando o uv. O exemplo consiste na criação de um projeto Python, instalação de bibliotecas, execução de código e sincronização do ambiente.</p>
+<h3 id="71-criando-um-projeto-com-uv-init">7.1. Criando um projeto com <code>uv init</code><a class="headerlink" href="#71-criando-um-projeto-com-uv-init" title="Permanent link">&para;</a></h3>
+<p>O comando <code>uv init</code> inicializa um novo projeto Python.</p>
+<p>Para criar um projeto chamado <code>meu-projeto</code>, execute:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>uv<span class="w"> </span>init<span class="w"> </span>meu-projeto
+</code></pre></div>
+<p>Em seguida, entre no diretório:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nb">cd</span><span class="w"> </span>meu-projeto
+</code></pre></div>
+<p>O uv cria os arquivos iniciais necessários para a organização do projeto. A estrutura gerada pode variar conforme o tipo de projeto e as opções utilizadas, mas pode incluir:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>meu-projeto/
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>├── .git/
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>├── .gitignore
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>├── .python-version
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>├── pyproject.toml
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>├── README.md
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>└── src/
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    └── meu_projeto/
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>        └── __init__.py
+</code></pre></div>
+<p>O comando <code>uv init</code> prepara a estrutura inicial, mas não necessariamente cria imediatamente o ambiente virtual e o arquivo <code>uv.lock</code>. Esses elementos são gerados quando uma operação do projeto precisa deles, como <code>uv sync</code> ou <code>uv run</code>.</p>
+<h3 id="72-adicionando-dependencias-com-uv-add">7.2. Adicionando dependências com <code>uv add</code><a class="headerlink" href="#72-adicionando-dependencias-com-uv-add" title="Permanent link">&para;</a></h3>
+<p>Para adicionar uma biblioteca ao projeto, utilizamos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>uv<span class="w"> </span>add<span class="w"> </span>requests
+</code></pre></div>
+<p>Esse comando realiza três operações principais:</p>
+<ol>
+<li>Registra <code>requests</code> como dependência do projeto no arquivo <code>pyproject.toml</code>.</li>
+<li>Atualiza o arquivo <code>uv.lock</code> com as versões resolvidas das dependências.</li>
+<li>Sincroniza o ambiente virtual, instalando os pacotes necessários.</li>
+</ol>
+<p>Também é possível especificar uma versão ou restrição de versão:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"requests&gt;=2.31,&lt;3"</span>
+</code></pre></div>
+<p>Nesse exemplo, o projeto aceita versões a partir de 2.31, mas inferiores à versão 3.</p>
+<p>É importante utilizar aspas quando a restrição contém caracteres que podem ser interpretados pelo shell.</p>
+<p>Para adicionar mais de uma biblioteca, basta informar os pacotes no mesmo comando:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>uv<span class="w"> </span>add<span class="w"> </span>requests<span class="w"> </span>pandas<span class="w"> </span>numpy
+</code></pre></div>
+<h3 id="73-removendo-dependencias-com-uv-remove">7.3. Removendo dependências com <code>uv remove</code><a class="headerlink" href="#73-removendo-dependencias-com-uv-remove" title="Permanent link">&para;</a></h3>
+<p>Caso uma biblioteca deixe de ser necessária, podemos removê-la utilizando:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>uv<span class="w"> </span>remove<span class="w"> </span>requests
+</code></pre></div>
+<p>O comando remove a dependência da declaração do projeto, atualiza o arquivo <code>uv.lock</code> e sincroniza o ambiente virtual.</p>
+<p>Dessa forma, a biblioteca deixa de fazer parte das dependências declaradas pelo projeto.</p>
+<h3 id="74-sincronizando-o-ambiente-com-uv-sync">7.4. Sincronizando o ambiente com <code>uv sync</code><a class="headerlink" href="#74-sincronizando-o-ambiente-com-uv-sync" title="Permanent link">&para;</a></h3>
+<p>O comando <code>uv sync</code> garante que o ambiente virtual esteja de acordo com as dependências registradas no projeto e no arquivo de lock.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>uv<span class="w"> </span>sync
+</code></pre></div>
+<p>Caso a pasta <code>.venv</code> ainda não exista, o uv irá criá-la automaticamente.</p>
+<p>Em seguida, instalará as dependências necessárias para o projeto.</p>
+<p>Por padrão, a sincronização é exata: pacotes que não fazem parte do conjunto de dependências selecionado podem ser removidos do ambiente.</p>
+<p>Esse comando é especialmente útil quando:</p>
+<ul>
+<li>Um desenvolvedor acabou de clonar um repositório.</li>
+<li>As dependências foram modificadas.</li>
+<li>O ambiente virtual foi excluído.</li>
+<li>É necessário reconstruir o ambiente a partir dos arquivos do projeto.</li>
+</ul>
+<p>Por exemplo, depois de clonar um repositório que contém <code>pyproject.toml</code> e <code>uv.lock</code>, basta executar <code>uv sync</code> na raiz do projeto para preparar o ambiente.</p>
+<h3 id="75-executando-comandos-com-uv-run">7.5. Executando comandos com <code>uv run</code><a class="headerlink" href="#75-executando-comandos-com-uv-run" title="Permanent link">&para;</a></h3>
+<p>O comando <code>uv run</code> permite executar scripts e outros comandos dentro do ambiente do projeto.</p>
+<p>Para executar um arquivo Python:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>uv<span class="w"> </span>run<span class="w"> </span>main.py
+</code></pre></div>
+<p>Também podemos executar comandos diretamente:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>--version
+</code></pre></div>
+<p>Uma vantagem importante é que não precisamos ativar manualmente o ambiente virtual antes de executar o código.</p>
+<p>Antes da execução, o uv verifica se o arquivo de lock está atualizado em relação às dependências declaradas e se o ambiente está sincronizado. Quando necessário, realiza as atualizações antes de executar o comando.</p>
+<p>Assim, <code>uv run</code> reduz a possibilidade de executar um programa utilizando um ambiente desatualizado ou diferente daquele definido pelo projeto.</p>
+<h3 id="76-resumo-dos-principais-comandos">7.6. Resumo dos principais comandos<a class="headerlink" href="#76-resumo-dos-principais-comandos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uv init</code></td>
+<td>Inicializa um novo projeto Python.</td>
+</tr>
+<tr>
+<td><code>uv add pacote</code></td>
+<td>Adiciona uma dependência ao projeto.</td>
+</tr>
+<tr>
+<td><code>uv remove pacote</code></td>
+<td>Remove uma dependência do projeto.</td>
+</tr>
+<tr>
+<td><code>uv sync</code></td>
+<td>Sincroniza o ambiente com as dependências declaradas e o lockfile.</td>
+</tr>
+<tr>
+<td><code>uv run comando</code></td>
+<td>Executa um comando no ambiente do projeto.</td>
+</tr>
+<tr>
+<td><code>uv lock</code></td>
+<td>Atualiza ou cria o arquivo de lock.</td>
+</tr>
+<tr>
+<td><code>uv tree</code></td>
+<td>Exibe a árvore de dependências do projeto.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="77-fluxo-de-trabalho-recomendado">7.7. Fluxo de trabalho recomendado<a class="headerlink" href="#77-fluxo-de-trabalho-recomendado" title="Permanent link">&para;</a></h3>
+<p>O fluxo abaixo representa uma sequência comum de utilização do uv durante o desenvolvimento de um projeto:</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Criar projeto"] --&gt; B["uv init"]
+    B --&gt; C["Adicionar dependências"]
+    C --&gt; D["uv add pacote"]
+    D --&gt; E["Desenvolver o código"]
+    E --&gt; F["Executar com uv run"]
+    F --&gt; G{"Dependências mudaram?"}
+    G --&gt;|Sim| H["uv add / uv remove"]
+    H --&gt; E
+    G --&gt;|Não| I["Versionar código e arquivos de configuração"]
+    I --&gt; J["Outro desenvolvedor clona o projeto"]
+    J --&gt; K["uv sync"]
+    K --&gt; L["Ambiente reproduzido"]</code></pre>
+<p>O objetivo desse fluxo é garantir que o projeto tenha suas dependências declaradas e que o ambiente possa ser reconstruído em outras máquinas sem a necessidade de compartilhar a pasta <code>.venv</code>.</p>
+<h2 id="8-arquivos-de-configuracao-e-gerenciamento-do-uv">8. Arquivos de Configuração e Gerenciamento do uv<a class="headerlink" href="#8-arquivos-de-configuracao-e-gerenciamento-do-uv" title="Permanent link">&para;</a></h2>
+<p>O uv utiliza arquivos de configuração para registrar informações sobre o projeto, suas dependências e a versão do interpretador Python utilizada.</p>
+<p>Os três arquivos mais importantes nesse processo são:</p>
+<ul>
+<li><code>pyproject.toml</code></li>
+<li><code>uv.lock</code></li>
+<li><code>.python-version</code></li>
+</ul>
+<p>Eles possuem finalidades diferentes, mas trabalham em conjunto para permitir que o ambiente de desenvolvimento seja reproduzido em outras máquinas.</p>
+<h3 id="81-o-arquivo-pyprojecttoml">8.1. O arquivo <code>pyproject.toml</code><a class="headerlink" href="#81-o-arquivo-pyprojecttoml" title="Permanent link">&para;</a></h3>
+<p>O <code>pyproject.toml</code> é um arquivo padronizado utilizado para armazenar metadados e configurações de projetos Python.</p>
+<p>No contexto do uv, ele é utilizado principalmente para declarar informações como:</p>
+<ul>
+<li>Nome e versão do projeto.</li>
+<li>Descrição e autoria.</li>
+<li>Versões do Python compatíveis com o projeto.</li>
+<li>Dependências necessárias para executar a aplicação.</li>
+<li>Dependências utilizadas durante o desenvolvimento.</li>
+<li>Configurações de ferramentas utilizadas no projeto.</li>
+</ul>
+<p>Considere o seguinte exemplo simplificado:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">[project]</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"meu-projeto"</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Exemplo de projeto Python"</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="n">requires-python</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"&gt;=3.12"</span>
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="w">    </span><span class="s2">"requests&gt;=2.31"</span><span class="p">,</span>
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="w">    </span><span class="s2">"pandas&gt;=2.0"</span>
+<a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="p">]</span>
+<a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>
+<a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="k">[dependency-groups]</span>
+<a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a><span class="w">    </span><span class="s2">"pytest&gt;=8.0"</span>
+<a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a><span class="p">]</span>
+</code></pre></div>
+<p>Nesse exemplo:</p>
+<ul>
+<li><code>[project]</code>: reúne os metadados e as configurações principais do projeto.</li>
+<li><code>name</code>: define o nome do projeto.</li>
+<li><code>version</code>: indica sua versão.</li>
+<li><code>description</code>: apresenta uma breve descrição.</li>
+<li><code>requires-python</code>: determina quais versões do Python são compatíveis com o projeto.</li>
+<li><code>dependencies</code>: lista as bibliotecas necessárias para executar a aplicação.</li>
+<li><code>[dependency-groups]</code>: organiza dependências utilizadas em atividades específicas, como desenvolvimento e testes.</li>
+<li><code>dev</code>: representa um grupo de dependências de desenvolvimento. Nesse caso, o projeto utiliza <code>pytest</code> para executar testes automatizados.</li>
+</ul>
+<p>Uma diferença importante é que as dependências de desenvolvimento não precisam ser dependências da aplicação em produção.</p>
+<p>Por exemplo, <code>pytest</code> é necessário para executar testes, mas não necessariamente para executar a aplicação.</p>
+<p>Também podemos adicionar dependências de desenvolvimento pelo terminal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>uv<span class="w"> </span>add<span class="w"> </span>--dev<span class="w"> </span>pytest
+</code></pre></div>
+<p>O uv registra essa dependência no grupo de desenvolvimento do <code>pyproject.toml</code> e atualiza o arquivo de lock.</p>
+<p><strong>Importante:</strong> o <code>pyproject.toml</code> pode ser editado manualmente, mas é recomendável utilizar os comandos do uv para adicionar ou remover dependências, evitando inconsistências entre os arquivos do projeto.</p>
+<h3 id="82-o-arquivo-uvlock">8.2. O arquivo <code>uv.lock</code><a class="headerlink" href="#82-o-arquivo-uvlock" title="Permanent link">&para;</a></h3>
+<p>O <code>uv.lock</code> é o arquivo de lock do projeto. Sua função é registrar as versões exatas das dependências selecionadas durante a resolução.</p>
+<p>Para compreender sua importância, considere a seguinte situação:</p>
+<p>Um projeto declara que precisa da biblioteca <code>requests</code> em uma versão igual ou superior a 2.31.</p>
+<p>Essa declaração permite que diferentes versões compatíveis sejam selecionadas. Entretanto, se cada desenvolvedor instalar o projeto em momentos diferentes, poderá acabar utilizando versões distintas.</p>
+<p>O arquivo <code>uv.lock</code> resolve esse problema ao registrar as versões específicas selecionadas, incluindo as dependências transitivas.</p>
+<p>Por exemplo, uma parte simplificada de um arquivo de lock poderia conter:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="n">revision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="k">[[package]]</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"requests"</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2.32.3"</span>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">registry</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://pypi.org/simple"</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a>
+<a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a><span class="k">[[package]]</span>
+<a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"urllib3"</span>
+<a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2.2.3"</span>
+<a id="__codelineno-26-12" name="__codelineno-26-12" href="#__codelineno-26-12"></a><span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">registry</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://pypi.org/simple"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>O conteúdo real do arquivo é maior e possui informações adicionais, como dependências, hashes e condições de instalação.</p>
+<p>O arquivo é gerenciado pelo uv e não deve ser editado manualmente.</p>
+<h4 id="por-que-versionar-o-uvlock">Por que versionar o <code>uv.lock</code>?<a class="headerlink" href="#por-que-versionar-o-uvlock" title="Permanent link">&para;</a></h4>
+<p>O <code>uv.lock</code> deve ser enviado ao GitHub junto com o código-fonte e o <code>pyproject.toml</code>.</p>
+<p>Isso permite que os demais desenvolvedores utilizem as mesmas versões resolvidas de dependências, reduzindo diferenças entre ambientes.</p>
+<p>Quando alguém executa:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>uv<span class="w"> </span>sync
+</code></pre></div>
+<p>O uv utiliza o arquivo de lock para preparar o ambiente de acordo com as versões registradas.</p>
+<p>Se uma dependência for adicionada ou removida, o uv atualizará o arquivo de lock automaticamente durante a operação.</p>
+<p>Também podemos solicitar explicitamente a atualização ou criação do arquivo utilizando:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>uv<span class="w"> </span>lock
+</code></pre></div>
+<h3 id="83-o-arquivo-python-version">8.3. O arquivo <code>.python-version</code><a class="headerlink" href="#83-o-arquivo-python-version" title="Permanent link">&para;</a></h3>
+<p>O <code>.python-version</code> é um arquivo de texto simples que indica a versão padrão do Python utilizada pelo projeto.</p>
+<p>Por exemplo, seu conteúdo pode ser:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>3.12
+</code></pre></div>
+<p>Esse arquivo ajuda o uv a identificar qual versão do interpretador deve priorizar ao executar operações relacionadas ao projeto.</p>
+<p>Para definir a versão padrão, podemos utilizar:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>uv<span class="w"> </span>python<span class="w"> </span>pin<span class="w"> </span><span class="m">3</span>.12
+</code></pre></div>
+<p>O comando cria ou atualiza o arquivo <code>.python-version</code> com a versão informada.</p>
+<p>Caso a versão do Python ainda não esteja instalada, podemos solicitar sua instalação com:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span><span class="m">3</span>.12
+</code></pre></div>
+<p>É importante diferenciar o <code>.python-version</code> do campo <code>requires-python</code> no <code>pyproject.toml</code>.</p>
+<p>Embora estejam relacionados, eles não possuem a mesma finalidade:</p>
+<table>
+<thead>
+<tr>
+<th>Arquivo ou configuração</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.python-version</code></td>
+<td>Indica a versão padrão do Python utilizada no projeto.</td>
+</tr>
+<tr>
+<td><code>requires-python</code></td>
+<td>Declara o intervalo de versões do Python com o qual o projeto é compatível.</td>
+</tr>
+</tbody>
+</table>
+<p>Por exemplo, um projeto pode utilizar Python 3.12 como versão padrão, mas declarar que é compatível com versões a partir de 3.11:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">[project]</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="n">requires-python</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"&gt;=3.11"</span>
+</code></pre></div>
+<p>Nesse caso, o projeto declara compatibilidade com Python 3.11 ou superior, enquanto o <code>.python-version</code> indica a versão 3.12 como referência para o ambiente de desenvolvimento.</p>
+<h3 id="84-como-os-tres-arquivos-trabalham-juntos">8.4. Como os três arquivos trabalham juntos?<a class="headerlink" href="#84-como-os-tres-arquivos-trabalham-juntos" title="Permanent link">&para;</a></h3>
+<p>Os três arquivos cumprem funções complementares:</p>
+<pre class="mermaid"><code>flowchart TD
+    A[".python-version"] --&gt; B["Seleciona a versão padrão do Python"]
+    C["pyproject.toml"] --&gt; D["Declara dependências e requisitos"]
+    D --&gt; E["uv resolve as dependências"]
+    E --&gt; F["uv.lock"]
+    B --&gt; G["uv prepara o ambiente virtual"]
+    F --&gt; G
+    G --&gt; H[".venv com as dependências instaladas"]</code></pre>
+<p>O funcionamento pode ser resumido da seguinte maneira:</p>
+<ol>
+<li>O <code>.python-version</code> indica a versão padrão do Python para o projeto.</li>
+<li>O <code>pyproject.toml</code> declara as dependências e os requisitos de compatibilidade.</li>
+<li>O uv resolve as dependências e registra as versões selecionadas no <code>uv.lock</code>.</li>
+<li>O <code>uv sync</code> utiliza essas informações para preparar ou atualizar o ambiente virtual.</li>
+<li>O código pode ser executado utilizando <code>uv run</code>.</li>
+</ol>
+<p>Dessa forma, os arquivos permitem separar a declaração das necessidades do projeto, o registro das versões resolvidas e a seleção do interpretador Python.</p>
+<h3 id="85-boas-praticas-para-projetos-da-pi-junior">8.5. Boas práticas para projetos da Pi Júnior<a class="headerlink" href="#85-boas-praticas-para-projetos-da-pi-junior" title="Permanent link">&para;</a></h3>
+<p>Para manter os projetos organizados e facilitar o trabalho colaborativo, recomenda-se:</p>
+<ul>
+<li>Manter o <code>pyproject.toml</code> atualizado com as dependências utilizadas pelo projeto.</li>
+<li>Versionar o <code>uv.lock</code> no GitHub para preservar as versões resolvidas.</li>
+<li>Versionar o <code>.python-version</code> para indicar a versão padrão do Python.</li>
+<li>Não versionar a pasta <code>.venv</code>.</li>
+<li>Utilizar <code>uv add</code> e <code>uv remove</code> para gerenciar dependências.</li>
+<li>Executar <code>uv sync</code> após clonar um projeto ou receber alterações nas dependências.</li>
+<li>Utilizar <code>uv run</code> para executar comandos no ambiente do projeto.</li>
+<li>Separar dependências de execução e de desenvolvimento sempre que fizer sentido.</li>
+</ul>
+<p>Seguindo essas práticas, a equipe consegue compartilhar projetos Python com maior previsibilidade, organização e facilidade de manutenção.</p>
+<h2 id="9-referencias-principais">9. Referências Principais<a class="headerlink" href="#9-referencias-principais" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://docs.astral.sh/uv/guides/projects/">Documentação oficial do uv — Working on Projects</a></li>
+<li><a href="https://docs.astral.sh/uv/concepts/dependencies/">Documentação oficial do uv — Managing Dependencies</a></li>
+<li><a href="https://docs.astral.sh/uv/concepts/projects/config/">Documentação oficial do uv — Project Configuration</a></li>
+<li><a href="https://docs.astral.sh/uv/concepts/resolution/">Documentação oficial do uv — Resolution</a></li>
+<li><a href="https://packaging.python.org/">Python Packaging User Guide</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Equipe de Projetos — Pi Júnior UFMG
+
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://pijunior-ufmg.github.io/pi-lib/" target="_blank" rel="noopener" title="Pi-Lib (Base de Conhecimento)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M384 512H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h304c26.5 0 48 21.5 48 48v288c0 20.9-13.4 38.7-32 45.3V448c17.7 0 32 14.3 32 32s-14.3 32-32 32zM96 384c-17.7 0-32 14.3-32 32s14.3 32 32 32h256v-64zm32-232c0 13.3 10.7 24 24 24h176c13.3 0 24-10.7 24-24s-10.7-24-24-24H152c-13.3 0-24 10.7-24 24m24 72c-13.3 0-24 10.7-24 24s10.7 24 24 24h176c13.3 0 24-10.7 24-24s-10.7-24-24-24z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.pijunior.com.br/" target="_blank" rel="noopener" title="Site Oficial Pi Júnior" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.instagram.com/pijunior_/" target="_blank" rel="noopener" title="Instagram @pijunior_" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:projetos@pijunior.com.br" target="_blank" rel="noopener" title="E-mail de contato" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.instant", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>
