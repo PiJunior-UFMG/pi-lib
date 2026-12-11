@@ -1,6 +1,10 @@
 site_name: pi-lib
 site_description: Documentação técnica e guias da Pi Júnior
 site_author: Diretoria de Projetos
+site_url: https://pijunior-ufmg.github.io/pi-lib/
+repo_name: PiJunior-UFMG/pi-lib
+repo_url: https://github.com/PiJunior-UFMG/pi-lib
+edit_uri: edit/master/docs/
 copyright: >
   Equipe de Projetos — Pi Júnior UFMG
 
@@ -32,6 +36,7 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
+    - content.action.edit
 
 extra:
   generator: false
@@ -74,15 +79,20 @@ markdown_extensions:
 
 nav:
   - Início: index.md
+  - Fundamentos:
+      - Lógica de Programação: fundamentos/logica-programacao.md
+      - "Python: Fundamentos": fundamentos/python.md
   - Ferramentas:
       - Versionamento e colaboração:
-          - Git e GitHub: tools/git-github.md
+          - "Git: Fundamentos": tools/git.md
+          - "GitHub: Colaboração e Code Review": tools/github.md
       - Contêineres e deploy:
           - Docker: tools/docker.md
           - Docker Compose: tools/docker-compose.md
           - Docker Hub: tools/dockerhub.md
       - Desenvolvimento e depuração:
           - Terminal Bash: tools/terminal-bash.md
+          - WSL no Windows: tools/wsl-windows.md
           - Chrome DevTools: tools/devtools.md
       - Ambientes e dependências:
           - Ambientes virtuais Python e uv: tools/python-uv.md

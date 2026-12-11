@@ -17,9 +17,10 @@ O processo de publicação é simples:
 ```mermaid
 flowchart LR
     A["Documentação<br/>docs/"] --> B["MkDocs"]
-    B --> C["gh-pages"]
-    C --> D["GitHub Pages"]
-    D --> E["Site online"]
+    B --> C["GitHub Actions"]
+    C --> D["gh-pages"]
+    D --> E["GitHub Pages"]
+    E --> F["Site online"]
 ```
 
 O site está disponível em:
@@ -36,15 +37,25 @@ A estrutura principal do projeto é:
 pi-lib/
 ├── docs/
 │   ├── index.md
-│   ├── ferramentas/
-│   │   ├── git-github.md
-│   │   └── documentacao.md
-│   └── projetos/
-│       └── exemplo.md
+│   ├── fundamentos/
+│   │   ├── logica-programacao.md
+│   │   └── python.md
+│   ├── tools/
+│   │   ├── git.md
+│   │   ├── github.md
+│   │   └── ...
+│   ├── poc/
+│   │   ├── ifood-scraping.md
+│   │   └── piimportadora.md
+│   ├── img/
+│   └── stylesheets/
 │
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 ├── mkdocs.yml
-├── .gitignore
-└── .git/
+├── requirements.txt
+└── .gitignore
 ```
 
 ### `docs/`
@@ -58,14 +69,16 @@ Exemplo:
 ```text
 docs/
 ├── index.md
-├── ferramentas/
-│   ├── git-github.md
+├── fundamentos/
+│   ├── logica-programacao.md
+│   └── python.md
+├── tools/
+│   ├── git.md
+│   ├── github.md
 │   └── docker.md
-├── projetos/
-│   ├── projeto-a.md
-│   └── projeto-b.md
-└── processos/
-    └── desenvolvimento.md
+└── poc/
+    ├── ifood-scraping.md
+    └── piimportadora.md
 ```
 
 ### `mkdocs.yml`
@@ -77,9 +90,16 @@ Nele são definidos elementos como:
 - nome do site;
 - tema;
 - navegação;
-- plugins;
 - extensões;
 - configurações gerais.
+
+### `requirements.txt`
+
+Lista as dependências Python necessárias para gerar o site (por exemplo, `mkdocs-material`). O workflow de deploy instala essas dependências antes do build.
+
+### `.github/workflows/deploy.yml`
+
+Define a publicação automática: a cada `push` na `master`, o GitHub Actions instala as dependências, valida o build em modo estrito e publica o site na branch `gh-pages`.
 
 ### `site/`
 
@@ -87,7 +107,7 @@ A pasta `site/` contém os arquivos gerados pelo MkDocs.
 
 **Não edite essa pasta manualmente.**
 
-Ela é criada/atualizada automaticamente durante a publicação.
+Ela é criada localmente por `mkdocs build`/`mkdocs serve` e não precisa ser versionada: a publicação é gerada pelo workflow a partir dos arquivos em `docs/`.
 
 ---
 
@@ -96,14 +116,15 @@ Ela é criada/atualizada automaticamente durante a publicação.
 O projeto possui duas branches importantes:
 
 - `master`: arquivos originais da documentação;
-- `gh-pages`: versão compilada do site.
+- `gh-pages`: versão compilada do site, atualizada automaticamente pelo GitHub Actions.
 
 O fluxo é:
 
 ```mermaid
 flowchart LR
-    A["master<br/>Documentação"] -->|"mkdocs gh-deploy"| B["gh-pages<br/>Site gerado"]
-    B --> C["GitHub Pages"]
+    A["master<br/>Documentação"] -->|"push"| B["GitHub Actions"]
+    B -->|"mkdocs gh-deploy"| C["gh-pages<br/>Site gerado"]
+    C --> D["GitHub Pages"]
 ```
 
 ### `master`
@@ -114,7 +135,9 @@ Contém:
 
 ```text
 docs/
+.github/
 mkdocs.yml
+requirements.txt
 .gitignore
 ```
 
@@ -122,7 +145,7 @@ mkdocs.yml
 
 É utilizada pelo GitHub Pages para disponibilizar o site.
 
-A `gh-pages` deve ser atualizada através do MkDocs.
+A `gh-pages` é atualizada automaticamente pelo workflow de deploy.
 
 **Não faça alterações manuais nessa branch.**
 
@@ -143,7 +166,7 @@ Crie o arquivo dentro de `docs/`.
 Por exemplo:
 
 ```bash
-touch docs/ferramentas/docker.md
+touch docs/tools/docker.md
 ```
 
 Depois edite o arquivo:
@@ -177,22 +200,19 @@ Por exemplo:
 docs/
 ├── index.md
 │
-├── ferramentas/
-│   ├── git-github.md
-│   ├── docker.md
+├── fundamentos/
+│   ├── logica-programacao.md
 │   └── python.md
 │
-├── projetos/
-│   ├── projeto-a.md
-│   └── projeto-b.md
+├── tools/
+│   ├── git.md
+│   ├── github.md
+│   ├── docker.md
+│   └── python-uv.md
 │
-├── processos/
-│   ├── desenvolvimento.md
-│   └── deploy.md
-│
-└── tutoriais/
-    ├── instalacao.md
-    └── configuracao.md
+└── poc/
+    ├── ifood-scraping.md
+    └── piimportadora.md
 ```
 
 Uma regra simples:
@@ -213,14 +233,19 @@ Por exemplo:
 nav:
   - Início: index.md
 
-  - Ferramentas:
-      - Git e GitHub: ferramentas/git-github.md
-      - Docker: ferramentas/docker.md
-      - Python: ferramentas/python.md
+  - Fundamentos:
+      - Lógica de Programação: fundamentos/logica-programacao.md
+      - "Python: Fundamentos": fundamentos/python.md
 
-  - Projetos:
-      - Projeto A: projetos/projeto-a.md
-      - Projeto B: projetos/projeto-b.md
+  - Ferramentas:
+      - Versionamento e colaboração:
+          - "Git: Fundamentos": tools/git.md
+          - "GitHub: Colaboração e Code Review": tools/github.md
+      - Contêineres e deploy:
+          - Docker: tools/docker.md
+
+  - Projetos Conceito:
+      - Chatbots - Pi Importadora: poc/piimportadora.md
 ```
 
 O resultado será:
@@ -228,14 +253,17 @@ O resultado será:
 ```text
 Início
 
-Ferramentas
-├── Git e GitHub
-├── Docker
-└── Python
+Fundamentos
+├── Lógica de Programação
+└── Python: Fundamentos
 
-Projetos
-├── Projeto A
-└── Projeto B
+Ferramentas
+└── Versionamento e colaboração
+    ├── Git: Fundamentos
+    └── GitHub: Colaboração e Code Review
+
+Projetos Conceito
+└── Chatbots - Pi Importadora
 ```
 
 Portanto, para adicionar uma nova página:
@@ -292,7 +320,7 @@ flowchart TD
     B --> C["git add"]
     C --> D["git commit"]
     D --> E["git push"]
-    E --> F["mkdocs gh-deploy"]
+    E --> F["GitHub Actions"]
     F --> G["Site atualizado"]
 ```
 
@@ -370,29 +398,27 @@ Os principais prefixos são:
 
 ## 11. Publicando o site
 
-Depois de enviar as alterações para a `master`, execute:
+A publicação é **automática**. Depois que as alterações chegam à `master`, o workflow `.github/workflows/deploy.yml` é executado e:
 
-```bash
-mkdocs gh-deploy
-```
-
-Esse comando:
-
-1. gera o site;
-2. atualiza a `gh-pages`;
-3. envia a nova versão para o GitHub Pages.
+1. instala as dependências de `requirements.txt`;
+2. valida o build em modo estrito (`mkdocs gh-deploy --strict`);
+3. gera o site e atualiza a `gh-pages`;
+4. envia a nova versão para o GitHub Pages.
 
 O processo é:
 
 ```mermaid
 flowchart LR
-    A["master"] --> B["MkDocs"]
-    B --> C["gh-pages"]
-    C --> D["GitHub Pages"]
-    D --> E["Site atualizado"]
+    A["master"] --> B["GitHub Actions"]
+    B --> C["MkDocs"]
+    C --> D["gh-pages"]
+    D --> E["GitHub Pages"]
+    E --> F["Site atualizado"]
 ```
 
-Após o comando, o site poderá ser acessado em:
+Também é possível disparar a publicação manualmente pela aba **Actions** do repositório, usando o workflow **Deploy da documentação** (`workflow_dispatch`).
+
+O site fica disponível em:
 
 **https://pijunior-ufmg.github.io/pi-lib/**
 
@@ -441,11 +467,7 @@ flowchart LR
     F --> A
 ```
 
-Depois que a alteração estiver na `master`, o site pode ser publicado com:
-
-```bash
-mkdocs gh-deploy
-```
+Depois que o Pull Request for mesclado na `master`, o GitHub Actions publica o site automaticamente.
 
 ---
 
@@ -457,17 +479,17 @@ Por exemplo:
 
 ```text
 docs/
-├── ferramentas/
-│   ├── git-github.md
-│   └── imagens/
-│       ├── git-flow.png
-│       └── github-pr.png
+├── img/
+│   ├── git-flow.png
+│   └── github-pr.png
+└── tools/
+    └── git.md
 ```
 
-No Markdown:
+No Markdown de `docs/tools/git.md`:
 
 ```markdown
-![Fluxo do Git](imagens/git-flow.png)
+![Fluxo do Git](../img/git-flow.png)
 ```
 
 Utilize caminhos relativos ao arquivo Markdown.
@@ -543,11 +565,7 @@ git switch gh-pages
 git merge master
 ```
 
-A publicação deve ser feita pelo MkDocs:
-
-```bash
-mkdocs gh-deploy
-```
+A publicação é feita pelo workflow `.github/workflows/deploy.yml`, que executa o `mkdocs gh-deploy` automaticamente.
 
 ---
 
@@ -569,16 +587,16 @@ Altere o arquivo Markdown correspondente dentro de `docs/`.
 
 ### Não publicar sem testar
 
-Antes de publicar:
-
-```bash
-mkdocs gh-deploy
-```
-
-teste:
+Antes de publicar, teste localmente:
 
 ```bash
 mkdocs serve
+```
+
+E valide o build como o workflow fará:
+
+```bash
+mkdocs build --strict
 ```
 
 ---

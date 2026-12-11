@@ -1,0 +1,326 @@
+# GitHub: Colaboração e Code Review
+
+Este documento estabelece o fluxo de trabalho colaborativo utilizando o **GitHub** nos projetos da **Pi Júnior**. Ele aborda o conceito de repositórios remotos, sincronização entre ambientes locais e remotos (`clone`, `fetch`, `pull`, `push`), gestão de tarefas por meio de *issues*, revisão de código via *Pull Requests* (*code review*) e padronização de documentação com `README.md`.
+
+Na organização, este processo resolve problemas de isolamento do trabalho local, ausência de *backup* centralizado, falta de visibilidade sobre o andamento das tarefas e integração de código não revisado na versão oficial de produção.
+
+---
+
+## 1. Introdução
+
+Enquanto o **Git** é o programa que controla o histórico de versões localmente no computador, o **GitHub** é a plataforma na nuvem que hospeda uma cópia central do repositório para toda a equipe, oferecendo ferramentas para organizar tarefas e revisar alterações antes que integrem a versão oficial.
+
+Uma analogia prática: o Git equivale a um editor de documentos instalado no computador com histórico de versões; o GitHub equivale a uma pasta compartilhada na nuvem onde o time mantém o documento oficial, discute demandas e aprova modificações.
+
+### Comparativo: Git vs. GitHub
+
+| Critério | Git | GitHub |
+| :--- | :--- | :--- |
+| **Onde roda** | No seu computador | Na internet |
+| **Funciona sem internet?** | Sim | Não |
+| **Finalidade principal** | Versionar o código | Compartilhar, organizar e revisar o trabalho em equipe |
+| **Exemplos de recursos** | `commit`, `branch`, `merge` | Repositório remoto, *issues*, *Pull Requests* |
+
+### Problemas Resolvidos pelo GitHub
+
+* **Cópia de segurança:** caso o computador local apresente defeito, o histórico completo permanece seguro na nuvem.
+* **Fonte única da verdade:** estabelece uma versão oficial centralizada que todos os membros consultam.
+* **Revisão por pares:** garante que nenhuma alteração entre na versão oficial (`main`) sem ter sido inspecionada por outro integrante.
+
+### Repositórios Remotos e `origin`
+
+No modelo distribuído do Git, cada integrante possui uma cópia completa do repositório local com todo o histórico. O **repositório remoto** no GitHub atua como ponto de encontro centralizado: os computadores dos membros nunca se comunicam diretamente entre si.
+
+```mermaid
+flowchart LR
+    A[Seu Computador<br/>repositório local] -->|push| B((GitHub<br/>origin))
+    B -->|pull| A
+    C[Computador do Colega<br/>repositório local] -->|push| B
+    B -->|pull| C
+```
+
+* **`origin`:** é o apelido padrão atribuído à URL do repositório remoto para evitar a digitação do endereço completo a cada comando.
+* **Branches remotas:** referências locais (ex.: `origin/main`, `origin/feature-x`) que registram onde cada *branch* estava no servidor remoto na última sincronização.
+
+### Gestão de Tarefas e Revisão de Código
+
+* **Issues:** cartões de tarefa que documentam problemas (*bugs*), novas funcionalidades ou discussões, servindo como registro histórico do motivo de cada modificação. Podem ser organizados visualmente em quadros Kanban por meio do **GitHub Projects** (*A fazer* → *Em andamento* → *Em revisão* → *Concluído*).
+* **Pull Requests (PR):** pedidos formais de revisão nos quais o desenvolvedor submete os *commits* de sua *branch* e o *diff* linha a linha para aprovação e integração à `main`.
+* **Code Review:** inspeção colaborativa do código antes do *merge*, focada em elevar a qualidade técnica, disseminar conhecimento entre o time e evitar que apenas uma pessoa conheça determinada parte do sistema. **Revisa-se sempre o código, nunca a pessoa.**
+
+---
+
+## 2. Pré-requisitos e Contexto
+
+Para executar os procedimentos deste módulo, são necessários:
+
+* **[Git: Fundamentos](git.md) concluído:** domínio básico de `init`, `status`, `add`, `commit`, `branch` e `merge`, com Git instalado e configurado localmente.
+* **Conta no GitHub:** conta ativa configurada com o mesmo e-mail definido no `git config --global user.email`.
+* **Permissão de acesso:** ter sido adicionado como colaborador no repositório de treino indicado pelo líder. Quem não tem permissão de escrita no repositório (caso dos trainees) usa o fluxo de **Fork + Pull Request** descrito na seção 4.2.
+* **Método de autenticação:** configuração prévia de autenticação para operações Git (o GitHub não aceita mais senhas de conta no terminal).
+
+---
+
+## 3. Estruturação e Setup
+
+### 3.1. Autenticação no GitHub
+
+Configure um dos três métodos suportados (verifique com o líder o padrão adotado pela Pi Júnior):
+
+1. **Git Credential Manager:** gerenciador integrado ao instalador do Git no Windows que autentica via navegador.
+2. **Personal Access Token (PAT):** *token* gerado nas configurações de desenvolvedor do GitHub, utilizado no lugar da senha. **Nunca compartilhe seu token.**
+3. **Chave SSH:** par de chaves criptográficas configurado na máquina local e vinculado à conta do GitHub.
+
+### 3.2. Conectando ou Clonando Repositórios
+
+#### Cenário A: Clonar um repositório existente no GitHub
+Utilize `git clone` uma única vez por projeto para baixar o código, todo o histórico e configurar o `origin` automaticamente:
+
+```bash
+git clone https://github.com/<ORGANIZACAO>/<NOME_DO_REPOSITORIO>.git
+cd <NOME_DO_REPOSITORIO>
+```
+
+#### Cenário B: Conectar um repositório local existente a um repositório remoto vazio
+```bash
+git remote add origin https://github.com/<ORGANIZACAO>/<NOME_DO_REPOSITORIO>.git
+```
+
+#### Verificar remotos configurados
+```bash
+git remote -v
+# Saída esperada:
+# origin  https://github.com/<ORGANIZACAO>/pi-treino.git (fetch)
+# origin  https://github.com/<ORGANIZACAO>/pi-treino.git (push)
+```
+
+### 3.3. Estrutura Padrão de `README.md`
+
+O `README.md` é a porta de entrada do repositório no GitHub, respondendo de forma objetiva o que o projeto faz e como executá-lo (diferente da documentação detalhada do sistema, que reside na pasta `docs/` e é publicada via **MkDocs**).
+
+Template mínimo para projetos da Pi Júnior:
+
+```markdown
+# <NOME_DO_PROJETO>
+
+Uma ou duas frases dizendo o que o projeto faz.
+
+## Como instalar
+1. git clone <ENDERECO_DO_REPOSITORIO>
+2. python -m venv .venv e ativar o ambiente
+3. pip install -r requirements.txt
+
+## Como usar
+python scraper.py
+
+## Estrutura
+* `scraper.py`: coleta os dados
+* `config.py`: configurações
+
+## Responsáveis
+<NOME_DA_PESSOA>, <TRILHA>
+```
+
+---
+
+## 4. Aplicação Prática
+
+### 4.1. Comandos de Sincronização Remota
+
+| Comando | O que faz | Quando usar |
+| :--- | :--- | :--- |
+| `git clone <URL>` | Baixa o projeto inteiro, histórico e configura `origin`. | Uma única vez, ao obter o projeto pela primeira vez. |
+| `git fetch` | Baixa novidades do GitHub e atualiza `origin/main` sem alterar seus arquivos locais. | Quando quiser inspecionar mudanças remotas antes de mesclá-las. |
+| `git pull` | Executa `git fetch` + `git merge` na *branch* atual, atualizando seus arquivos. | Antes de iniciar uma tarefa e antes de enviar alterações. |
+| `git push` | Envia seus *commits* locais para o GitHub. | Após registrar *commits* localmente. |
+| `git push -u origin <BRANCH>` | Envia uma *branch* recém-criada e vincula o rastreamento remoto. | Apenas no primeiro envio de uma nova *branch*. |
+
+> **Ideia Central:** `git pull` equivale a `git fetch` seguido de `git merge`. Por realizar um *merge*, o comando `git pull` pode gerar conflitos que devem ser resolvidos conforme [Resolução de Conflitos de Merge](git.md#44-resolucao-de-conflitos-de-merge).
+
+### 4.2. O Fluxo Colaborativo em Seis Passos
+
+Todo desenvolvimento colaborativo na Pi Júnior segue rigorosamente este ciclo:
+
+```mermaid
+flowchart LR
+    P1[1. Clonar<br/>obter cópia do projeto] --> P2[2. Criar branch<br/>trabalhar isoladamente]
+    P2 --> P3[3. Commits<br/>registrar alterações]
+    P3 --> P4[4. Push<br/>enviar branch ao GitHub]
+    P4 --> P5[5. Pull Request<br/>solicitar revisão]
+    P5 --> P6[6. Revisão e merge<br/>feedback e integração]
+    P6 -.->|Ciclo recomeça| P2
+```
+
+1. **Clonar o repositório (`git clone`):** obter uma cópia local completa do projeto (feito uma única vez).
+2. **Criar uma branch (`git switch -c feature/...`):** após atualizar a `main` com `git pull`, criar uma *branch* isolada para a tarefa (preferencialmente contendo o número da *issue*, ex.: `feature/12-paginacao-scraper`). **Nunca trabalhe diretamente na `main`.**
+3. **Desenvolver e realizar commits (`git add`, `git commit`):** registrar alterações pequenas e focadas com mensagens claras.
+4. **Enviar para o GitHub (`git push`):** publicar a *branch* no repositório remoto, tornando o trabalho visível ao time e protegido contra perdas.
+5. **Abrir um Pull Request (no GitHub):** solicitar revisão formal indicando os revisores (*Reviewers*) e descrevendo o que foi alterado.
+6. **Revisão e integração:** aplicar eventuais ajustes solicitados (novos *commits* e `git push` na mesma *branch* atualizam o PR automaticamente). Após aprovação, realiza-se o *merge* (via *merge commit*, *squash* ou *rebase*, conforme padrão definido pelo líder) e a exclusão da *branch* remota. Todos os membros então executam `git switch main` e `git pull`.
+
+### 4.3. Critérios e Etiqueta de Code Review
+
+#### O que o revisor deve verificar
+* O código atende exatamente ao que a *issue* solicita?
+* O código está legível (nomes descritivos, funções pequenas, comentários pertinentes)?
+* **Bloqueio imediato:** há segredos (chaves de API, senhas, *tokens*) no código?
+* Há arquivos indevidos no *commit* (dados coletados, pasta `.venv`)?
+* Nos projetos de *web scraping*: o código respeita as regras de uso do site alvo definidas pela equipe?
+
+#### Como dar e receber feedback
+
+| Comentário Ruim | Comentário Construtivo |
+| :--- | :--- |
+| *"Isso está horrível."* | *"Esta função faz duas coisas (coleta e salva). Que tal separar em duas?"* |
+| *"Errado."* | *"Na linha 14, se a lista estiver vazia, ocorre erro de divisão por zero. Podemos tratar esse caso?"* |
+| *"Por que você fez assim?"* (tom acusatório) | *"Tenho uma dúvida: por que escolheu um while aqui? Um for caberia?"* |
+
+* **Ações de revisão no GitHub:** *Comment* (apenas comentar), *Approve* (aprovar para *merge*) e *Request changes* (solicitar alterações obrigatórias antes da integração).
+* **Postura do autor:** encare cada comentário como melhoria técnica, nunca como ataque pessoal; aplique os ajustes concordantes, argumente com educação caso discorde e agradeça o tempo dedicado pelo revisor.
+
+---
+
+## 5. Casos de Uso e Exemplos
+
+### Template 1: Descrição de Issue
+```markdown
+## Problema
+O scraper para de coletar produtos a partir da pagina 2.
+
+## Comportamento esperado
+Coletar todas as paginas da listagem.
+
+## Como reproduzir
+1. Rodar `python scraper.py`
+2. Observar que o programa termina apos a pagina 1.
+```
+
+### Template 2: Descrição de Pull Request
+```markdown
+## O que foi feito
+Adiciona paginacao ao scraper de produtos.
+
+## Por que
+Closes #12
+
+## Como testar
+1. Rodar `python scraper.py`
+2. Conferir que o arquivo `dados/produtos.csv` tem os produtos de todas as paginas.
+
+## Checklist
+- [ ] O codigo roda sem erros
+- [ ] Nao ha chaves ou senhas no codigo
+- [ ] Atualizei o README, se necessario
+```
+> **Dica:** A palavra-chave `Closes #12` faz com que o GitHub feche automaticamente a *issue* `#12` no momento em que o PR for integrado à `main`. Prefira PRs pequenos e focados; PRs gigantes tendem a ser aprovados sem revisão profunda ou ficam parados por dias.
+
+### Guia Prático: Do Clone ao Pull Request (`pi-treino`)
+
+**Objetivo:** Percorrer na prática todas as etapas do fluxo colaborativo no repositório de treino da Pi Júnior.
+
+#### Passo 1: Clonar e inspecionar
+```bash
+git clone https://github.com/<ORGANIZACAO>/pi-treino.git
+cd pi-treino
+git remote -v
+git log --oneline
+git branch
+```
+
+#### Passo 2: Atualizar a `main` e criar a branch
+```bash
+git pull
+git switch -c feature/<SEU_NOME>-boas-vindas
+```
+
+#### Passo 3: Modificar o arquivo
+Abra `participantes.md` e adicione uma nova linha ao final:
+```markdown
+<SEU_NOME> | trilha: <SUA_TRILHA>
+```
+
+#### Passo 4: Registrar o commit
+```bash
+git status
+git diff
+git add participantes.md
+git commit -m "Adiciona <SEU_NOME> a lista de participantes"
+```
+
+#### Passo 5: Enviar a branch ao GitHub
+```bash
+git push -u origin feature/<SEU_NOME>-boas-vindas
+```
+
+#### Passo 6: Abrir o Pull Request no GitHub
+1. Acesse o repositório no GitHub e clique em **Compare & pull request**.
+2. Confirme que a *branch* base é `main` e a de comparação é `feature/<SEU_NOME>-boas-vindas`.
+3. Preencha o título e a descrição seguindo o template da Seção 5.
+4. Selecione um revisor no painel lateral (**Reviewers**) e clique em **Create pull request**.
+
+#### Passo 7: Aplicar ajustes de revisão (se solicitados)
+```bash
+# Após editar o arquivo localmente na mesma branch:
+git add participantes.md
+git commit -m "Corrige formatacao da linha"
+git push
+```
+
+#### Passo 8 e 9: Integração e sincronização local
+Após o revisor clicar em **Merge pull request** e **Delete branch** no GitHub, atualize seu repositório local e limpe a *branch*:
+```bash
+git switch main
+git pull
+git branch -d feature/<SEU_NOME>-boas-vindas
+```
+
+---
+
+## 6. Desafios Comuns e Soluções
+
+| Situação / Erro | Causa e Solução Direta |
+| :--- | :--- |
+| **`! [rejected] main -> main (fetch first)` ao rodar `git push`** | Outro colega enviou *commits* ao GitHub antes de você e sua máquina ainda não possui essas alterações. Execute `git pull` para integrar as novidades e depois execute `git push` novamente. |
+| **Conflito ao executar `git pull`** | Como `git pull` executa `git merge`, ocorreram edições concorrentes nas mesmas linhas. Resolva o conflito manualmente removendo as marcações, execute `git add <ARQUIVO>` e conclua com `git commit`. |
+| **Esqueci de criar a branch e fiz commit direto na `main`** | **Não execute `git push`.** Avise o líder imediatamente para que o *commit* seja movido com segurança para uma nova *branch*. |
+| **Enviei uma chave de API ou senha ao GitHub** | Avise o líder imediatamente, remova o segredo e **gere uma nova chave/senha na plataforma de origem**. A chave exposta deve ser considerada comprometida permanentemente. |
+| **Erro de autenticação ao executar `git push`** | O GitHub rejeitou as credenciais. Verifique a validade do seu *Personal Access Token*, a configuração da chave SSH ou o *Git Credential Manager* (Seção 3.1). |
+
+---
+
+## 7. Referências
+
+* **Documentação Oficial do GitHub (Pull Requests e Issues):** [https://docs.github.com/pt](https://docs.github.com/pt)
+* **Autenticação no GitHub via Token e SSH:** [https://docs.github.com/pt/authentication](https://docs.github.com/pt/authentication)
+* **Fechando Issues via Palavras-chave em PRs:** [https://docs.github.com/pt/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue](https://docs.github.com/pt/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue)
+* **Repositório de treino:** `https://github.com/<ORGANIZACAO>/pi-treino.git`
+
+---
+
+## Apêndice: Exercícios e Checklist de Aprendizagem
+
+### Exercícios de Fixação
+
+1. Explique a diferença entre repositório local e remoto. Por que o seu computador e o do colega nunca conversam diretamente?
+2. O que significa `origin`? O que a saída de `git remote -v` mostra?
+3. Explique, com suas palavras, a diferença entre `git fetch` e `git pull`.
+4. Seu `git push` foi recusado com a mensagem `fetch first`. O que aconteceu e o que fazer?
+5. Por que não devemos trabalhar direto na `main`? Descreva o que pode dar errado.
+6. Reescreva esta *issue* ruim: `"o dashboard está quebrado"`. Que informações faltam?
+7. Você é o revisor e encontra uma chave de API no código. O que fazer? E se você for o autor e perceber isso antes de abrir o PR?
+8. Escreva, na ordem, os seis passos do fluxo colaborativo e, para cada um, uma frase explicando por que ele existe.
+
+### Checklist de Aprendizagem
+
+- [ ] Explicar o que é um repositório remoto e o `origin`.
+- [ ] Clonar um repositório e conferir o remoto.
+- [ ] Diferenciar `fetch`, `pull` e `push`.
+- [ ] Escrever uma *issue* clara.
+- [ ] Abrir um *Pull Request* com descrição adequada.
+- [ ] Dar e receber *feedback* em um *code review*.
+- [ ] Escrever um `README` básico.
+- [ ] Descrever o fluxo de seis passos sem consultar o material.
+
+---
+
+*Documentação mantida pela Diretoria de Projetos/TI.*
