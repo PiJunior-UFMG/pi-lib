@@ -15,6 +15,10 @@
         <link rel="canonical" href="https://pijunior-ufmg.github.io/pi-lib/tools/conexao-HTTPS-vs-SSH/">
       
       
+        <link rel="prev" href="../../fundamentos/python/">
+      
+      
+        <link rel="next" href="../git/">
       
       
         
@@ -25,7 +29,7 @@
     
     
       
-        <title>Conexão Local com GitHub (HTTPS vs. SSH) - pi-lib</title>
+        <title>Conexão SSH vs HTTPS no GitHub - pi-lib</title>
       
     
     
@@ -112,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Conexão Local com GitHub (HTTPS vs. SSH)
+              Conexão SSH vs HTTPS no GitHub
             
           </span>
         </div>
@@ -264,6 +268,8 @@
   
   
   
+    
+  
   
     
     
@@ -271,11 +277,13 @@
   
   
   
+    
+  
   
     
     
-      <li class="md-tabs__item">
-        <a href="../git/" class="md-tabs__link">
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
           
   
   
@@ -511,8 +519,10 @@
       
   
   
+    
   
   
+  
     
     
       
@@ -532,19 +542,22 @@
     
     
       
+        
+        
+      
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
   
@@ -562,7 +575,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
@@ -577,8 +590,10 @@
                 
   
   
+    
   
   
+  
     
     
       
@@ -586,23 +601,28 @@
       
         
       
-    
-    
-    
-      
-      
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    
       
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+      
         
           
-          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="">
             
   
   
@@ -620,7 +640,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_3_1">
             <span class="md-nav__icon md-icon"></span>
             
@@ -630,6 +650,431 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conexão SSH vs HTTPS no GitHub
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conexão SSH vs HTTPS no GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introducao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introdução
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-pre-requisitos-e-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Pré-requisitos e Contexto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Pré-requisitos e Contexto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#infraestrutura-e-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infraestrutura e Software
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acessos-e-permissoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acessos e Permissões
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conhecimento-pratico-necessario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conhecimento Prático Necessário
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparativo-conexao-https-vs-conexao-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparativo: Conexão HTTPS vs. Conexão SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-estruturacao-e-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Estruturação e Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Estruturação e Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opcao-a-conectando-via-ssh-recomendado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opção A: Conectando via SSH (Recomendado)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Opção A: Conectando via SSH (Recomendado)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#passo-1-verificar-chaves-existentes-e-gerar-o-par-de-chaves-ssh-keygen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passo 1: Verificar chaves existentes e gerar o par de chaves (ssh-keygen)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passo-2-iniciar-o-ssh-agent-e-adicionar-a-chave-privada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passo 2: Iniciar o ssh-agent e adicionar a chave privada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passo-3-cadastrar-a-chave-publica-na-conta-do-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passo 3: Cadastrar a chave pública na conta do GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passo-4-testar-a-conexao-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passo 4: Testar a conexão SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opcao-b-conectando-via-https-token-credential-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opção B: Conectando via HTTPS (Token / Credential Manager)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Opção B: Conectando via HTTPS (Token / Credential Manager)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#passo-1-gerar-um-personal-access-token-pat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passo 1: Gerar um Personal Access Token (PAT)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passo-2-autenticar-na-primeira-operacao-remota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passo 2: Autenticar na primeira operação remota
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caminho-de-estudo-recomendado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caminho de estudo recomendado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-aplicacao-pratica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Aplicação Prática
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Aplicação Prática">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comandos-essenciais-de-conexao-e-sincronizacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comandos Essenciais de Conexão e Sincronização
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-casos-de-uso-e-exemplos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Casos de Uso e Exemplos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Casos de Uso e Exemplos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-1-fluxo-completo-conectado-via-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo 1: Fluxo Completo Conectado via SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-2-clonando-e-enviando-alteracoes-via-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo 2: Clonando e Enviando Alterações via HTTPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-3-migrar-um-repositorio-ja-clonado-de-https-para-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo 3: Migrar um Repositório já Clonado de HTTPS para SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-desafios-comuns-e-solucoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Desafios Comuns e Soluções
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Desafios Comuns e Soluções">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problema-1-erro-permission-denied-publickey-ao-executar-push-pull-ou-clone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problema 1: Erro "Permission denied (publickey)" ao executar push, pull ou clone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problema-2-erro-support-for-password-authentication-was-removed-no-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problema 2: Erro "Support for password authentication was removed" no HTTPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problema-3-erro-ssh-connect-to-host-githubcom-port-22-connection-timed-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problema 3: Erro "ssh: connect to host github.com port 22: Connection timed out"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-glossario-de-termos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Glossário de Termos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-referencias-principais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Referências Principais
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
             
               
                 
@@ -716,17 +1161,20 @@
       
       
         
+          
+          
+        
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
             
   
   
@@ -868,17 +1316,20 @@
       
       
         
+          
+          
+        
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
         
           
-          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
             
   
   
@@ -1016,17 +1467,20 @@
       
       
         
+          
+          
+        
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
         
           
-          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
             
   
   
@@ -1108,17 +1562,20 @@
       
       
         
+          
+          
+        
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
         
           
-          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="">
             
   
   
@@ -1200,17 +1657,20 @@
       
       
         
+          
+          
+        
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
             
   
   
