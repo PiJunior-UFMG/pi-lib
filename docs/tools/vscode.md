@@ -132,6 +132,8 @@ uv add --dev ipykernel
 
 Abra o arquivo `.ipynb`, clique em **Selecionar Kernel**, no canto superior direito, e escolha o Python do `.venv`.
 
+O passo a passo, inclusive para trazer um notebook do Google Colab, está em [Notebooks Jupyter](jupyter-notebook.md).
+
 ### 5.5 Git
 
 O painel **Controle do Código-Fonte** (`Ctrl + Shift + G`) mostra os arquivos alterados. Use-o para conferir as mudanças. Os comandos estão em [Git: Fundamentos](git.md).
