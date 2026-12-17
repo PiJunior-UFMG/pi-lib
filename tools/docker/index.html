@@ -979,6 +979,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#portas-como-acessar-o-que-esta-no-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Portas: como acessar o que está no container
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#teste-completo-um-site-em-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teste completo: um site em container
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#passo-3-criacao-do-dockerfile" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1118,10 +1140,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#problema-3-erro-port-is-already-allocated-ou-address-already-in-use" class="md-nav__link">
+  <a href="#problema-3-cannot-connect-to-the-docker-daemon" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Problema 3: Erro "Port is already allocated" ou "Address already in use"
+        Problema 3: "Cannot connect to the Docker daemon"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problema-4-erro-port-is-already-allocated-ou-address-already-in-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problema 4: Erro "Port is already allocated" ou "Address already in use"
       
     </span>
   </a>
@@ -1243,6 +1276,8 @@
       
         
       
+        
+      
     
     
     
@@ -1298,6 +1333,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../wsl-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL no Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../terminal-bash/" class="md-nav__link">
         
   
@@ -1326,14 +1389,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../wsl-windows/" class="md-nav__link">
+      <a href="../vscode/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    WSL no Windows
+    VS Code
   
 
     
@@ -1929,6 +1992,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#portas-como-acessar-o-que-esta-no-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Portas: como acessar o que está no container
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#teste-completo-um-site-em-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teste completo: um site em container
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#passo-3-criacao-do-dockerfile" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2068,10 +2153,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#problema-3-erro-port-is-already-allocated-ou-address-already-in-use" class="md-nav__link">
+  <a href="#problema-3-cannot-connect-to-the-docker-daemon" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Problema 3: Erro "Port is already allocated" ou "Address already in use"
+        Problema 3: "Cannot connect to the Docker daemon"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problema-4-erro-port-is-already-allocated-ou-address-already-in-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problema 4: Erro "Port is already allocated" ou "Address already in use"
       
     </span>
   </a>
@@ -2168,8 +2264,8 @@ construção e execução dos containers.</p>
 <li><strong>Docker Engine:</strong> Parte do Docker que executa e gerencia os
     containers.</li>
 <li><strong>Docker Desktop:</strong> Aplicativo com interface gráfica que já inclui o
-    Docker Engine. Útil principalmente no Windows (integrado via WSL 2)
-    e no macOS.</li>
+    Docker Engine. No trainee, não é necessário: usamos o Docker Engine
+    pelo terminal.</li>
 </ul>
 <pre class="mermaid"><code>flowchart TD
     A[Cliente Docker / CLI] --&gt;|Comunica via API| B(Docker Engine / Daemon)
@@ -2183,24 +2279,24 @@ construção e execução dos containers.</p>
 requisitos e conhecimentos devem estar estabelecidos:</p>
 <h3 id="infraestrutura-e-software">Infraestrutura e Software<a class="headerlink" href="#infraestrutura-e-software" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Docker Engine instalado na máquina hospedeira (recomenda-se a
-    utilização nativa via terminal para servidores Linux, ou Docker
-    Desktop para Windows via WSL 2 e macOS).</li>
-<li>Acesso ao terminal do sistema operacional (Bash, PowerShell ou Zsh).</li>
+<li>No Windows, <a href="../wsl-windows/">WSL</a> com Ubuntu, obrigatório no trainee.
+    Todos os comandos são executados no terminal do Ubuntu.</li>
+<li>Acesso ao terminal (Bash ou Zsh). A instalação do Docker está na
+    seção 3.</li>
 </ul>
 <h3 id="acessos-e-permissoes">Acessos e Permissões<a class="headerlink" href="#acessos-e-permissoes" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Privilégios de administrador (<code>root</code> ou <code>sudo</code>) na máquina para
     execução inicial e configuração de grupos de usuário.</li>
-<li>Conta ativa em um Registry de imagens, como o Docker Hub, para
-    versionamento e armazenamento em nuvem.</li>
+<li>Conta no Docker Hub apenas para publicar imagens. Ela não é
+    necessária no nivelamento.</li>
 </ul>
 <h3 id="conhecimento-previo-necessario">Conhecimento Prévio Necessário<a class="headerlink" href="#conhecimento-previo-necessario" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Noções básicas de navegação e manipulação de arquivos via linha de
     comando (CLI).</li>
-<li>Entendimento básico sobre o funcionamento de redes e portas em
-    sistemas operacionais.</li>
+<li>Nenhum conhecimento prévio de redes. O essencial sobre portas está na
+    seção 3.</li>
 </ul>
 <h3 id="comparativo-maquina-virtual-vs-container">Comparativo: Máquina Virtual vs. Container<a class="headerlink" href="#comparativo-maquina-virtual-vs-container" title="Permanent link">&para;</a></h3>
 <table>
@@ -2234,39 +2330,109 @@ requisitos e conhecimentos devem estar estabelecidos:</p>
 posterior criação da primeira "receita" de infraestrutura (o
 Dockerfile).</p>
 <h3 id="passo-1-instalacao">Passo 1: Instalação<a class="headerlink" href="#passo-1-instalacao" title="Permanent link">&para;</a></h3>
-<p>Existem duas formas de usar o Docker:</p>
-<ul>
-<li>Pelo terminal, instalando apenas o Docker Engine. É a opção
-    recomendada pela documentação oficial para quem pretende usar
-    somente a linha de comando.</li>
-<li>Pelo Docker Desktop, com interface gráfica.</li>
-</ul>
-<p>O guia oficial de instalação está em
-<a href="https://docs.docker.com/get-started/">https://docs.docker.com/get-started/</a>.</p>
+<p>Instale o <strong>Docker Engine</strong> e o <strong>Docker Compose</strong> pelo terminal.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows com WSL</label><label for="__tabbed_1_2">Linux (Ubuntu)</label><label for="__tabbed_1_3">macOS</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>No terminal do <strong>Ubuntu</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>docker.io<span class="w"> </span>docker-compose-v2
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span>
+</code></pre></div>
+<p>O último comando permite usar o Docker sem <code>sudo</code>. Para ele valer, abra o <strong>PowerShell</strong>, rode <code>wsl --shutdown</code> e abra o Ubuntu de novo.</p>
+<p>Se o Docker não estiver ativo, inicie o serviço no Ubuntu:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>service<span class="w"> </span>docker<span class="w"> </span>start
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>docker.io<span class="w"> </span>docker-compose-v2
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>docker
+</code></pre></div>
+<p>Encerre a sessão e entre de novo, para usar o Docker sem <code>sudo</code>. Em outras distribuições, siga a <a href="https://docs.docker.com/engine/install/">documentação oficial</a>.</p>
+</div>
+<div class="tabbed-block">
+<p>Com o <a href="https://brew.sh/">Homebrew</a>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>brew<span class="w"> </span>install<span class="w"> </span>docker<span class="w"> </span>docker-compose<span class="w"> </span>colima
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>colima<span class="w"> </span>start
+</code></pre></div>
+<p>Se <code>docker compose version</code> não funcionar, siga as instruções exibidas pelo Homebrew ao final da instalação.</p>
+</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Escolha uma instalação só</p>
+<p>Se você já usa o Docker Desktop com a integração do WSL ativada, não instale o Docker de novo no Ubuntu.</p>
+</div>
 <h3 id="passo-2-validacao-da-instalacao">Passo 2: Validação da Instalação<a class="headerlink" href="#passo-2-validacao-da-instalacao" title="Permanent link">&para;</a></h3>
 <p>Para garantir que o Docker Engine está operando corretamente e capaz de
 se comunicar com o Registry padrão (Docker Hub), execute o comando de
 teste oficial:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>run<span class="w"> </span>hello-world
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>run<span class="w"> </span>hello-world
 </code></pre></div>
 <p>Se a instalação estiver correta, este comando fará o download de uma
 imagem de teste, criará um container, exibirá uma mensagem de sucesso no
 terminal e será encerrado.</p>
+<p>Confira também o Compose, usado nas trilhas para subir bancos de dados:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>version
+</code></pre></div>
+<h3 id="portas-como-acessar-o-que-esta-no-container">Portas: como acessar o que está no container<a class="headerlink" href="#portas-como-acessar-o-que-esta-no-container" title="Permanent link">&para;</a></h3>
+<p>Uma <strong>porta</strong> é um número que identifica um programa na máquina. O
+endereço <code>localhost:8080</code> significa "o programa que atende na porta 8080
+deste computador".</p>
+<p>O container é isolado, e suas portas não ficam acessíveis de fora. Para
+liberar uma, ligue uma porta do computador a uma porta do container:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>-p 8080:80
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>   │    └── porta dentro do container
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>   └─────── porta no seu computador
+</code></pre></div>
+<p>Cada porta do computador só pode ser usada por um programa por vez.</p>
+<h3 id="teste-completo-um-site-em-container">Teste completo: um site em container<a class="headerlink" href="#teste-completo-um-site-em-container" title="Permanent link">&para;</a></h3>
+<p>Este teste confirma que o Docker, o Compose e as portas funcionam.</p>
+<p><strong>1.</strong> Crie uma pasta e abra-a no VS Code:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/projetos/teste-docker
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nb">cd</span><span class="w"> </span>~/projetos/teste-docker
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>code<span class="w"> </span>.
+</code></pre></div>
+<p><strong>2.</strong> Crie o arquivo <code>compose.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">services</span><span class="p">:</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">site</span><span class="p">:</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx:alpine</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"8080:80"</span>
+</code></pre></div>
+<p><strong>3.</strong> No terminal, suba o container e confira se ele está ativo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>ps
+</code></pre></div>
+<p><strong>4.</strong> Abra <a href="http://localhost:8080">http://localhost:8080</a> no navegador. Deve aparecer a página
+<strong>Welcome to nginx!</strong>. No Windows, o navegador acessa o container do WSL
+pelo mesmo endereço.</p>
+<p><strong>5.</strong> Ao terminar, remova o container:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>down
+</code></pre></div>
+<div class="admonition success">
+<p class="admonition-title">Nivelamento concluído</p>
+<p>Se a página apareceu, seu Docker está pronto para as trilhas. O
+restante deste guia serve para quando você precisar criar as próprias
+imagens.</p>
+</div>
 <h3 id="passo-3-criacao-do-dockerfile">Passo 3: Criação do Dockerfile<a class="headerlink" href="#passo-3-criacao-do-dockerfile" title="Permanent link">&para;</a></h3>
 <p>Na raiz do seu projeto, crie um arquivo com o nome exato de <code>Dockerfile</code>
 (sem extensão). Este arquivo ditará como a imagem da sua aplicação será
 montada.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c"># Define a imagem base a ser utilizada</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="s">ubuntu:latest</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c"># Executa comandos de atualização no sistema isolado</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">RUN</span><span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>curl
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c"># Define o diretório de trabalho dentro do container</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="c"># Comando padrão que manterá o container em execução</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"bash"</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c"># Define a imagem base a ser utilizada</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">FROM</span><span class="w"> </span><span class="s">ubuntu:latest</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="c"># Executa comandos de atualização no sistema isolado</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="k">RUN</span><span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>curl
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="c"># Define o diretório de trabalho dentro do container</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="c"># Comando padrão que manterá o container em execução</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"bash"</span><span class="p">]</span>
 </code></pre></div>
 <h3 id="caminho-de-estudo-recomendado">Caminho de estudo recomendado<a class="headerlink" href="#caminho-de-estudo-recomendado" title="Permanent link">&para;</a></h3>
 <p>A equipe sugere seguir esta ordem no site oficial
@@ -2330,25 +2496,25 @@ operacionais de forma isolada e previsível.</p>
 <h3 id="exemplo-1-ambiente-de-testes-limpo-com-ubuntu-interativo">Exemplo 1: Ambiente de testes limpo com Ubuntu interativo<a class="headerlink" href="#exemplo-1-ambiente-de-testes-limpo-com-ubuntu-interativo" title="Permanent link">&para;</a></h3>
 <p>Muitas vezes é necessário testar comandos em um sistema operacional
 específico sem afetar a máquina física:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># A flag -it (interativo e alocação de TTY) permite que o terminal não feche.</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>ubuntu<span class="w"> </span>bash
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># A flag -it (interativo e alocação de TTY) permite que o terminal não feche.</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>ubuntu<span class="w"> </span>bash
 </code></pre></div>
 <h3 id="exemplo-2-execucao-de-um-banco-de-dados-temporario">Exemplo 2: Execução de um banco de dados temporário<a class="headerlink" href="#exemplo-2-execucao-de-um-banco-de-dados-temporario" title="Permanent link">&para;</a></h3>
 <p>Para desenvolver aplicações sem instalações complexas na máquina host:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Executa um container do PostgreSQL em segundo plano (-d) e expõe a porta 5432.</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>meu-postgres<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span>:5432<span class="w"> </span>-e<span class="w"> </span><span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>senha_segura<span class="w"> </span>postgres
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Executa um container do PostgreSQL em segundo plano (-d) e expõe a porta 5432.</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>meu-postgres<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span>:5432<span class="w"> </span>-e<span class="w"> </span><span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>senha_segura<span class="w"> </span>postgres
 </code></pre></div>
 <h3 id="exemplo-3-envio-da-imagem-para-um-registry-docker-hub">Exemplo 3: Envio da imagem para um Registry (Docker Hub)<a class="headerlink" href="#exemplo-3-envio-da-imagem-para-um-registry-docker-hub" title="Permanent link">&para;</a></h3>
 <p>Após construir a aplicação, o deploy exige enviar a imagem final para um
 registro:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># 1. Autenticar no Docker Hub</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>docker<span class="w"> </span>login
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># 2. Renomear (tagear) a imagem com o padrão do usuário</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>docker<span class="w"> </span>tag<span class="w"> </span>minha-app:latest<span class="w"> </span>meu-usuario/minha-app:v1.0
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># 3. Enviar para a nuvem</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>docker<span class="w"> </span>push<span class="w"> </span>meu-usuario/minha-app:v1.0
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># 1. Autenticar no Docker Hub</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>docker<span class="w"> </span>login
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="c1"># 2. Renomear (tagear) a imagem com o padrão do usuário</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>docker<span class="w"> </span>tag<span class="w"> </span>minha-app:latest<span class="w"> </span>meu-usuario/minha-app:v1.0
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="c1"># 3. Enviar para a nuvem</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>docker<span class="w"> </span>push<span class="w"> </span>meu-usuario/minha-app:v1.0
 </code></pre></div>
 <hr />
 <h2 id="6-desafios-comuns-e-solucoes">6. Desafios Comuns e Soluções<a class="headerlink" href="#6-desafios-comuns-e-solucoes" title="Permanent link">&para;</a></h2>
@@ -2365,10 +2531,16 @@ interativa (<code>-it</code>) caso precise que ele aguarde comandos.</p>
 exigem privilégios de administrador (<code>root</code>).</p>
 <p><strong>Solução:</strong> Execute utilizando <code>sudo</code> ou adicione seu usuário padrão ao
 grupo <code>docker</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span>
 </code></pre></div>
-<p>Reinicie a sessão em seguida.</p>
-<h3 id="problema-3-erro-port-is-already-allocated-ou-address-already-in-use">Problema 3: Erro "Port is already allocated" ou "Address already in use"<a class="headerlink" href="#problema-3-erro-port-is-already-allocated-ou-address-already-in-use" title="Permanent link">&para;</a></h3>
+<p>Em seguida, reinicie a sessão. No WSL, rode <code>wsl --shutdown</code> no
+PowerShell e abra o Ubuntu de novo.</p>
+<h3 id="problema-3-cannot-connect-to-the-docker-daemon">Problema 3: "Cannot connect to the Docker daemon"<a class="headerlink" href="#problema-3-cannot-connect-to-the-docker-daemon" title="Permanent link">&para;</a></h3>
+<p><strong>Causa:</strong> o serviço do Docker está parado. No WSL, isso pode acontecer
+depois de reiniciar o Windows.</p>
+<p><strong>Solução:</strong> inicie o serviço com <code>sudo service docker start</code>. No macOS,
+use <code>colima start</code>.</p>
+<h3 id="problema-4-erro-port-is-already-allocated-ou-address-already-in-use">Problema 4: Erro "Port is already allocated" ou "Address already in use"<a class="headerlink" href="#problema-4-erro-port-is-already-allocated-ou-address-already-in-use" title="Permanent link">&para;</a></h3>
 <p><strong>Causa:</strong> A porta da máquina hospedeira mapeada com a flag <code>-p</code> já está
 sendo utilizada por outra aplicação ou container.</p>
 <p><strong>Solução:</strong> Pare a aplicação concorrente ou altere o mapeamento (ex.:
@@ -2385,8 +2557,8 @@ de <code>-p 80:80</code> para <code>-p 8080:80</code>).</p>
 <li><strong>Kernel:</strong> Núcleo do sistema operacional compartilhado entre o
     container e a máquina hospedeira.</li>
 <li><strong>Registry:</strong> Serviço de distribuição e armazenamento de imagens.</li>
-<li><strong>WSL 2:</strong> Subsistema do Windows para Linux utilizado para executar
-    o Docker Desktop de forma nativa.</li>
+<li><strong>WSL 2:</strong> Subsistema do Windows para Linux. No trainee, é onde o
+    Docker é instalado no Windows.</li>
 </ul>
 <hr />
 <h2 id="8-referencias-principais">8. Referências Principais<a class="headerlink" href="#8-referencias-principais" title="Permanent link">&para;</a></h2>

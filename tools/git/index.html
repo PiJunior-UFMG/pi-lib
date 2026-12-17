@@ -1388,6 +1388,8 @@
       
         
       
+        
+      
     
     
     
@@ -1443,6 +1445,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../wsl-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL no Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../terminal-bash/" class="md-nav__link">
         
   
@@ -1471,14 +1501,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../wsl-windows/" class="md-nav__link">
+      <a href="../vscode/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    WSL no Windows
+    VS Code
   
 
     
@@ -2520,10 +2550,10 @@
 <h2 id="2-pre-requisitos-e-contexto">2. Pré-requisitos e Contexto<a class="headerlink" href="#2-pre-requisitos-e-contexto" title="Permanent link">&para;</a></h2>
 <p>Antes de iniciar as atividades deste módulo, certifique-se de atender aos seguintes requisitos:</p>
 <ul>
-<li><strong>Conhecimentos básicos de terminal:</strong> saber abrir um terminal (Prompt de Comando ou PowerShell no Windows; Terminal no macOS e Linux) e navegar entre diretórios utilizando o comando <code>cd</code>.</li>
+<li><strong>Conhecimentos básicos de terminal:</strong> saber abrir um terminal (Ubuntu no <a href="../wsl-windows/">WSL</a>, para quem usa Windows; Terminal no macOS e Linux) e navegar entre diretórios utilizando o comando <code>cd</code>.</li>
 <li><strong>Conhecimento prévio de Git:</strong> nenhum conhecimento prévio é exigido.</li>
 <li><strong>Permissões no sistema:</strong> acesso de administrador ou permissão para instalação de pacotes no sistema operacional.</li>
-<li><strong>Material complementar (opcional):</strong> recomenda-se consultar materiais introdutórios sobre navegação em linha de comando ou interfaces gráficas alternativas (como o GitHub Desktop) caso haja dificuldade inicial com o terminal.</li>
+<li><strong>Material complementar (opcional):</strong> consulte o guia de <a href="../terminal-bash/">Terminal Bash</a> caso haja dificuldade inicial com a linha de comando.</li>
 </ul>
 <hr />
 <h2 id="3-estruturacao-e-setup">3. Estruturação e Setup<a class="headerlink" href="#3-estruturacao-e-setup" title="Permanent link">&para;</a></h2>
@@ -2539,7 +2569,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>Windows</strong></td>
-<td style="text-align: left;">Baixe o instalador oficial em <code>https://git-scm.com/downloads</code> e avance mantendo as opções padrão. O pacote instala também o <strong>Git Bash</strong>, um terminal pronto para uso.</td>
+<td style="text-align: left;">Use o Git do Ubuntu, dentro do <a href="../wsl-windows/">WSL</a>. No terminal do Ubuntu, execute <code>sudo apt update &amp;&amp; sudo apt install -y git</code>. <strong>Não use o instalador do Windows.</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>macOS</strong></td>
@@ -2571,6 +2601,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>config<span class="w"> </span>--list
 </code></pre></div>
 <blockquote>
+<p><strong>No Windows:</strong> a configuração feita no Git do Windows não vale para o Ubuntu. Execute os comandos acima no terminal do Ubuntu, mesmo que você já use Git no Windows.</p>
 <p><strong>Atenção:</strong> A flag <code>--global</code> aplica as configurações para todo o usuário no sistema operacional. Em computadores compartilhados, certifique-se de usar seu nome e e-mail corretos, pois essas informações ficam registradas permanentemente no histórico.</p>
 </blockquote>
 <h3 id="33-inicializacao-de-repositorio-e-gitignore">3.3. Inicialização de Repositório e <code>.gitignore</code><a class="headerlink" href="#33-inicializacao-de-repositorio-e-gitignore" title="Permanent link">&para;</a></h3>
@@ -2872,7 +2903,6 @@ Observe que, ao abrir <code>scraper.py</code> na <code>main</code>, a função <
 <li><strong>Documentação Oficial e Downloads do Git:</strong> <a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a></li>
 <li><strong>Pro Git Book (Referência Oficial):</strong> <a href="https://git-scm.com/book/pt-br/v2">https://git-scm.com/book/pt-br/v2</a></li>
 <li><strong>Conventional Commits (Padrão de Mensagens):</strong> <a href="https://www.conventionalcommits.org/pt-br/">https://www.conventionalcommits.org/pt-br/</a></li>
-<li><strong>GitHub Desktop (Alternativa Visual):</strong> <a href="https://desktop.github.com/">https://desktop.github.com/</a></li>
 </ul>
 <hr />
 <h2 id="apendice-exercicios-e-checklist-de-aprendizagem">Apêndice: Exercícios e Checklist de Aprendizagem<a class="headerlink" href="#apendice-exercicios-e-checklist-de-aprendizagem" title="Permanent link">&para;</a></h2>

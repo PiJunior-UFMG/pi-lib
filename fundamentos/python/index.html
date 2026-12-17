@@ -645,10 +645,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#33-criacao-e-ativacao-de-ambiente-virtual" class="md-nav__link">
+  <a href="#33-criacao-do-projeto-e-do-ambiente-virtual" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.3. Criação e Ativação de Ambiente Virtual
+        3.3. Criação do Projeto e do Ambiente Virtual
       
     </span>
   </a>
@@ -1383,6 +1383,8 @@
       
         
       
+        
+      
     
     
     
@@ -1435,6 +1437,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tools/wsl-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL no Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tools/terminal-bash/" class="md-nav__link">
         
   
@@ -1463,14 +1493,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/wsl-windows/" class="md-nav__link">
+      <a href="../../tools/vscode/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    WSL no Windows
+    VS Code
   
 
     
@@ -2046,10 +2076,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#33-criacao-e-ativacao-de-ambiente-virtual" class="md-nav__link">
+  <a href="#33-criacao-do-projeto-e-do-ambiente-virtual" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.3. Criação e Ativação de Ambiente Virtual
+        3.3. Criação do Projeto e do Ambiente Virtual
       
     </span>
   </a>
@@ -2418,7 +2448,7 @@
 <p>Um <strong>ambiente virtual</strong> é um diretório isolado ("caixa") que armazena as bibliotecas e versões específicas necessárias para um único projeto, impedindo que dependências de projetos distintos entrem em conflito no mesmo computador.</p>
 <ul>
 <li>A pasta <code>.venv/</code> deve constar no <code>.gitignore</code> (nunca deve ser versionada).</li>
-<li>O arquivo <code>requirements.txt</code>, que lista todas as bibliotecas instaladas, <strong>deve ser versionado</strong> para que outros integrantes possam reproduzir o mesmo ambiente.</li>
+<li>Os arquivos <code>pyproject.toml</code> e <code>uv.lock</code>, que registram as bibliotecas do projeto, <strong>devem ser versionados</strong> para que outros integrantes possam reproduzir o mesmo ambiente.</li>
 </ul>
 <h3 id="tipos-de-dados-fundamentais">Tipos de Dados Fundamentais<a class="headerlink" href="#tipos-de-dados-fundamentais" title="Permanent link">&para;</a></h3>
 <p>Uma variável funciona como uma caixa etiquetada que armazena um valor em memória. O operador <code>=</code> realiza atribuição ("guarde o valor da direita na variável da esquerda"), e não comparação matemática.</p>
@@ -2474,54 +2504,51 @@
 <h2 id="2-pre-requisitos-e-contexto">2. Pré-requisitos e Contexto<a class="headerlink" href="#2-pre-requisitos-e-contexto" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Estudo conjunto:</strong> recomenda-se estudar este guia em paralelo com <strong><a href="../logica-programacao/">Lógica de Programação</a></strong>, pois programar consiste em traduzir raciocínio lógico em instruções.</li>
-<li><strong>Ambiente operacional:</strong> computador com permissão para instalação de interpretador Python e editor de código.</li>
-<li><strong>Conhecimento prévio de Git:</strong> noções básicas de <code>.gitignore</code> e <em>commits</em> (<a href="../../tools/git/">Git: Fundamentos</a>) para versionamento dos scripts e do arquivo <code>requirements.txt</code>.</li>
+<li><strong>Ambiente operacional:</strong> terminal Linux ou macOS. No Windows, use o terminal do Ubuntu, dentro do <a href="../../tools/wsl-windows/">WSL</a>.</li>
+<li><strong>Conhecimento prévio de Git:</strong> noções básicas de <code>.gitignore</code> e <em>commits</em> (<a href="../../tools/git/">Git: Fundamentos</a>) para versionamento dos scripts e dos arquivos de dependências.</li>
 </ul>
 <hr />
 <h2 id="3-estruturacao-e-setup">3. Estruturação e Setup<a class="headerlink" href="#3-estruturacao-e-setup" title="Permanent link">&para;</a></h2>
 <h3 id="31-instalacao-do-python-3">3.1. Instalação do Python 3<a class="headerlink" href="#31-instalacao-do-python-3" title="Permanent link">&para;</a></h3>
+<p>Na Pi Júnior, o Python é instalado e gerenciado pelo <strong>uv</strong>. Não é preciso baixar o instalador do site oficial.</p>
 <ol>
-<li>Acesse <a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a> e baixe o instalador da versão atual do <strong>Python 3</strong>.</li>
-<li><strong>Importante (Windows):</strong> na primeira tela do instalador, marque obrigatoriamente a caixa <strong>"Add Python to PATH"</strong>. Esquecer essa opção é a causa principal do erro <em>"comando não reconhecido"</em>.</li>
-<li>Valide a instalação abrindo o terminal:</li>
+<li>Instale o uv pela <a href="../../tools/python-uv/#6-instalacao-do-uv">seção 6 do guia</a>.</li>
+<li>Instale o Python e confira a versão:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>--version
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># Em macOS e Linux, o executável geralmente responde por:</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python3<span class="w"> </span>--version
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span><span class="m">3</span>.12
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uv<span class="w"> </span>run<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span>python<span class="w"> </span>--version
 </code></pre></div>
 <h3 id="32-editor-de-codigo">3.2. Editor de Código<a class="headerlink" href="#32-editor-de-codigo" title="Permanent link">&para;</a></h3>
-<p>Recomenda-se a instalação do <strong>Visual Studio Code</strong> acompanhado da extensão oficial <strong>Python</strong> (Microsoft), que fornece destaque de sintaxe, diagnóstico de erros e terminal integrado.</p>
-<h3 id="33-criacao-e-ativacao-de-ambiente-virtual">3.3. Criação e Ativação de Ambiente Virtual<a class="headerlink" href="#33-criacao-e-ativacao-de-ambiente-virtual" title="Permanent link">&para;</a></h3>
-<p>Na pasta raiz do projeto, crie e ative o ambiente virtual:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Criar o ambiente virtual</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Ativar no Windows (PowerShell):</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>.venv<span class="se">\S</span>cripts<span class="se">\A</span>ctivate.ps1
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># Ativar no macOS / Linux:</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+<p>Use o <strong>Visual Studio Code</strong> com a extensão oficial <strong>Python</strong>. O passo a passo, inclusive com WSL, está no guia de <a href="../../tools/vscode/">VS Code</a>.</p>
+<h3 id="33-criacao-do-projeto-e-do-ambiente-virtual">3.3. Criação do Projeto e do Ambiente Virtual<a class="headerlink" href="#33-criacao-do-projeto-e-do-ambiente-virtual" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Criar a pasta e iniciar o projeto</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/projetos/meu-projeto
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nb">cd</span><span class="w"> </span>~/projetos/meu-projeto
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>uv<span class="w"> </span>init<span class="w"> </span>--bare<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># Instalar uma biblioteca (cria o .venv e o uv.lock)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>uv<span class="w"> </span>add<span class="w"> </span>requests
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># Preparar o ambiente de um projeto clonado</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>uv<span class="w"> </span>sync
 </code></pre></div>
-<div class="admonition tip">
-<p class="admonition-title">Padrão da Pi Júnior: <code>uv</code></p>
-<p>Nos projetos e nas trilhas de trainee usamos o <strong>uv</strong> para criar o ambiente e gerenciar dependências (<code>uv sync</code>, <code>uv run</code>, <code>uv add</code>). O <code>venv</code> + <code>pip</code> acima continua válido para entender o que acontece por baixo; para o dia a dia, siga <a href="../../tools/python-uv/">Ambientes virtuais Python e uv</a>.</p>
-</div>
-<p>Quando ativo, o terminal exibirá o prefixo <code>(.venv)</code> no início da linha. Com o ambiente ativo, gerencie as dependências:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Instalar uma biblioteca</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>pip<span class="w"> </span>install<span class="w"> </span>requests
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Exportar dependências instaladas para arquivo versionável</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements.txt
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Instalar dependências de um projeto clonado</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<p>Com <code>uv run</code>, não é preciso ativar o ambiente. Para entender os arquivos criados, veja <a href="../../tools/python-uv/">Ambientes virtuais Python e uv</a>.</p>
+<details class="note">
+<summary>O que acontece por baixo: <code>venv</code> e <code>pip</code></summary>
+<p>O uv substitui duas ferramentas que você ainda vai encontrar em projetos e tutoriais. O equivalente no terminal Linux é:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv<span class="w">              </span><span class="c1"># cria o ambiente</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">          </span><span class="c1"># ativa; o prompt passa a mostrar (.venv)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>pip<span class="w"> </span>install<span class="w"> </span>requests<span class="w">               </span><span class="c1"># instala uma biblioteca</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements.txt<span class="w">      </span><span class="c1"># registra as dependências</span>
 </code></pre></div>
+<p>Em um mesmo projeto, não misture os dois caminhos.</p>
+</details>
 <h3 id="34-execucao-de-scripts-e-modo-interativo">3.4. Execução de Scripts e Modo Interativo<a class="headerlink" href="#34-execucao-de-scripts-e-modo-interativo" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Executar um arquivo Python</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>python<span class="w"> </span>&lt;MEU_SCRIPT&gt;.py
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>uv<span class="w"> </span>run<span class="w"> </span>&lt;MEU_SCRIPT&gt;.py
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># Abrir o modo interativo (REPL) para testes rápidos de linha única</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>python
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>uv<span class="w"> </span>run<span class="w"> </span>python
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># Para sair do REPL: exit()</span>
 </code></pre></div>
 <hr />
@@ -2715,7 +2742,7 @@
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>mkdir<span class="w"> </span>analisador
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nb">cd</span><span class="w"> </span>analisador
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>git<span class="w"> </span>init
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>uv<span class="w"> </span>init<span class="w"> </span>--bare<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>mkdir<span class="w"> </span>dados
 </code></pre></div>
 Crie o arquivo <code>.gitignore</code> contendo <code>.venv/</code> e <code>dados/</code>.</p>
@@ -2770,7 +2797,7 @@ Crie o arquivo <code>.gitignore</code> contendo <code>.venv/</code> e <code>dado
 <a id="__codelineno-15-48" name="__codelineno-15-48" href="#__codelineno-15-48"></a><span class="n">salvar</span><span class="p">(</span><span class="n">produtos</span><span class="p">)</span>
 </code></pre></div>
 <h4 id="passo-3-executar-e-conferir">Passo 3: Executar e conferir<a class="headerlink" href="#passo-3-executar-e-conferir" title="Permanent link">&para;</a></h4>
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>python<span class="w"> </span>analisador.py
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>uv<span class="w"> </span>run<span class="w"> </span>analisador.py
 </code></pre></div>
 <em>Saída esperada:</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>Preco medio: R$ 271.20
@@ -2843,7 +2870,6 @@ Verifique no <code>git status</code> que <code>.venv/</code> e <code>dados/</cod
 <hr />
 <h2 id="7-referencias">7. Referências<a class="headerlink" href="#7-referencias" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Python Downloads e Documentação Oficial:</strong> <a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a></li>
 <li><strong>Documentação Oficial Python 3 (Tutorial em Português):</strong> <a href="https://docs.python.org/pt-br/3/tutorial/">https://docs.python.org/pt-br/3/tutorial/</a></li>
 <li><strong>Guia PEP 8 (Estilo de Código Python):</strong> <a href="https://peps.python.org/pep-0008/">https://peps.python.org/pep-0008/</a></li>
 <li><strong>Visual Studio Code Python Extension:</strong> <a href="https://marketplace.visualstudio.com/items?itemName=ms-python.python">https://marketplace.visualstudio.com/items?itemName=ms-python.python</a></li>
@@ -2866,7 +2892,7 @@ Verifique no <code>git status</code> que <code>.venv/</code> e <code>dados/</cod
 </ol>
 <h3 id="checklist-de-aprendizagem">Checklist de Aprendizagem<a class="headerlink" href="#checklist-de-aprendizagem" title="Permanent link">&para;</a></h3>
 <ul>
-<li>[ ] Criar e ativar um ambiente virtual.</li>
+<li>[ ] Criar um projeto com <code>uv</code> e executar um script com <code>uv run</code>.</li>
 <li>[ ] Distinguir <code>=</code> de <code>==</code>.</li>
 <li>[ ] Escrever <code>if</code>/<code>elif</code>/<code>else</code> com indentação correta.</li>
 <li>[ ] Percorrer uma lista com <code>for</code> e usar o padrão do acumulador.</li>

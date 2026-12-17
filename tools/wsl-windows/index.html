@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://pijunior-ufmg.github.io/pi-lib/tools/wsl-windows/">
       
       
-        <link rel="prev" href="../terminal-bash/">
+        <link rel="prev" href="../dockerhub/">
       
       
-        <link rel="next" href="../devtools/">
+        <link rel="next" href="../terminal-bash/">
       
       
         
@@ -913,6 +913,8 @@
       
         
       
+        
+      
     
     
     
@@ -960,34 +962,6 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../terminal-bash/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Terminal Bash
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -1106,10 +1080,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-por-que-a-pi-junior-recomenda-o-wsl" class="md-nav__link">
+  <a href="#3-por-que-a-pi-junior-adota-o-wsl" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Por que a Pi Júnior recomenda o WSL
+        3. Por que a Pi Júnior adota o WSL
       
     </span>
   </a>
@@ -1151,10 +1125,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#52-escolher-a-distribuicao" class="md-nav__link">
+  <a href="#52-conferir-a-distribuicao" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.2 Escolher a distribuição
+        5.2 Conferir a distribuição
       
     </span>
   </a>
@@ -1316,6 +1290,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#12-proximos-passos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Próximos passos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#referencias" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1330,6 +1315,62 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terminal-bash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminal Bash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vscode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VS Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1861,10 +1902,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-por-que-a-pi-junior-recomenda-o-wsl" class="md-nav__link">
+  <a href="#3-por-que-a-pi-junior-adota-o-wsl" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Por que a Pi Júnior recomenda o WSL
+        3. Por que a Pi Júnior adota o WSL
       
     </span>
   </a>
@@ -1906,10 +1947,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#52-escolher-a-distribuicao" class="md-nav__link">
+  <a href="#52-conferir-a-distribuicao" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.2 Escolher a distribuição
+        5.2 Conferir a distribuição
       
     </span>
   </a>
@@ -2071,6 +2112,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#12-proximos-passos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Próximos passos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#referencias" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2111,11 +2163,13 @@
 <p class="admonition-title">Para quem é este guia</p>
 <p>Para trainees e membros da Pi Júnior que usam <strong>Windows 10 ou 11</strong> e querem desenvolver em um
 ambiente Linux sem precisar de outro computador, de dual boot ou de uma máquina virtual completa.</p>
+<p><strong>No trainee, o uso do WSL é obrigatório no Windows.</strong> Os demais guias da Pi lib partem dele: depois de
+instalar, siga sempre as instruções de <strong>Linux</strong>, no terminal do Ubuntu.</p>
 <p><strong>Tempo estimado:</strong> de 30 a 45 minutos (a maior parte é download e reinicialização).</p>
 </div>
 <p><strong>Ao final, você será capaz de:</strong></p>
 <ul>
-<li>explicar o que é o WSL e por que a Pi Júnior o recomenda;</li>
+<li>explicar o que é o WSL e por que a Pi Júnior o adota;</li>
 <li>instalar o WSL com uma distribuição Linux e criar seu usuário;</li>
 <li>abrir o Linux pelo Windows Terminal;</li>
 <li>abrir projetos do Linux no VS Code com o comando <code>code .</code>.</li>
@@ -2173,12 +2227,14 @@ limitações de compatibilidade. <strong>Instalações novas usam o WSL 2 por pa
 </tr>
 </tbody>
 </table>
-<p>!!! "Cuidado com a localização dos projetos"
-    Acessar arquivos do Windows pelo Linux (<code>/mnt/c/...</code>) é <strong>bem mais lento</strong> do que usar os arquivos
-    do próprio Linux (<code>~</code>). Guarde os seus projetos de desenvolvimento <strong>dentro do Linux</strong>
-    (por exemplo, em <code>~/projetos</code>). Veja a seção 8.</p>
+<div class="admonition warning">
+<p class="admonition-title">Cuidado com a localização dos projetos</p>
+<p>Acessar arquivos do Windows pelo Linux (<code>/mnt/c/...</code>) é <strong>bem mais lento</strong> do que usar os arquivos
+do próprio Linux (<code>~</code>). Guarde os seus projetos de desenvolvimento <strong>dentro do Linux</strong>
+(por exemplo, em <code>~/projetos</code>). Veja a seção 8.</p>
+</div>
 <hr />
-<h2 id="3-por-que-a-pi-junior-recomenda-o-wsl">3. Por que a Pi Júnior recomenda o WSL<a class="headerlink" href="#3-por-que-a-pi-junior-recomenda-o-wsl" title="Permanent link">&para;</a></h2>
+<h2 id="3-por-que-a-pi-junior-adota-o-wsl">3. Por que a Pi Júnior adota o WSL<a class="headerlink" href="#3-por-que-a-pi-junior-adota-o-wsl" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Paridade com produção:</strong> os servidores onde nossos projetos rodam (scrapers agendados, dashboards,
   chatbots e agentes de IA) são Linux. Desenvolver em Linux reduz o "na minha máquina funciona".</li>
@@ -2200,8 +2256,10 @@ limitações de compatibilidade. <strong>Instalações novas usam o WSL 2 por pa
   Na maioria dos computadores ela já vem ativada; se a instalação reclamar disso, veja a seção 10.</li>
 <li>Conexão com a internet e alguns GB de espaço livre.</li>
 </ul>
-<p>!!! Dica: "Já tenho o WSL"
-    Se você já usa WSL, pule para a seção 6 e confira apenas a versão (<code>wsl --list --verbose</code>, seção 5.4).</p>
+<div class="admonition tip">
+<p class="admonition-title">Já tenho o WSL</p>
+<p>Se você já usa WSL, pule para a seção 6 e confira apenas a versão (<code>wsl --list --verbose</code>, seção 5.4).</p>
+</div>
 <hr />
 <h2 id="5-instalacao-e-configuracao-inicial">5. Instalação e configuração inicial<a class="headerlink" href="#5-instalacao-e-configuracao-inicial" title="Permanent link">&para;</a></h2>
 <h3 id="51-instalar-o-wsl">5.1 Instalar o WSL<a class="headerlink" href="#51-instalar-o-wsl" title="Permanent link">&para;</a></h3>
@@ -2218,18 +2276,21 @@ limitações de compatibilidade. <strong>Instalações novas usam o WSL 2 por pa
 <p><strong>Reinicie o computador</strong> quando o comando terminar.</p>
 </li>
 </ol>
-<p>!!! "O comando mostrou um texto de ajuda?"
-    Isso acontece quando o WSL já está instalado. Nesse caso, veja as distribuições disponíveis e instale
-    a que quiser: <code>wsl --list --online</code> e depois <code>wsl --install -d Ubuntu</code>.</p>
-<h3 id="52-escolher-a-distribuicao">5.2 Escolher a distribuição<a class="headerlink" href="#52-escolher-a-distribuicao" title="Permanent link">&para;</a></h3>
-<p>A distribuição padrão é o <strong>Ubuntu</strong>, e é a que recomendamos na Pi Júnior (a maioria dos tutoriais usa
-Ubuntu). Também é possível usar o <strong>Debian</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">O comando mostrou um texto de ajuda?</p>
+<p>Isso acontece quando o WSL já está instalado. Nesse caso, veja as distribuições disponíveis e instale
+a que quiser: <code>wsl --list --online</code> e depois <code>wsl --install -d Ubuntu</code>.</p>
+</div>
+<h3 id="52-conferir-a-distribuicao">5.2 Conferir a distribuição<a class="headerlink" href="#52-conferir-a-distribuicao" title="Permanent link">&para;</a></h3>
+<p>Use o <strong>Ubuntu</strong>, que é a distribuição padrão do WSL e a única usada nos guias da Pi Júnior. Se ele não foi
+instalado na etapa anterior, rode:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-online</span>          <span class="c"># mostra as distribuições disponíveis</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span> <span class="n">-d</span> <span class="n">Ubuntu</span>      <span class="c"># instala o Ubuntu</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span> <span class="n">-d</span> <span class="n">Debian</span>      <span class="c"># ou o Debian</span>
 </code></pre></div>
-<p>!!! Dica: "A instalação parou em 0%?"
-    Tente baixar a distribuição antes de instalar: <code>wsl --install --web-download -d Ubuntu</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">A instalação parou em 0%?</p>
+<p>Tente baixar a distribuição antes de instalar: <code>wsl --install --web-download -d Ubuntu</code>.</p>
+</div>
 <h3 id="53-criar-o-usuario-do-linux">5.3 Criar o usuário do Linux<a class="headerlink" href="#53-criar-o-usuario-do-linux" title="Permanent link">&para;</a></h3>
 <p>Depois de reiniciar, a janela do Ubuntu abre sozinha e termina a instalação (pode levar alguns minutos).
 Ela pede:</p>
@@ -2239,9 +2300,11 @@ Ela pede:</p>
 <li><strong>Senha</strong>: ao digitar, <strong>nada aparece na tela</strong> (nem asteriscos). É normal. Digite a senha, aperte
    Enter e repita para confirmar.</li>
 </ol>
-<p>!!! "Anote a senha"
-    Você usará essa senha toda vez que rodar um comando com <code>sudo</code> (comandos de administrador do Linux).
-    Ela é independente da senha do Windows.</p>
+<div class="admonition warning">
+<p class="admonition-title">Anote a senha</p>
+<p>Você usará essa senha toda vez que rodar um comando com <code>sudo</code> (comandos de administrador do Linux).
+Ela é independente da senha do Windows.</p>
+</div>
 <p>Se a janela não abrir sozinha, procure <strong>Ubuntu</strong> no menu Iniciar.</p>
 <h3 id="54-conferir-a-instalacao">5.4 Conferir a instalação<a class="headerlink" href="#54-conferir-a-instalacao" title="Permanent link">&para;</a></h3>
 <p>No PowerShell, rode:</p>
@@ -2255,9 +2318,10 @@ Ela pede:</p>
 <h3 id="55-atualizar-e-instalar-as-ferramentas-basicas">5.5 Atualizar e instalar as ferramentas básicas<a class="headerlink" href="#55-atualizar-e-instalar-as-ferramentas-basicas" title="Permanent link">&para;</a></h3>
 <p>Dentro do terminal do Ubuntu (não no PowerShell), rode:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>-y
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>git<span class="w"> </span>python3<span class="w"> </span>python3-venv<span class="w"> </span>python3-pip<span class="w"> </span>build-essential<span class="w"> </span>curl
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>git<span class="w"> </span>curl<span class="w"> </span>openssh-client<span class="w"> </span>build-essential
 </code></pre></div>
-<p>Depois, configure o Git <strong>dentro do Linux</strong> (ele é separado do Git que você tem no Windows):</p>
+<p>O Python não entra nessa lista: ele é instalado pelo <a href="../python-uv/">uv</a>, em uma etapa seguinte.</p>
+<p>Depois, configure o Git <strong>dentro do Linux</strong> (se você já tem o Git no Windows, ele é separado e não será usado):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"Seu Nome"</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"seu.email@exemplo.com"</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>init.defaultBranch<span class="w"> </span>main
@@ -2265,7 +2329,6 @@ Ela pede:</p>
 <p>Para conferir que tudo está certo:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>cat<span class="w"> </span>/etc/os-release<span class="w">     </span><span class="c1"># mostra a distribuição (Ubuntu)</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>git<span class="w"> </span>--version
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>python3<span class="w"> </span>--version
 </code></pre></div>
 <hr />
 <h2 id="6-integracao-com-o-windows-terminal">6. Integração com o Windows Terminal<a class="headerlink" href="#6-integracao-com-o-windows-terminal" title="Permanent link">&para;</a></h2>
@@ -2278,10 +2341,12 @@ Comando, Ubuntu...). No Windows 11, costuma já vir instalado; no Windows 10, in
 <li>(Opcional) Para abrir o Ubuntu sempre que iniciar o Terminal: <strong>Configurações → Inicialização →
    Perfil padrão</strong> e escolha <strong>Ubuntu</strong>.</li>
 </ol>
-<p>!!! Dica: "Do PowerShell para o Linux"
-    Em uma aba de PowerShell, o comando <code>wsl</code> entra no Linux, e o comando <code>exit</code> volta. Por padrão, o Linux
-    abre na mesma pasta em que você estava no Windows (aparece como <code>/mnt/c/...</code>). Para ir direto à sua
-    pasta no Linux, use <code>wsl ~</code>, ou rode <code>cd ~</code> depois de entrar.</p>
+<div class="admonition tip">
+<p class="admonition-title">Do PowerShell para o Linux</p>
+<p>Em uma aba de PowerShell, o comando <code>wsl</code> entra no Linux, e o comando <code>exit</code> volta. Por padrão, o Linux
+abre na mesma pasta em que você estava no Windows (aparece como <code>/mnt/c/...</code>). Para ir direto à sua
+pasta no Linux, use <code>wsl ~</code>, ou rode <code>cd ~</code> depois de entrar.</p>
+</div>
 <hr />
 <h2 id="7-integracao-com-o-vs-code">7. Integração com o VS Code<a class="headerlink" href="#7-integracao-com-o-vs-code" title="Permanent link">&para;</a></h2>
 <p>O VS Code roda no Windows (a interface), enquanto o terminal, o Python e as ferramentas rodam no Linux.
@@ -2308,8 +2373,10 @@ A extensão oficial faz a ponte entre os dois.</p>
   editando e executando dentro do Linux.</li>
 <li>O terminal integrado do VS Code (<code>Ctrl + '</code>) já abre o <code>bash</code> do Linux, na pasta do projeto.</li>
 </ul>
-<p>!!! "Como saber que deu certo"
-    Dentro do terminal do VS Code, rode <code>uname -a</code>. A resposta deve mencionar <strong>Linux</strong> (e não Windows).</p>
+<div class="admonition success">
+<p class="admonition-title">Como saber que deu certo</p>
+<p>Dentro do terminal do VS Code, rode <code>uname -a</code>. A resposta deve mencionar <strong>Linux</strong> (e não Windows).</p>
+</div>
 <h3 id="73-outra-forma-de-conectar">7.3 Outra forma de conectar<a class="headerlink" href="#73-outra-forma-de-conectar" title="Permanent link">&para;</a></h3>
 <p>Se você já está no VS Code (aberto pelo Windows), aperte <code>F1</code> e use um destes comandos:</p>
 <ul>
@@ -2328,8 +2395,8 @@ modo WSL, abra as Extensões e clique em <strong>Instalar em WSL: Ubuntu</strong
   Alternar entre o Git do Windows e o do WSL no mesmo repositório gera avisos de quebra de linha.</li>
 <li><strong>Abra os arquivos pelo Windows quando precisar:</strong> dentro do Linux, <code>explorer.exe .</code> abre a pasta atual no
   Explorador de Arquivos.</li>
-<li><strong>Ambientes virtuais Python:</strong> funcionam como na documentação de Python da Pi Júnior (<code>python3 -m venv .venv</code>
-  e <code>source .venv/bin/activate</code>). No Ubuntu, isso exige o pacote <code>python3-venv</code>, que instalamos na seção 5.5.</li>
+<li><strong>Ferramentas dentro do WSL:</strong> instale Git, <code>uv</code> e Docker no Ubuntu, e não no Windows. A exceção é o VS Code.</li>
+<li><strong>Ambientes Python:</strong> crie com o <a href="../python-uv/">uv</a>, dentro da pasta do projeto.</li>
 <li><strong>Mantenha atualizado:</strong> de vez em quando, rode <code>wsl --update</code> no PowerShell e <code>sudo apt update &amp;&amp; sudo apt upgrade</code>
   no Ubuntu.</li>
 </ul>
@@ -2378,9 +2445,11 @@ modo WSL, abra as Extensões e clique em <strong>Instalar em WSL: Ubuntu</strong
 </tr>
 </tbody>
 </table>
-<p>!!! Atenção: "Cuidado com <code>wsl --unregister</code>"
-    O comando <code>wsl --unregister &lt;Distribuição&gt;</code> <strong>apaga a distribuição e todos os arquivos dela</strong>, sem
-    possibilidade de recuperar. Antes de usar, copie para fora tudo o que for importante.</p>
+<div class="admonition danger">
+<p class="admonition-title">Cuidado com <code>wsl --unregister</code></p>
+<p>O comando <code>wsl --unregister &lt;Distribuição&gt;</code> <strong>apaga a distribuição e todos os arquivos dela</strong>, sem
+possibilidade de recuperar. Antes de usar, copie para fora tudo o que for importante.</p>
+</div>
 <hr />
 <h2 id="10-problemas-comuns">10. Problemas comuns<a class="headerlink" href="#10-problemas-comuns" title="Permanent link">&para;</a></h2>
 <table>
@@ -2397,7 +2466,11 @@ modo WSL, abra as Extensões e clique em <strong>Instalar em WSL: Ubuntu</strong
 </tr>
 <tr>
 <td>Erro mencionando <strong>virtualização</strong> ao abrir o Ubuntu</td>
-<td>A virtualização está desligada na BIOS/UEFI. Reinicie, entre na BIOS e ative <em>Intel VT-x</em>, <em>AMD-V</em> ou <em>SVM</em>. Se não souber como, peça ajuda ao líder.</td>
+<td>A virtualização está desligada na BIOS/UEFI. Reinicie, entre na BIOS e ative <em>Intel VT-x</em>, <em>AMD-V</em> ou <em>SVM</em>. Se não souber como, peça ajuda ao mentor ou ao líder.</td>
+</tr>
+<tr>
+<td>O computador não atende aos requisitos ou você não é administrador</td>
+<td>Avise o mentor antes de começar a trilha, para combinar uma alternativa.</td>
 </tr>
 <tr>
 <td>Instalação travada em 0%</td>
@@ -2429,12 +2502,22 @@ modo WSL, abra as Extensões e clique em <strong>Instalar em WSL: Ubuntu</strong
 <li>[ ] Rodei <code>wsl --install</code> e reiniciei o computador.</li>
 <li>[ ] Criei meu usuário e minha senha no Ubuntu.</li>
 <li>[ ] <code>wsl --list --verbose</code> mostra a versão <strong>2</strong>.</li>
-<li>[ ] Atualizei o Ubuntu e instalei Git e Python.</li>
+<li>[ ] Atualizei o Ubuntu e instalei o Git.</li>
 <li>[ ] Abro o Ubuntu pelo Windows Terminal.</li>
 <li>[ ] Instalei a extensão <strong>WSL</strong> no VS Code.</li>
 <li>[ ] Rodo <code>code .</code> em uma pasta do Linux e vejo <strong>WSL: Ubuntu</strong> no canto inferior esquerdo.</li>
 <li>[ ] Meus projetos ficam em <code>~/projetos</code>.</li>
 </ul>
+<h2 id="12-proximos-passos">12. Próximos passos<a class="headerlink" href="#12-proximos-passos" title="Permanent link">&para;</a></h2>
+<p>Siga nesta ordem, sempre no terminal do Ubuntu:</p>
+<ol>
+<li><a href="../terminal-bash/">Terminal Bash</a>, até a seção 4.2.</li>
+<li><a href="../vscode/">VS Code</a>: extensões e Python do projeto.</li>
+<li><a href="../git/">Git</a>.</li>
+<li><a href="../github/">GitHub</a>: chave SSH, fork e primeiro Pull Request.</li>
+<li><a href="../python-uv/">Python com uv</a>, seções 5 a 7.</li>
+<li><a href="../docker/">Docker</a>, seção 3.</li>
+</ol>
 <hr />
 <h2 id="referencias">Referências<a class="headerlink" href="#referencias" title="Permanent link">&para;</a></h2>
 <table>
@@ -2467,7 +2550,7 @@ modo WSL, abra as Extensões e clique em <strong>Instalar em WSL: Ubuntu</strong
 </tr>
 </tbody>
 </table>
-<p><em>Links verificados em: [PREENCHER: dia/mês/ano]</em></p>
+<p><em>Links verificados em: 17/12/2026</em></p>
 
 
 

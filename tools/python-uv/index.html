@@ -911,6 +911,8 @@
       
         
       
+        
+      
     
     
     
@@ -966,6 +968,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../wsl-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL no Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../terminal-bash/" class="md-nav__link">
         
   
@@ -994,14 +1024,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../wsl-windows/" class="md-nav__link">
+      <a href="../vscode/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    WSL no Windows
+    VS Code
   
 
     
@@ -1468,10 +1498,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#62-instalacao-no-linux-e-macos" class="md-nav__link">
+  <a href="#62-instalacao-no-linux-no-wsl-e-no-macos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.2. Instalação no Linux e macOS
+        6.2. Instalação no Linux, no WSL e no macOS
       
     </span>
   </a>
@@ -1494,6 +1524,17 @@
     <span class="md-ellipsis">
       
         6.4. Verificando a instalação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-instalando-o-python-com-o-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5. Instalando o Python com o uv
       
     </span>
   </a>
@@ -2350,10 +2391,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#62-instalacao-no-linux-e-macos" class="md-nav__link">
+  <a href="#62-instalacao-no-linux-no-wsl-e-no-macos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.2. Instalação no Linux e macOS
+        6.2. Instalação no Linux, no WSL e no macOS
       
     </span>
   </a>
@@ -2376,6 +2417,17 @@
     <span class="md-ellipsis">
       
         6.4. Verificando a instalação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-instalando-o-python-com-o-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5. Instalando o Python com o uv
       
     </span>
   </a>
@@ -2676,10 +2728,10 @@
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>│       └── site-packages/
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>└── pyvenv.cfg
 </code></pre></div>
-<p>No Windows, os executáveis e scripts ficam normalmente em <code>Scripts/</code>, em vez de <code>bin/</code>.</p>
+<p>No Windows, usamos o WSL, portanto a estrutura é a mesma do Linux.</p>
 <p>Os principais componentes são:</p>
 <ul>
-<li><strong>bin/ ou Scripts/:</strong> contém os executáveis e scripts utilizados pelo ambiente, incluindo o interpretador Python e o script de ativação.</li>
+<li><strong>bin/:</strong> contém os executáveis e scripts utilizados pelo ambiente, incluindo o interpretador Python e o script de ativação.</li>
 <li><strong>lib/:</strong> armazena as bibliotecas instaladas no ambiente, geralmente dentro de <code>site-packages/</code>.</li>
 <li><strong>pyvenv.cfg:</strong> arquivo de configuração que registra informações sobre o ambiente virtual e a instalação base do Python utilizada para criá-lo.</li>
 </ul>
@@ -2977,10 +3029,10 @@
 <p>O uv não exige que o desenvolvedor abandone imediatamente todas as ferramentas anteriores. Ele também oferece uma interface compatível com operações comuns do pip, mas este guia utilizará principalmente o gerenciamento de projetos próprio do uv.</p>
 <h2 id="6-instalacao-do-uv">6. Instalação do uv<a class="headerlink" href="#6-instalacao-do-uv" title="Permanent link">&para;</a></h2>
 <h3 id="61-requisitos">6.1. Requisitos<a class="headerlink" href="#61-requisitos" title="Permanent link">&para;</a></h3>
-<p>O uv pode ser instalado em sistemas Linux, macOS e Windows.</p>
+<p>O uv funciona em Linux e macOS. No Windows, instale-o dentro do <a href="../wsl-windows/">WSL</a>, obrigatório no trainee.</p>
 <p>Uma característica importante é que o uv pode ser instalado sem que o Python esteja previamente instalado, pois os instaladores oficiais disponibilizam executáveis prontos para diferentes sistemas.</p>
 <p>Para utilizar os comandos de instalação apresentados a seguir, é necessário ter acesso à internet e a um terminal.</p>
-<h3 id="62-instalacao-no-linux-e-macos">6.2. Instalação no Linux e macOS<a class="headerlink" href="#62-instalacao-no-linux-e-macos" title="Permanent link">&para;</a></h3>
+<h3 id="62-instalacao-no-linux-no-wsl-e-no-macos">6.2. Instalação no Linux, no WSL e no macOS<a class="headerlink" href="#62-instalacao-no-linux-no-wsl-e-no-macos" title="Permanent link">&para;</a></h3>
 <p>A instalação oficial pode ser realizada pelo terminal utilizando <code>curl</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>curl<span class="w"> </span>-LsSf<span class="w"> </span>https://astral.sh/uv/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
 </code></pre></div>
@@ -2998,25 +3050,22 @@
 </code></pre></div>
 <p>Após a instalação, pode ser necessário abrir um novo terminal ou atualizar a sessão do shell para que o executável seja reconhecido pelo sistema.</p>
 <h3 id="63-instalacao-no-windows">6.3. Instalação no Windows<a class="headerlink" href="#63-instalacao-no-windows" title="Permanent link">&para;</a></h3>
-<p>No Windows, a instalação oficial pode ser realizada pelo PowerShell:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">powershell</span> <span class="n">-ExecutionPolicy</span> <span class="n">ByPass</span> <span class="n">-c</span> <span class="s2">"irm https://astral.sh/uv/install.ps1 | iex"</span>
-</code></pre></div>
-<p>Nesse comando:</p>
-<ul>
-<li><code>irm</code> é um alias de <code>Invoke-RestMethod</code>, utilizado para obter o conteúdo do instalador.</li>
-<li><code>iex</code> é um alias de <code>Invoke-Expression</code>, utilizado para executar o conteúdo recebido.</li>
-<li><code>-ExecutionPolicy ByPass</code> permite executar o script sem aplicar as restrições usuais da política de execução naquela chamada.</li>
-</ul>
-<p>É importante executar o comando em um terminal PowerShell, e não no Prompt de Comando tradicional (CMD).</p>
+<p>Abra o terminal do <strong>Ubuntu</strong>, no WSL, e siga a <a href="#62-instalacao-no-linux-no-wsl-e-no-macos">seção 6.2</a>.</p>
+<p>Não use o instalador do PowerShell. Ele instala o uv apenas no Windows, e os projetos do trainee rodam dentro do Ubuntu.</p>
 <h3 id="64-verificando-a-instalacao">6.4. Verificando a instalação<a class="headerlink" href="#64-verificando-a-instalacao" title="Permanent link">&para;</a></h3>
-<p>Independentemente do sistema operacional, podemos verificar se o uv foi instalado corretamente executando:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>uv<span class="w"> </span>--version
+<p>Feche e abra o terminal. Depois, verifique se o uv foi instalado corretamente executando:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>uv<span class="w"> </span>--version
 </code></pre></div>
 <p>O terminal deverá apresentar a versão instalada, por exemplo:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>uv 0.x.x
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>uv 0.x.x
 </code></pre></div>
 <p>O número exibido varia conforme a versão disponível no momento da instalação.</p>
 <p>Caso o terminal informe que o comando <code>uv</code> não foi encontrado, verifique se o diretório de instalação foi adicionado à variável de ambiente <code>PATH</code> e abra uma nova sessão do terminal.</p>
+<h3 id="65-instalando-o-python-com-o-uv">6.5. Instalando o Python com o uv<a class="headerlink" href="#65-instalando-o-python-com-o-uv" title="Permanent link">&para;</a></h3>
+<p>Não é necessário baixar o Python separadamente. O uv instala a versão usada no trainee:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span><span class="m">3</span>.12
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>uv<span class="w"> </span>run<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span>python<span class="w"> </span>--version
+</code></pre></div>
 <h2 id="7-criando-e-gerenciando-um-projeto-com-uv">7. Criando e Gerenciando um Projeto com uv<a class="headerlink" href="#7-criando-e-gerenciando-um-projeto-com-uv" title="Permanent link">&para;</a></h2>
 <p>Nesta seção, será apresentado um fluxo de trabalho completo utilizando o uv. O exemplo consiste na criação de um projeto Python, instalação de bibliotecas, execução de código e sincronização do ambiente.</p>
 <h3 id="71-criando-um-projeto-com-uv-init">7.1. Criando um projeto com <code>uv init</code><a class="headerlink" href="#71-criando-um-projeto-com-uv-init" title="Permanent link">&para;</a></h3>
