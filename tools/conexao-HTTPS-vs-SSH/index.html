@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://pijunior-ufmg.github.io/pi-lib/tools/conexao-HTTPS-vs-SSH/">
       
       
-        <link rel="prev" href="../../fundamentos/python/">
+        <link rel="prev" href="../git/">
       
       
-        <link rel="next" href="../git/">
+        <link rel="next" href="../github/">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>Conexão SSH vs HTTPS no GitHub - pi-lib</title>
+        <title>Conectar ao GitHub (SSH e HTTPS) - pi-lib</title>
       
     
     
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#conexao-local-com-github-https-vs-ssh" class="md-skip">
+        <a href="#conectar-ao-github-ssh-e-https" class="md-skip">
           Pular para conteúdo
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Conexão SSH vs HTTPS no GitHub
+              Conectar ao GitHub (SSH e HTTPS)
             
           </span>
         </div>
@@ -283,7 +283,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="./" class="md-tabs__link">
+        <a href="../git/" class="md-tabs__link">
           
   
   
@@ -655,6 +655,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git: Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -674,7 +702,7 @@
   <span class="md-ellipsis">
     
   
-    Conexão SSH vs HTTPS no GitHub
+    Conectar ao GitHub (SSH e HTTPS)
   
 
     
@@ -692,7 +720,7 @@
   <span class="md-ellipsis">
     
   
-    Conexão SSH vs HTTPS no GitHub
+    Conectar ao GitHub (SSH e HTTPS)
   
 
     
@@ -718,33 +746,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-introducao" class="md-nav__link">
+  <a href="#configurar-o-ssh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Introdução
+        Configurar o SSH
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-pre-requisitos-e-contexto" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Pré-requisitos e Contexto
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. Pré-requisitos e Contexto">
+    <nav class="md-nav" aria-label="Configurar o SSH">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#infraestrutura-e-software" class="md-nav__link">
+  <a href="#1-verifique-se-ja-existe-uma-chave" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Infraestrutura e Software
+        1. Verifique se já existe uma chave
       
     </span>
   </a>
@@ -752,10 +769,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#acessos-e-permissoes" class="md-nav__link">
+  <a href="#2-crie-a-chave" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Acessos e Permissões
+        2. Crie a chave
       
     </span>
   </a>
@@ -763,10 +780,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#conhecimento-pratico-necessario" class="md-nav__link">
+  <a href="#3-copie-a-chave-publica" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Conhecimento Prático Necessário
+        3. Copie a chave pública
       
     </span>
   </a>
@@ -774,10 +791,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#comparativo-conexao-https-vs-conexao-ssh" class="md-nav__link">
+  <a href="#4-cadastre-no-github" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Comparativo: Conexão HTTPS vs. Conexão SSH
+        4. Cadastre no GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-teste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Teste
       
     </span>
   </a>
@@ -790,34 +818,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-estruturacao-e-setup" class="md-nav__link">
+  <a href="#trocar-de-https-para-ssh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Estruturação e Setup
+        Trocar de HTTPS para SSH
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Estruturação e Setup">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erros-comuns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erros comuns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Erros comuns">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#opcao-a-conectando-via-ssh-recomendado" class="md-nav__link">
+  <a href="#permission-denied-publickey" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Opção A: Conectando via SSH (Recomendado)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Opção A: Conectando via SSH (Recomendado)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#passo-1-verificar-chaves-existentes-e-gerar-o-par-de-chaves-ssh-keygen" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Passo 1: Verificar chaves existentes e gerar o par de chaves (ssh-keygen)
+        Permission denied (publickey)
       
     </span>
   </a>
@@ -825,10 +852,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#passo-2-iniciar-o-ssh-agent-e-adicionar-a-chave-privada" class="md-nav__link">
+  <a href="#o-git-pede-usuario-e-senha" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Passo 2: Iniciar o ssh-agent e adicionar a chave privada
+        O Git pede usuário e senha
       
     </span>
   </a>
@@ -836,10 +863,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#passo-3-cadastrar-a-chave-publica-na-conta-do-github" class="md-nav__link">
+  <a href="#support-for-password-authentication-was-removed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Passo 3: Cadastrar a chave pública na conta do GitHub
+        Support for password authentication was removed
       
     </span>
   </a>
@@ -847,38 +874,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#passo-4-testar-a-conexao-ssh" class="md-nav__link">
+  <a href="#permission-to-denied-to" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Passo 4: Testar a conexão SSH
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#opcao-b-conectando-via-https-token-credential-manager" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Opção B: Conectando via HTTPS (Token / Credential Manager)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Opção B: Conectando via HTTPS (Token / Credential Manager)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#passo-1-gerar-um-personal-access-token-pat" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Passo 1: Gerar um Personal Access Token (PAT)
+        Permission to ... denied to ...
       
     </span>
   </a>
@@ -886,26 +885,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#passo-2-autenticar-na-primeira-operacao-remota" class="md-nav__link">
+  <a href="#repository-not-found" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Passo 2: Autenticar na primeira operação remota
+        Repository not found
       
     </span>
   </a>
   
 </li>
         
-      </ul>
-    </nav>
-  
-</li>
-        
           <li class="md-nav__item">
-  <a href="#caminho-de-estudo-recomendado" class="md-nav__link">
+  <a href="#connection-timed-out-na-porta-22" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Caminho de estudo recomendado
+        Connection timed out na porta 22
       
     </span>
   </a>
@@ -918,138 +912,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-aplicacao-pratica" class="md-nav__link">
+  <a href="#usar-https-com-token" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Aplicação Prática
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4. Aplicação Prática">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#comandos-essenciais-de-conexao-e-sincronizacao" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Comandos Essenciais de Conexão e Sincronização
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-casos-de-uso-e-exemplos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Casos de Uso e Exemplos
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="5. Casos de Uso e Exemplos">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#exemplo-1-fluxo-completo-conectado-via-ssh" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exemplo 1: Fluxo Completo Conectado via SSH
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#exemplo-2-clonando-e-enviando-alteracoes-via-https" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exemplo 2: Clonando e Enviando Alterações via HTTPS
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#exemplo-3-migrar-um-repositorio-ja-clonado-de-https-para-ssh" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exemplo 3: Migrar um Repositório já Clonado de HTTPS para SSH
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-desafios-comuns-e-solucoes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Desafios Comuns e Soluções
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6. Desafios Comuns e Soluções">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#problema-1-erro-permission-denied-publickey-ao-executar-push-pull-ou-clone" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Problema 1: Erro "Permission denied (publickey)" ao executar push, pull ou clone
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#problema-2-erro-support-for-password-authentication-was-removed-no-https" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Problema 2: Erro "Support for password authentication was removed" no HTTPS
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#problema-3-erro-ssh-connect-to-host-githubcom-port-22-connection-timed-out" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Problema 3: Erro "ssh: connect to host github.com port 22: Connection timed out"
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-glossario-de-termos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Glossário de Termos
+        Usar HTTPS com token
       
     </span>
   </a>
@@ -1057,10 +923,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-referencias-principais" class="md-nav__link">
+  <a href="#ssh-ou-https" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. Referências Principais
+        SSH ou HTTPS?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências
       
     </span>
   </a>
@@ -1071,34 +948,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../git/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Git: Fundamentos
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1920,33 +1769,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-introducao" class="md-nav__link">
+  <a href="#configurar-o-ssh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Introdução
+        Configurar o SSH
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-pre-requisitos-e-contexto" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Pré-requisitos e Contexto
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. Pré-requisitos e Contexto">
+    <nav class="md-nav" aria-label="Configurar o SSH">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#infraestrutura-e-software" class="md-nav__link">
+  <a href="#1-verifique-se-ja-existe-uma-chave" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Infraestrutura e Software
+        1. Verifique se já existe uma chave
       
     </span>
   </a>
@@ -1954,10 +1792,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#acessos-e-permissoes" class="md-nav__link">
+  <a href="#2-crie-a-chave" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Acessos e Permissões
+        2. Crie a chave
       
     </span>
   </a>
@@ -1965,10 +1803,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#conhecimento-pratico-necessario" class="md-nav__link">
+  <a href="#3-copie-a-chave-publica" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Conhecimento Prático Necessário
+        3. Copie a chave pública
       
     </span>
   </a>
@@ -1976,10 +1814,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#comparativo-conexao-https-vs-conexao-ssh" class="md-nav__link">
+  <a href="#4-cadastre-no-github" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Comparativo: Conexão HTTPS vs. Conexão SSH
+        4. Cadastre no GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-teste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Teste
       
     </span>
   </a>
@@ -1992,34 +1841,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-estruturacao-e-setup" class="md-nav__link">
+  <a href="#trocar-de-https-para-ssh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Estruturação e Setup
+        Trocar de HTTPS para SSH
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Estruturação e Setup">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erros-comuns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erros comuns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Erros comuns">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#opcao-a-conectando-via-ssh-recomendado" class="md-nav__link">
+  <a href="#permission-denied-publickey" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Opção A: Conectando via SSH (Recomendado)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Opção A: Conectando via SSH (Recomendado)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#passo-1-verificar-chaves-existentes-e-gerar-o-par-de-chaves-ssh-keygen" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Passo 1: Verificar chaves existentes e gerar o par de chaves (ssh-keygen)
+        Permission denied (publickey)
       
     </span>
   </a>
@@ -2027,10 +1875,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#passo-2-iniciar-o-ssh-agent-e-adicionar-a-chave-privada" class="md-nav__link">
+  <a href="#o-git-pede-usuario-e-senha" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Passo 2: Iniciar o ssh-agent e adicionar a chave privada
+        O Git pede usuário e senha
       
     </span>
   </a>
@@ -2038,10 +1886,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#passo-3-cadastrar-a-chave-publica-na-conta-do-github" class="md-nav__link">
+  <a href="#support-for-password-authentication-was-removed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Passo 3: Cadastrar a chave pública na conta do GitHub
+        Support for password authentication was removed
       
     </span>
   </a>
@@ -2049,38 +1897,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#passo-4-testar-a-conexao-ssh" class="md-nav__link">
+  <a href="#permission-to-denied-to" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Passo 4: Testar a conexão SSH
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#opcao-b-conectando-via-https-token-credential-manager" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Opção B: Conectando via HTTPS (Token / Credential Manager)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Opção B: Conectando via HTTPS (Token / Credential Manager)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#passo-1-gerar-um-personal-access-token-pat" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Passo 1: Gerar um Personal Access Token (PAT)
+        Permission to ... denied to ...
       
     </span>
   </a>
@@ -2088,26 +1908,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#passo-2-autenticar-na-primeira-operacao-remota" class="md-nav__link">
+  <a href="#repository-not-found" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Passo 2: Autenticar na primeira operação remota
+        Repository not found
       
     </span>
   </a>
   
 </li>
         
-      </ul>
-    </nav>
-  
-</li>
-        
           <li class="md-nav__item">
-  <a href="#caminho-de-estudo-recomendado" class="md-nav__link">
+  <a href="#connection-timed-out-na-porta-22" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Caminho de estudo recomendado
+        Connection timed out na porta 22
       
     </span>
   </a>
@@ -2120,138 +1935,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-aplicacao-pratica" class="md-nav__link">
+  <a href="#usar-https-com-token" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Aplicação Prática
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4. Aplicação Prática">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#comandos-essenciais-de-conexao-e-sincronizacao" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Comandos Essenciais de Conexão e Sincronização
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-casos-de-uso-e-exemplos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Casos de Uso e Exemplos
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="5. Casos de Uso e Exemplos">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#exemplo-1-fluxo-completo-conectado-via-ssh" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exemplo 1: Fluxo Completo Conectado via SSH
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#exemplo-2-clonando-e-enviando-alteracoes-via-https" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exemplo 2: Clonando e Enviando Alterações via HTTPS
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#exemplo-3-migrar-um-repositorio-ja-clonado-de-https-para-ssh" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exemplo 3: Migrar um Repositório já Clonado de HTTPS para SSH
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-desafios-comuns-e-solucoes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Desafios Comuns e Soluções
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6. Desafios Comuns e Soluções">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#problema-1-erro-permission-denied-publickey-ao-executar-push-pull-ou-clone" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Problema 1: Erro "Permission denied (publickey)" ao executar push, pull ou clone
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#problema-2-erro-support-for-password-authentication-was-removed-no-https" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Problema 2: Erro "Support for password authentication was removed" no HTTPS
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#problema-3-erro-ssh-connect-to-host-githubcom-port-22-connection-timed-out" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Problema 3: Erro "ssh: connect to host github.com port 22: Connection timed out"
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-glossario-de-termos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Glossário de Termos
+        Usar HTTPS com token
       
     </span>
   </a>
@@ -2259,10 +1946,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-referencias-principais" class="md-nav__link">
+  <a href="#ssh-ou-https" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. Referências Principais
+        SSH ou HTTPS?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências
       
     </span>
   </a>
@@ -2294,289 +1992,204 @@
   
 
 
-<h1 id="conexao-local-com-github-https-vs-ssh">Conexão Local com GitHub (HTTPS vs. SSH)<a class="headerlink" href="#conexao-local-com-github-https-vs-ssh" title="Permanent link">&para;</a></h1>
-<p>A conexão entre o computador do desenvolvedor e os servidores do <strong>GitHub</strong> exige um protocolo seguro de autenticação para validar sua identidade antes de permitir o envio (<code>push</code>) ou a atualização (<code>pull</code>) de códigos. Sem essa configuração, qualquer tentativa de sincronização remota resulta em falhas de permissão e bloqueio de acesso aos repositórios da equipe.</p>
-<p>Para estabelecer esse vínculo, o GitHub disponibiliza dois protocolos distintos: <strong>HTTPS</strong> (baseado em tokens de acesso e gerenciadores de credenciais) e <strong>SSH</strong> (baseado em criptografia assimétrica com par de chaves). Dominar o funcionamento de ambos permite conectar sua máquina ao GitHub de forma segura e manter um fluxo contínuo de trabalho sem interrupções.</p>
+<h1 id="conectar-ao-github-ssh-e-https">Conectar ao GitHub (SSH e HTTPS)<a class="headerlink" href="#conectar-ao-github-ssh-e-https" title="Permanent link">&para;</a></h1>
+<p>Para enviar código, o GitHub precisa saber quem você é. A senha da conta <strong>não funciona</strong> no terminal: usa-se uma <strong>chave SSH</strong> ou um <strong>token</strong>, com HTTPS.</p>
+<p><strong>Na Pi Júnior, use SSH.</strong> A configuração é feita uma vez por computador e leva cerca de 5 minutos.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">O que você precisa</th>
+<th style="text-align: left;">Onde está</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Conectar pela primeira vez</td>
+<td style="text-align: left;"><a href="#configurar-o-ssh">Configurar o SSH</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Resolver um erro</td>
+<td style="text-align: left;"><a href="#erros-comuns">Erros comuns</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Trocar um repositório de HTTPS para SSH</td>
+<td style="text-align: left;"><a href="#trocar-de-https-para-ssh">Trocar de HTTPS para SSH</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Usar uma rede que bloqueia o SSH</td>
+<td style="text-align: left;"><a href="#connection-timed-out-na-porta-22">A porta 22 está bloqueada</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Entender a diferença entre os dois</td>
+<td style="text-align: left;"><a href="#ssh-ou-https">SSH ou HTTPS?</a></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">No Windows, use o terminal do Ubuntu</p>
+<p>Rode todos os comandos no Ubuntu, dentro do <a href="../wsl-windows/">WSL</a>, e não no Git Bash nem no PowerShell. Uma chave criada no Windows não é encontrada pelo Ubuntu.</p>
+</div>
 <hr />
-<h2 id="1-introducao">1. Introdução<a class="headerlink" href="#1-introducao" title="Permanent link">&para;</a></h2>
-<p>Para configurar a comunicação remota de forma estruturada, é necessário compreender como a máquina local (<em>cliente</em>) prova sua identidade para o servidor remoto do GitHub (<em>host</em>). O processo ocorre por meio de uma etapa inicial de verificação (<em>handshake</em>) antes de qualquer transferência de arquivos.</p>
-<p>Os pilares das conexões remotas incluem:</p>
-<ul>
-<li><strong>Protocolo HTTPS:</strong> Comunicação sobre o protocolo web seguro (porta <code>443</code>). Exige a apresentação de um <em>Personal Access Token (PAT)</em> ou autenticação via navegador para validar cada operação remota.</li>
-<li><strong>Personal Access Token (PAT):</strong> Credencial gerada no painel do GitHub que substitui a senha tradicional da conta em conexões HTTPS, possuindo escopo de permissões e prazo de validade definidos.</li>
-<li><strong>Protocolo SSH (<em>Secure Shell</em>):</strong> Protocolo de rede criptografado (porta <code>22</code>) que autentica a máquina localmente por meio de criptografia assimétrica, dispensando o envio de senhas ou tokens pela rede.</li>
-<li><strong>Chave Privada (<code>id_ed25519</code>):</strong> Arquivo criptográfico secreto armazenado exclusivamente no computador do desenvolvedor. Funciona como a assinatura digital da máquina e nunca deve ser compartilhada.</li>
-<li><strong>Chave Pública (<code>id_ed25519.pub</code>):</strong> Arquivo criptográfico derivado da chave privada que é cadastrado na conta do GitHub para reconhecer e autorizar conexões vindas da sua máquina.</li>
-<li><strong>Agente SSH (<code>ssh-agent</code>):</strong> Serviço executado em segundo plano no sistema operacional que mantém a chave privada carregada na memória durante a sessão do terminal.</li>
-<li><strong>URL Remota (<code>origin</code>):</strong> Endereço salvo na configuração do repositório local que define qual protocolo (<code>https://...</code> ou <code>git@github.com:...</code>) será utilizado na comunicação com o GitHub.</li>
-</ul>
-<pre class="mermaid"><code>flowchart LR
-    pc["Computador Local (Terminal / Git)"]
-    ssh["Conexão SSH&lt;br&gt;(Chave Privada + Chave Pública)"]
-    https["Conexão HTTPS&lt;br&gt;(Token PAT / Credential Manager)"]
-    gh["Servidor GitHub&lt;br&gt;(Repositório Remoto)"]
-
-    pc --&gt;|"git@github.com:..."| ssh
-    pc --&gt;|"[https://github.com/](https://github.com/)..."| https
-    ssh --&gt;|"Autenticação Criptográfica"| gh
-    https --&gt;|"Autenticação via Credencial"| gh</code></pre>
+<h2 id="configurar-o-ssh">Configurar o SSH<a class="headerlink" href="#configurar-o-ssh" title="Permanent link">&para;</a></h2>
+<p>Antes, tenha uma <a href="https://github.com/signup">conta no GitHub</a> e o <a href="../git/">Git</a> instalado.</p>
+<p>A chave SSH é um par de arquivos: a <strong>privada</strong> fica no seu computador e a <strong>pública</strong> é cadastrada no GitHub.</p>
+<h3 id="1-verifique-se-ja-existe-uma-chave">1. Verifique se já existe uma chave<a class="headerlink" href="#1-verifique-se-ja-existe-uma-chave" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ls<span class="w"> </span>~/.ssh/id_ed25519.pub
+</code></pre></div>
+<p>Se o arquivo aparecer, vá para o passo 3. Se a resposta for <code>No such file or directory</code>, continue.</p>
+<h3 id="2-crie-a-chave">2. Crie a chave<a class="headerlink" href="#2-crie-a-chave" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">"&lt;SEU_EMAIL@EXEMPLO.COM&gt;"</span>
+</code></pre></div>
+<ol>
+<li>Na pergunta sobre o local do arquivo, aperte <strong>Enter</strong> para aceitar o padrão.</li>
+<li>Escolha uma senha para a chave e repita. Nada aparece enquanto você digita; isso é normal. A senha é opcional, mas protege a chave se alguém acessar seu computador.</li>
+</ol>
+<h3 id="3-copie-a-chave-publica">3. Copie a chave pública<a class="headerlink" href="#3-copie-a-chave-publica" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cat<span class="w"> </span>~/.ssh/id_ed25519.pub
+</code></pre></div>
+<p>Copie a linha inteira, que começa com <code>ssh-ed25519</code>.</p>
+<div class="admonition danger">
+<p class="admonition-title">Copie o arquivo certo</p>
+<p>Compartilhe apenas o arquivo que termina em <strong><code>.pub</code></strong>. O <code>id_ed25519</code>, sem extensão, é a chave privada: nunca o envie a ninguém nem o coloque em um repositório.</p>
+</div>
+<h3 id="4-cadastre-no-github">4. Cadastre no GitHub<a class="headerlink" href="#4-cadastre-no-github" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Abra <a href="https://github.com/settings/keys">github.com/settings/keys</a> e clique em <strong>New SSH key</strong>.</li>
+<li>Em <strong>Title</strong>, identifique o computador, como <code>Notebook - WSL</code>.</li>
+<li>Mantenha <strong>Key type</strong> em <code>Authentication Key</code>, cole a chave em <strong>Key</strong> e clique em <strong>Add SSH key</strong>.</li>
+</ol>
+<h3 id="5-teste">5. Teste<a class="headerlink" href="#5-teste" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ssh<span class="w"> </span>-T<span class="w"> </span>git@github.com
+</code></pre></div>
+<p>Na primeira vez, o terminal pergunta se você confia no servidor. Compare o código exibido com as <a href="https://docs.github.com/pt/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints">chaves oficiais do GitHub</a> e digite <code>yes</code>.</p>
+<div class="admonition success">
+<p class="admonition-title">Pronto quando aparecer</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Hi &lt;SEU_USUARIO&gt;! You've successfully authenticated, but GitHub does not provide shell access.
+</code></pre></div>
+</div>
+<p>Ao clonar, copie o endereço em <strong>Code → SSH</strong>. Ele começa com <code>git@github.com:</code>. O próximo passo é o guia de <a href="../github/">GitHub</a>.</p>
+<details class="tip">
+<summary>A senha da chave é pedida toda hora?</summary>
+<p>Guarde a chave na memória até fechar o terminal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>ssh-agent<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ssh-add<span class="w"> </span>~/.ssh/id_ed25519
+</code></pre></div>
+</details>
 <hr />
-<h2 id="2-pre-requisitos-e-contexto">2. Pré-requisitos e Contexto<a class="headerlink" href="#2-pre-requisitos-e-contexto" title="Permanent link">&para;</a></h2>
-<p>Antes de iniciar a configuração da conexão com o GitHub, os seguintes requisitos devem estar estabelecidos:</p>
-<h3 id="infraestrutura-e-software">Infraestrutura e Software<a class="headerlink" href="#infraestrutura-e-software" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Cliente <strong>Git</strong> instalado na máquina hospedeira (no Windows, recomenda-se o uso do <strong>Git Bash</strong>; no Linux e macOS, o terminal nativo já inclui o cliente <strong>OpenSSH</strong>).</li>
-<li>Acesso ao terminal do sistema operacional (Bash, Zsh, PowerShell ou terminal integrado do VS Code).</li>
-</ul>
-<h3 id="acessos-e-permissoes">Acessos e Permissões<a class="headerlink" href="#acessos-e-permissoes" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Conta ativa no <a href="https://github.com/">GitHub</a> (caso ainda não possua, realize o cadastro gratuito em <a href="https://github.com/signup">github.com/signup</a>) com acesso ao painel de configurações (<em>Settings</em>).</li>
-<li>Permissão de leitura e escrita (ou <em>Fork</em> próprio) no repositório remoto que será sincronizado.</li>
-</ul>
-<h3 id="conhecimento-pratico-necessario">Conhecimento Prático Necessário<a class="headerlink" href="#conhecimento-pratico-necessario" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Noções básicas de navegação entre diretórios e execução de comandos via linha de comando (CLI).</li>
-<li>Identidade local configurada no Git (<code>user.name</code> e <code>user.email</code>) correspondente ao e-mail da conta GitHub.</li>
-</ul>
-<h3 id="comparativo-conexao-https-vs-conexao-ssh">Comparativo: Conexão HTTPS vs. Conexão SSH<a class="headerlink" href="#comparativo-conexao-https-vs-conexao-ssh" title="Permanent link">&para;</a></h3>
+<h2 id="trocar-de-https-para-ssh">Trocar de HTTPS para SSH<a class="headerlink" href="#trocar-de-https-para-ssh" title="Permanent link">&para;</a></h2>
+<p>Não é preciso clonar de novo. Na pasta do projeto, veja o endereço atual:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>remote<span class="w"> </span>-v
+</code></pre></div>
+<p>Se ele começar com <code>https://</code>, troque e confira:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>git<span class="w"> </span>remote<span class="w"> </span>set-url<span class="w"> </span>origin<span class="w"> </span>git@github.com:&lt;DONO&gt;/&lt;REPOSITORIO&gt;.git
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>git<span class="w"> </span>remote<span class="w"> </span>-v
+</code></pre></div>
+<p><code>&lt;DONO&gt;</code> é o seu usuário, se você trabalha em um fork, ou a organização, se tem acesso direto ao repositório.</p>
+<hr />
+<h2 id="erros-comuns">Erros comuns<a class="headerlink" href="#erros-comuns" title="Permanent link">&para;</a></h2>
+<h3 id="permission-denied-publickey">Permission denied (publickey)<a class="headerlink" href="#permission-denied-publickey" title="Permanent link">&para;</a></h3>
+<p>O GitHub não reconheceu sua chave. Confira, nesta ordem:</p>
+<ol>
+<li><strong>A chave existe?</strong> <code>ls ~/.ssh/id_ed25519.pub</code> deve mostrar o arquivo. No Windows, rode no Ubuntu. Se não existir, <a href="#2-crie-a-chave">crie a chave</a>.</li>
+<li><strong>Ela está no GitHub?</strong> Compare o resultado de <code>cat ~/.ssh/id_ed25519.pub</code> com as chaves em <a href="https://github.com/settings/keys">github.com/settings/keys</a>.</li>
+<li><strong>O arquivo tem outro nome?</strong> O SSH só procura os nomes padrão. Carregue o seu com <code>eval "$(ssh-agent -s)"</code> e <code>ssh-add ~/.ssh/&lt;NOME_DA_CHAVE&gt;</code>.</li>
+</ol>
+<p>Depois, repita <code>ssh -T git@github.com</code>.</p>
+<h3 id="o-git-pede-usuario-e-senha">O Git pede usuário e senha<a class="headerlink" href="#o-git-pede-usuario-e-senha" title="Permanent link">&para;</a></h3>
+<p>O repositório foi clonado por HTTPS. <a href="#trocar-de-https-para-ssh">Troque para SSH</a>.</p>
+<h3 id="support-for-password-authentication-was-removed">Support for password authentication was removed<a class="headerlink" href="#support-for-password-authentication-was-removed" title="Permanent link">&para;</a></h3>
+<p>Você usou a senha da conta em um endereço HTTPS. <a href="#trocar-de-https-para-ssh">Troque para SSH</a> ou use um <a href="#usar-https-com-token">token</a>.</p>
+<h3 id="permission-to-denied-to">Permission to ... denied to ...<a class="headerlink" href="#permission-to-denied-to" title="Permanent link">&para;</a></h3>
+<p>A conexão funciona, mas você não pode escrever nesse repositório. Em geral, é o oficial clonado no lugar do seu fork. Aponte para o fork:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>git<span class="w"> </span>remote<span class="w"> </span>set-url<span class="w"> </span>origin<span class="w"> </span>git@github.com:&lt;SEU_USUARIO&gt;/&lt;REPOSITORIO&gt;.git
+</code></pre></div>
+<h3 id="repository-not-found">Repository not found<a class="headerlink" href="#repository-not-found" title="Permanent link">&para;</a></h3>
+<p>O endereço está errado ou sua conta não tem acesso ao repositório privado. Confira o endereço com <code>git remote -v</code> e, se estiver certo, peça acesso ao líder do projeto.</p>
+<h3 id="connection-timed-out-na-porta-22">Connection timed out na porta 22<a class="headerlink" href="#connection-timed-out-na-porta-22" title="Permanent link">&para;</a></h3>
+<p>A mensagem completa é <code>ssh: connect to host github.com port 22: Connection timed out</code>. A rede bloqueia o SSH, o que é comum em universidades e empresas. Use o SSH pela porta 443. Abra o arquivo de configuração:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>nano<span class="w"> </span>~/.ssh/config
+</code></pre></div>
+<p>Cole o trecho abaixo, salve com <code>Ctrl + O</code> e <strong>Enter</strong>, e saia com <code>Ctrl + X</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Host github.com
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    Hostname ssh.github.com
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    Port 443
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    User git
+</code></pre></div>
+<p>Teste com <code>ssh -T git@github.com</code>. Os endereços dos repositórios continuam os mesmos.</p>
+<hr />
+<h2 id="usar-https-com-token">Usar HTTPS com token<a class="headerlink" href="#usar-https-com-token" title="Permanent link">&para;</a></h2>
+<p>Use apenas se o SSH não funcionar nem pela porta 443, ou em um computador temporário.</p>
+<ol>
+<li>No GitHub, abra <strong>Settings → Developer settings → Personal access tokens → Tokens (classic)</strong>.</li>
+<li>Clique em <strong>Generate new token (classic)</strong>, dê um nome, escolha um prazo curto e marque <strong><code>repo</code></strong>.</li>
+<li>Clique em <strong>Generate token</strong> e copie o código. Ele não será exibido de novo.</li>
+<li>
+<p>Clone pelo endereço de <strong>Code → HTTPS</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/&lt;DONO&gt;/&lt;REPOSITORIO&gt;.git
+</code></pre></div>
+</li>
+<li>
+<p>Quando o Git pedir <code>Username</code>, informe seu usuário. Em <code>Password</code>, cole o <strong>token</strong>.</p>
+</li>
+</ol>
+<div class="admonition danger">
+<p class="admonition-title">O token vale como uma senha</p>
+<p>Não o coloque em código, mensagens ou repositórios. Se ele vazar, apague-o na mesma página do GitHub.</p>
+</div>
+<hr />
+<h2 id="ssh-ou-https">SSH ou HTTPS?<a class="headerlink" href="#ssh-ou-https" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Critério</th>
-<th style="text-align: left;">Conexão HTTPS</th>
-<th style="text-align: left;">Conexão SSH</th>
+<th style="text-align: left;">SSH</th>
+<th style="text-align: left;">HTTPS</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Método de autenticação</strong></td>
-<td style="text-align: left;">Personal Access Token (PAT) ou Git Credential Manager</td>
-<td style="text-align: left;">Par de chaves criptográficas (pública + privada)</td>
+<td style="text-align: left;"><strong>Como identifica você</strong></td>
+<td style="text-align: left;">Par de chaves</td>
+<td style="text-align: left;">Token de acesso (PAT)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Segurança</strong></td>
-<td style="text-align: left;">Depende do armazenamento local e do prazo de expiração do token</td>
-<td style="text-align: left;">Alta: a chave privada nunca trafega na rede e aceita senha extra (<em>passphrase</em>)</td>
+<td style="text-align: left;"><strong>Configuração</strong></td>
+<td style="text-align: left;">Uma vez por computador</td>
+<td style="text-align: left;">Novo token sempre que o prazo vence</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Configuração inicial</strong></td>
-<td style="text-align: left;">Rápida na primeira conexão, mas exige gerar e renovar tokens periodicamente</td>
-<td style="text-align: left;">Única por máquina (gerar o par de chaves e cadastrar a <code>.pub</code> no GitHub)</td>
+<td style="text-align: left;"><strong>No dia a dia</strong></td>
+<td style="text-align: left;">Não pede usuário nem token</td>
+<td style="text-align: left;">Pode pedir o token de novo</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Praticidade no dia a dia</strong></td>
-<td style="text-align: left;">Pode voltar a pedir credenciais se o token expirar ou o cache falhar</td>
-<td style="text-align: left;">Automática e contínua em todas as operações de <code>push</code> e <code>pull</code></td>
+<td style="text-align: left;"><strong>Endereço</strong></td>
+<td style="text-align: left;"><code>git@github.com:...</code></td>
+<td style="text-align: left;"><code>https://github.com/...</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Porta de rede utilizada</strong></td>
-<td style="text-align: left;">Porta <code>443</code> (padrão web, raramente bloqueada em firewalls)</td>
-<td style="text-align: left;">Porta <code>22</code> (pode sofrer bloqueio em redes corporativas restritas)</td>
+<td style="text-align: left;"><strong>Porta</strong></td>
+<td style="text-align: left;">22, ou 443 com ajuste</td>
+<td style="text-align: left;">443</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Recomendação Pi Júnior</strong></td>
-<td style="text-align: left;">Alternativa para redes que bloqueiam SSH ou uso temporário</td>
-<td style="text-align: left;"><strong>Padrão recomendado</strong> para conectar computadores pessoais ao GitHub</td>
+<td style="text-align: left;"><strong>Na Pi Júnior</strong></td>
+<td style="text-align: left;"><strong>Padrão</strong></td>
+<td style="text-align: left;">Alternativa</td>
 </tr>
 </tbody>
 </table>
+<pre class="mermaid"><code>flowchart LR
+    PC[Seu computador] --&gt;|"SSH: chave privada"| GH[GitHub]
+    PC --&gt;|"HTTPS: token"| GH
+    GH --- K["Chave pública cadastrada&lt;br/&gt;na sua conta"]</code></pre>
 <hr />
-<h2 id="3-estruturacao-e-setup">3. Estruturação e Setup<a class="headerlink" href="#3-estruturacao-e-setup" title="Permanent link">&para;</a></h2>
-<p>Você pode conectar seu computador ao GitHub escolhendo <strong>uma das duas opções</strong> abaixo. A <strong>Opção A (SSH)</strong> é o padrão recomendado para uso contínuo; a <strong>Opção B (HTTPS)</strong> serve como alternativa rápida ou para redes com bloqueio de porta.</p>
-<h3 id="opcao-a-conectando-via-ssh-recomendado">Opção A: Conectando via SSH (Recomendado)<a class="headerlink" href="#opcao-a-conectando-via-ssh-recomendado" title="Permanent link">&para;</a></h3>
-<h4 id="passo-1-verificar-chaves-existentes-e-gerar-o-par-de-chaves-ssh-keygen">Passo 1: Verificar chaves existentes e gerar o par de chaves (<code>ssh-keygen</code>)<a class="headerlink" href="#passo-1-verificar-chaves-existentes-e-gerar-o-par-de-chaves-ssh-keygen" title="Permanent link">&para;</a></h4>
-<p>No terminal (Linux, macOS ou Git Bash no Windows), verifique se já existe um par de chaves na pasta <code>~/.ssh</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ls<span class="w"> </span>-al<span class="w"> </span>~/.ssh
-</code></pre></div>
-<p>Caso não existam arquivos <code>id_ed25519</code> e <code>id_ed25519.pub</code>, gere uma nova chave utilizando o algoritmo <strong>Ed25519</strong> vinculado ao e-mail da sua conta GitHub:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">"seu-email@exemplo.com"</span>
-</code></pre></div>
-<p>Responda às três solicitações no terminal:</p>
-<ol>
-<li><strong><code>Enter file in which to save the key (~/.ssh/id_ed25519):</code></strong> Pressione <strong>Enter</strong> para salvar no diretório padrão.</li>
-<li><strong><code>Enter passphrase (empty for no passphrase):</code></strong> Digite uma senha opcional para proteger a chave (os caracteres ficam ocultos ao digitar) ou pressione <strong>Enter</strong> para deixar sem senha.</li>
-<li><strong><code>Enter same passphrase again:</code></strong> Repita a senha ou pressione <strong>Enter</strong> novamente.</li>
-</ol>
-<h4 id="passo-2-iniciar-o-ssh-agent-e-adicionar-a-chave-privada">Passo 2: Iniciar o <code>ssh-agent</code> e adicionar a chave privada<a class="headerlink" href="#passo-2-iniciar-o-ssh-agent-e-adicionar-a-chave-privada" title="Permanent link">&para;</a></h4>
-<p>Inicialize o agente SSH em segundo plano e registre sua chave privada na sessão atual (no Windows, execute estes comandos no <strong>Git Bash</strong>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># 1. Inicia o serviço ssh-agent</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>ssh-agent<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># 2. Adiciona a chave privada ao agente</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>ssh-add<span class="w"> </span>~/.ssh/id_ed25519
-</code></pre></div>
-<h4 id="passo-3-cadastrar-a-chave-publica-na-conta-do-github">Passo 3: Cadastrar a chave pública na conta do GitHub<a class="headerlink" href="#passo-3-cadastrar-a-chave-publica-na-conta-do-github" title="Permanent link">&para;</a></h4>
-<p>Exiba o conteúdo da sua <strong>chave pública</strong> (arquivo com extensão <strong><code>.pub</code></strong>) no terminal e copie toda a linha exibida:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>cat<span class="w"> </span>~/.ssh/id_ed25519.pub
-</code></pre></div>
-<p><em>(Atalhos para copiar direto para a área de transferência: <code>clip &lt; ~/.ssh/id_ed25519.pub</code> no Windows Git Bash, <code>pbcopy &lt; ~/.ssh/id_ed25519.pub</code> no macOS ou <code>xclip -selection clipboard &lt; ~/.ssh/id_ed25519.pub</code> no Linux).</em></p>
-<p>No navegador, conclua o cadastro no GitHub:</p>
-<ol>
-<li>Acesse o <a href="https://github.com/">GitHub</a>, clique na sua <strong>foto de perfil</strong> (canto superior direito) e entre em <strong>Settings</strong>.</li>
-<li>No menu lateral esquerdo, clique em <strong>SSH and GPG keys</strong> e depois em <strong>New SSH key</strong>.</li>
-<li>Preencha o campo <strong>Title</strong> identificando o equipamento (ex.: <code>Notebook Pessoal</code>), mantenha <strong>Key type</strong> como <code>Authentication Key</code> e cole o texto copiado no campo <strong>Key</strong>.</li>
-<li>Clique em <strong>Add SSH key</strong>.</li>
-</ol>
-<h4 id="passo-4-testar-a-conexao-ssh">Passo 4: Testar a conexão SSH<a class="headerlink" href="#passo-4-testar-a-conexao-ssh" title="Permanent link">&para;</a></h4>
-<p>Valide se a autenticação entre o seu computador e o GitHub está funcionando:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ssh<span class="w"> </span>-T<span class="w"> </span>git@github.com
-</code></pre></div>
-<p>Na primeira execução, digite <strong><code>yes</code></strong> quando o terminal perguntar se deseja confiar na autenticidade do servidor. A resposta esperada é:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Hi seu-usuario! You've successfully authenticated, but GitHub does not provide shell access.
-</code></pre></div>
-<hr />
-<h3 id="opcao-b-conectando-via-https-token-credential-manager">Opção B: Conectando via HTTPS (Token / Credential Manager)<a class="headerlink" href="#opcao-b-conectando-via-https-token-credential-manager" title="Permanent link">&para;</a></h3>
-<p>Caso opte por conectar via <strong>HTTPS</strong>, lembre-se de que o GitHub não aceita mais a senha comum da conta no terminal.</p>
-<h4 id="passo-1-gerar-um-personal-access-token-pat">Passo 1: Gerar um Personal Access Token (PAT)<a class="headerlink" href="#passo-1-gerar-um-personal-access-token-pat" title="Permanent link">&para;</a></h4>
-<ol>
-<li>No <a href="https://github.com/">GitHub</a>, acesse <strong>Settings → Developer settings</strong> (última opção do menu lateral esquerdo).</li>
-<li>Clique em <strong>Personal access tokens → Tokens (classic) → Generate new token (classic)</strong>.</li>
-<li>Defina um nome em <strong>Note</strong>, escolha o prazo de expiração (<strong>Expiration</strong>) e marque a caixa <strong><code>repo</code></strong> (acesso completo aos repositórios).</li>
-<li>Clique em <strong>Generate token</strong> e <strong>copie o código gerado imediatamente</strong> (ele não será exibido novamente).</li>
-</ol>
-<h4 id="passo-2-autenticar-na-primeira-operacao-remota">Passo 2: Autenticar na primeira operação remota<a class="headerlink" href="#passo-2-autenticar-na-primeira-operacao-remota" title="Permanent link">&para;</a></h4>
-<p>Ao executar o primeiro <code>git clone</code> ou <code>git push</code> usando uma URL <code>https://github.com/...</code>:</p>
+<h2 id="referencias">Referências<a class="headerlink" href="#referencias" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Com Git Credential Manager (padrão no Windows/macOS):</strong> Uma janela do navegador será aberta automaticamente para autorizar a conexão com um clique.</li>
-<li><strong>No terminal Linux sem interface gráfica:</strong> O terminal solicitará <code>Username</code> (seu usuário do GitHub) e <code>Password</code> — neste campo, <strong>cole o Personal Access Token</strong> gerado no Passo 1.</li>
-</ul>
-<hr />
-<h3 id="caminho-de-estudo-recomendado">Caminho de estudo recomendado<a class="headerlink" href="#caminho-de-estudo-recomendado" title="Permanent link">&para;</a></h3>
-<p>A equipe sugere seguir esta ordem na documentação oficial do GitHub para aprofundar o tema:</p>
-<ol>
-<li>Ler o guia <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github">About authentication to GitHub</a> para revisar as recomendações oficiais de segurança.</li>
-<li>Estudar a seção <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">Connecting to GitHub with SSH</a> para aprender a gerenciar múltiplas chaves SSH no mesmo computador.</li>
-<li>Consultar <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">Managing your personal access tokens</a> caso precise criar tokens com permissões restritas para automações.</li>
-</ol>
-<hr />
-<h2 id="4-aplicacao-pratica">4. Aplicação Prática<a class="headerlink" href="#4-aplicacao-pratica" title="Permanent link">&para;</a></h2>
-<p>Com a conexão configurada, o fluxo integrado de sincronização entre o computador local e o GitHub ocorre de forma contínua por meio dos comandos de clonagem, atualização e envio.</p>
-<pre class="mermaid"><code>sequenceDiagram
-    participant PC as Computador Local
-    participant GH as GitHub (Remoto)
-
-    PC-&gt;&gt;GH: git clone git@github.com:org/repo.git
-    GH--&gt;&gt;PC: Baixa repositório via conexão autenticada
-    PC-&gt;&gt;GH: git pull origin main
-    GH--&gt;&gt;PC: Sincroniza alterações recentes
-    Note over PC: Edita arquivos, executa git add e git commit
-    PC-&gt;&gt;GH: git push origin main
-    GH--&gt;&gt;PC: Valida chave SSH / Token e grava alterações</code></pre>
-<h3 id="comandos-essenciais-de-conexao-e-sincronizacao">Comandos Essenciais de Conexão e Sincronização<a class="headerlink" href="#comandos-essenciais-de-conexao-e-sincronizacao" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Comando</th>
-<th style="text-align: left;">O que faz</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>ssh -T git@github.com</code></td>
-<td style="text-align: left;">Testa se a chave SSH do computador está autenticando corretamente no GitHub.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>git remote -v</code></td>
-<td style="text-align: left;">Exibe as URLs remotas configuradas no projeto e mostra se usam <code>SSH</code> ou <code>HTTPS</code>.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>git remote set-url origin &lt;url&gt;</code></td>
-<td style="text-align: left;">Altera o protocolo de conexão de um repositório já clonado (ex.: de HTTPS para SSH).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>git clone git@github.com:org/repo.git</code></td>
-<td style="text-align: left;">Clona um repositório do GitHub para o computador utilizando a conexão SSH.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>git pull origin &lt;branch&gt;</code></td>
-<td style="text-align: left;">Baixa e integra as alterações mais recentes do GitHub para o repositório local.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>git add .</code></td>
-<td style="text-align: left;">Prepara todos os arquivos criados ou modificados para o próximo registro.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>git commit -m "&lt;mensagem&gt;"</code></td>
-<td style="text-align: left;">Registra no histórico local o pacote de alterações preparadas.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>git push origin &lt;branch&gt;</code></td>
-<td style="text-align: left;">Envia os registros locais para o GitHub através da conexão configurada.</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="5-casos-de-uso-e-exemplos">5. Casos de Uso e Exemplos<a class="headerlink" href="#5-casos-de-uso-e-exemplos" title="Permanent link">&para;</a></h2>
-<p>Abaixo estão cenários práticos demonstrando como conectar o computador e manter a sincronização contínua com o GitHub.</p>
-<h3 id="exemplo-1-fluxo-completo-conectado-via-ssh">Exemplo 1: Fluxo Completo Conectado via SSH<a class="headerlink" href="#exemplo-1-fluxo-completo-conectado-via-ssh" title="Permanent link">&para;</a></h3>
-<p>No GitHub, clique no botão verde <strong><code>&lt;&gt; Code</code></strong>, selecione a aba <strong>SSH</strong>, copie o endereço (<code>git@github.com:...</code>) e execute o fluxo contínuo:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># 1. Clonar o repositório via SSH</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>git<span class="w"> </span>clone<span class="w"> </span>git@github.com:Pijunior-TRAINEE/trainee-SQL.git
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">cd</span><span class="w"> </span>trainee-SQL
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># 2. Nos dias seguintes, antes de iniciar novas alterações, sincronize o repositório local</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>main
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># 3. Adicionar alterações, registrar e enviar ao GitHub sem pedir senha</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>git<span class="w"> </span>add<span class="w"> </span>.
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"docs: adiciona entrega da atividade"</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
-</code></pre></div>
-<h3 id="exemplo-2-clonando-e-enviando-alteracoes-via-https">Exemplo 2: Clonando e Enviando Alterações via HTTPS<a class="headerlink" href="#exemplo-2-clonando-e-enviando-alteracoes-via-https" title="Permanent link">&para;</a></h3>
-<p>Caso esteja em uma rede que bloqueia a porta SSH (<code>22</code>), copie o endereço na aba <strong>HTTPS</strong> do botão <strong><code>&lt;&gt; Code</code></strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># 1. Clonar o repositório via HTTPS</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>git<span class="w"> </span>clone<span class="w"> </span><span class="o">[</span>https://github.com/Pijunior-TRAINEE/trainee-SQL.git<span class="o">](</span>https://github.com/Pijunior-TRAINEE/trainee-SQL.git<span class="o">)</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nb">cd</span><span class="w"> </span>trainee-SQL
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1"># 2. Enviar alterações (ao solicitar senha no terminal, informe o Personal Access Token)</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>git<span class="w"> </span>add<span class="w"> </span>.
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"docs: atualiza documentacao"</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
-</code></pre></div>
-<h3 id="exemplo-3-migrar-um-repositorio-ja-clonado-de-https-para-ssh">Exemplo 3: Migrar um Repositório já Clonado de HTTPS para SSH<a class="headerlink" href="#exemplo-3-migrar-um-repositorio-ja-clonado-de-https-para-ssh" title="Permanent link">&para;</a></h3>
-<p>Se você clonou um projeto via HTTPS anteriormente e deseja passar a usar sua chave SSH sem precisar baixar o repositório novamente:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># 1. Verificar o protocolo atual (exibirá [https://github.com/](https://github.com/)...)</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>git<span class="w"> </span>remote<span class="w"> </span>-v
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1"># 2. Substituir a URL remota pelo endereço SSH</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>git<span class="w"> </span>remote<span class="w"> </span>set-url<span class="w"> </span>origin<span class="w"> </span>git@github.com:Pijunior-TRAINEE/trainee-SQL.git
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># 3. Confirmar a alteração (exibirá git@github.com:...)</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>git<span class="w"> </span>remote<span class="w"> </span>-v
-</code></pre></div>
-<hr />
-<h2 id="6-desafios-comuns-e-solucoes">6. Desafios Comuns e Soluções<a class="headerlink" href="#6-desafios-comuns-e-solucoes" title="Permanent link">&para;</a></h2>
-<h3 id="problema-1-erro-permission-denied-publickey-ao-executar-push-pull-ou-clone">Problema 1: Erro "Permission denied (publickey)" ao executar push, pull ou clone<a class="headerlink" href="#problema-1-erro-permission-denied-publickey-ao-executar-push-pull-ou-clone" title="Permanent link">&para;</a></h3>
-<p><strong>Causa:</strong> O <code>ssh-agent</code> não está rodando ou não possui a chave privada carregada na sessão atual do terminal, ou a chave pública (<code>.pub</code>) não foi salva na conta do GitHub.</p>
-<p><strong>Solução:</strong> Inicie o agente SSH, carregue a chave privada e teste a conexão antes de repetir o comando:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>ssh-agent<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>ssh-add<span class="w"> </span>~/.ssh/id_ed25519
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>ssh<span class="w"> </span>-T<span class="w"> </span>git@github.com
-</code></pre></div>
-<h3 id="problema-2-erro-support-for-password-authentication-was-removed-no-https">Problema 2: Erro "Support for password authentication was removed" no HTTPS<a class="headerlink" href="#problema-2-erro-support-for-password-authentication-was-removed-no-https" title="Permanent link">&para;</a></h3>
-<p><strong>Causa:</strong> O repositório está configurado com URL <strong>HTTPS</strong> e foi digitada a senha comum da conta do GitHub no lugar de um <em>Personal Access Token</em>.</p>
-<p><strong>Solução:</strong> Gere um <strong>Personal Access Token (PAT)</strong> nas configurações do GitHub para usar como senha ou converta a conexão do repositório para SSH com <code>git remote set-url origin git@github.com:usuario/repositorio.git</code>.</p>
-<h3 id="problema-3-erro-ssh-connect-to-host-githubcom-port-22-connection-timed-out">Problema 3: Erro "ssh: connect to host github.com port 22: Connection timed out"<a class="headerlink" href="#problema-3-erro-ssh-connect-to-host-githubcom-port-22-connection-timed-out" title="Permanent link">&para;</a></h3>
-<p><strong>Causa:</strong> A rede Wi-Fi ou firewall local (comum em redes universitárias ou corporativas) está bloqueando conexões de saída na porta <code>22</code> utilizada pelo SSH.</p>
-<p><strong>Solução:</strong> Utilize a conexão via <strong>HTTPS</strong> (<code>https://github.com/...</code>) ou configure o arquivo <code>~/.ssh/config</code> para conectar via SSH através da porta <code>443</code> (<code>ssh.github.com</code>).</p>
-<hr />
-<h2 id="7-glossario-de-termos">7. Glossário de Termos<a class="headerlink" href="#7-glossario-de-termos" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Agente SSH (<code>ssh-agent</code>):</strong> Programa executado em segundo plano que armazena chaves privadas descriptografadas em memória durante a sessão do terminal.</li>
-<li><strong>Chave Privada:</strong> Arquivo criptográfico secreto (<code>id_ed25519</code>) mantido exclusivamente no computador local para autenticar o usuário.</li>
-<li><strong>Chave Pública:</strong> Arquivo criptográfico (<code>id_ed25519.pub</code>) compartilhado com o GitHub para validar a identidade da chave privada correspondente.</li>
-<li><strong>Handshake:</strong> Processo inicial de negociação e verificação de identidade entre o cliente local e o servidor remoto antes da transferência de dados.</li>
-<li><strong>HTTPS:</strong> Protocolo seguro de comunicação web utilizado pelo GitHub para conexões autenticadas por token ou navegador.</li>
-<li><strong>Origin:</strong> Nome padrão atribuído ao repositório remoto principal vinculado a uma pasta local.</li>
-<li><strong>Personal Access Token (PAT):</strong> Chave alfanumérica gerada no GitHub com permissões específicas para substituir senhas em conexões HTTPS.</li>
-<li><strong>SSH (<em>Secure Shell</em>):</strong> Protocolo de rede criptografado utilizado para estabelecer comunicação segura entre dispositivos sem expor senhas.</li>
-</ul>
-<hr />
-<h2 id="8-referencias-principais">8. Referências Principais<a class="headerlink" href="#8-referencias-principais" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Documentação Oficial GitHub — Conectando ao GitHub com SSH: <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">https://docs.github.com/en/authentication/connecting-to-github-with-ssh</a></li>
-<li>Documentação Oficial GitHub — Gerenciando Personal Access Tokens (HTTPS): <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens</a></li>
-<li>Documentação Oficial GitHub — Solução de Problemas de SSH: <a href="https://docs.github.com/en/authentication/troubleshooting-ssh">https://docs.github.com/en/authentication/troubleshooting-ssh</a></li>
+<li><a href="https://docs.github.com/pt/authentication/connecting-to-github-with-ssh">Conexão com o GitHub por SSH</a></li>
+<li><a href="https://docs.github.com/pt/authentication/troubleshooting-ssh">Solução de problemas de SSH</a></li>
+<li><a href="https://docs.github.com/pt/authentication/troubleshooting-ssh/using-ssh-over-the-https-port">SSH pela porta 443</a></li>
+<li><a href="https://docs.github.com/pt/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">Tokens de acesso pessoal</a></li>
 </ul>
 
 
