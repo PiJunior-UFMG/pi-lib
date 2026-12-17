@@ -11,6 +11,7 @@ copyright: >
 theme:
   name: material
   language: pt-BR
+  favicon: imagens/favicon.png
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
