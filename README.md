@@ -19,7 +19,7 @@ O projeto existe para preservar conhecimento entre semestres, acelerar o onboard
 | Fundamentos | Guias de Lógica de Programação e Python: Fundamentos, com exercícios e checklists de aprendizagem. |
 | Versionamento e colaboração | Git: Fundamentos e GitHub: Colaboração e Code Review, incluindo branches, conflitos e Pull Requests. |
 | Contêineres e deploy | Docker, Docker Compose e Docker Hub aplicados ao fluxo dos projetos. |
-| Desenvolvimento e depuração | Terminal Bash, WSL no Windows e Chrome DevTools. |
+| Desenvolvimento e depuração | WSL no Windows, Terminal Bash, VS Code e Chrome DevTools. |
 | Ambientes e dependências | Ambiente virtual Python e uso do `uv` para gerenciar projetos e dependências. |
 | Documentação | Manual de MkDocs, estrutura de pastas, navegação, imagens e publicação. |
 | Inteligência artificial | Engenharia de contexto, skills e agentes com LLMs no dia a dia da Pi Júnior. |
@@ -39,24 +39,24 @@ O projeto existe para preservar conhecimento entre semestres, acelerar o onboard
 ### Pré-requisitos
 
 - **Git** 2.x ou superior.
-- **Python** 3.12 ou superior.
-- **pip** (incluído na instalação do Python).
+- **[uv](docs/tools/python-uv.md)**, que instala o Python 3.12 e as dependências.
 - Conta no **GitHub** com acesso ao repositório, caso vá contribuir.
 
 ### Passos gerais
 
+No Windows, execute os comandos no terminal do Ubuntu, dentro do [WSL](docs/tools/wsl-windows.md).
+
 ```bash
 # 1. Clonar o repositório
-git clone https://github.com/PiJunior-UFMG/pi-lib.git
+git clone git@github.com:PiJunior-UFMG/pi-lib.git
 cd pi-lib
 
 # 2. Criar e ativar o ambiente virtual
-python -m venv .venv
+uv venv --python 3.12
 source .venv/bin/activate
-# No Windows (PowerShell): .venv\Scripts\Activate.ps1
 
 # 3. Instalar as dependências
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 
 # 4. Rodar localmente com hot reload em http://127.0.0.1:8000
 mkdocs serve

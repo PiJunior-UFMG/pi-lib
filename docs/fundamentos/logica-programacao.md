@@ -351,7 +351,7 @@ Após responder, desfaça a alteração e registre o arquivo `triagem.py` em uma
 ## 7. Referências
 
 * **Python `assert` Statement (Documentação Oficial):** [https://docs.python.org/pt-br/3/reference/simple_stmts.html#the-assert-statement](https://docs.python.org/pt-br/3/reference/simple_stmts.html#the-assert-statement)
-* **Pensamento Computacional e Decomposição (CS Unplugged):** [https://www.csunplugged.org/pt/](https://www.csunplugged.org/pt/)
+* **Pensamento Computacional e Decomposição (CS Unplugged, em inglês):** [https://www.csunplugged.org/en/computational-thinking/](https://www.csunplugged.org/en/computational-thinking/)
 * **Módulos Complementares Pi Júnior:** [Git: Fundamentos](../tools/git.md), [GitHub: Colaboração e Code Review](../tools/github.md) e [Python: Fundamentos](python.md).
 
 ---
