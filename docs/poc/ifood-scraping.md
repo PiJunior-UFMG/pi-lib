@@ -205,9 +205,7 @@ O módulo `processador_ia.py` utiliza formatação rigorosa via JSON para força
 
 ## 7. Referências
 
-* [Documentação Oficial Mitmproxy](https://www.google.com/search?q=https://docs.mitmproxy.org/stable/&utm_source=gemini)
-* [DeepSeek API Reference](https://www.google.com/search?q=https://platform.deepseek.com/api-docs/&utm_source=gemini)
-* [Repositório Interno - coleta_mitm.py](https://github.com/PiJunior-UFMG/Projeto_Ifood/blob/main/src/coleta_mitm.py)
-* [Repositório Interno - filter_json.py](https://github.com/PiJunior-UFMG/Projeto_Ifood/blob/main/scripts/filter_json.py)
-* [Repositório Interno - processador_ia.py](https://github.com/PiJunior-UFMG/Projeto_Ifood/blob/main/scripts/processador_ia.py)
-* [Minificador de JavaScript para Bookmarklets: Toptal JS Minifier](https://www.toptal.com/developers/javascript-minifier?utm_source=gemini)
+* [Documentação Oficial Mitmproxy](https://docs.mitmproxy.org/stable/)
+* [DeepSeek API Reference](https://api-docs.deepseek.com/)
+* Repositório interno `Projeto_Ifood` (privado, acesso restrito à equipe): `src/coleta_mitm.py`, `scripts/filter_json.py` e `scripts/processador_ia.py`.
+* [Minificador de JavaScript para Bookmarklets: Toptal JS Minifier](https://www.toptal.com/developers/javascript-minifier)

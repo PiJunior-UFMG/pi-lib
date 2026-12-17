@@ -96,7 +96,7 @@ Sendo um Projeto Conceito (PoC), a arquitetura `Webhook -> BackgroundTask -> Age
 ## 6. Referências
 * [Repositório Interno](https://github.com/PiJunior-UFMG/POC_PI-importadora)
 * [FastAPI Async Documentation](https://fastapi.tiangolo.com/async/)
-* [Twilio Webhooks & TwiML](https://www.google.com/search?q=https://www.twilio.com/docs/usage/webhooks/whatsapp-webhooks)
+* [Twilio Webhooks & TwiML](https://www.twilio.com/docs/usage/webhooks/messaging-webhooks)
 * [DeepSeek API References](https://platform.deepseek.com/api-docs)
 * [SQLAlchemy Asyncio ORM](https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html)
 * [Ngrok - Expondo serviços locais](https://ngrok.com/docs)

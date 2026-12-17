@@ -96,11 +96,11 @@ Sua estrutura interna varia conforme o sistema operacional. Em sistemas Linux e 
 └── pyvenv.cfg
 ```
 
-No Windows, os executáveis e scripts ficam normalmente em `Scripts/`, em vez de `bin/`.
+No Windows, usamos o WSL, portanto a estrutura é a mesma do Linux.
 
 Os principais componentes são:
 
-- **bin/ ou Scripts/:** contém os executáveis e scripts utilizados pelo ambiente, incluindo o interpretador Python e o script de ativação.
+- **bin/:** contém os executáveis e scripts utilizados pelo ambiente, incluindo o interpretador Python e o script de ativação.
 - **lib/:** armazena as bibliotecas instaladas no ambiente, geralmente dentro de `site-packages/`.
 - **pyvenv.cfg:** arquivo de configuração que registra informações sobre o ambiente virtual e a instalação base do Python utilizada para criá-lo.
 
@@ -394,13 +394,13 @@ O uv não exige que o desenvolvedor abandone imediatamente todas as ferramentas 
 
 ### 6.1. Requisitos
 
-O uv pode ser instalado em sistemas Linux, macOS e Windows.
+O uv funciona em Linux e macOS. No Windows, instale-o dentro do [WSL](wsl-windows.md), obrigatório no trainee.
 
 Uma característica importante é que o uv pode ser instalado sem que o Python esteja previamente instalado, pois os instaladores oficiais disponibilizam executáveis prontos para diferentes sistemas.
 
 Para utilizar os comandos de instalação apresentados a seguir, é necessário ter acesso à internet e a um terminal.
 
-### 6.2. Instalação no Linux e macOS
+### 6.2. Instalação no Linux, no WSL e no macOS
 
 A instalação oficial pode ser realizada pelo terminal utilizando `curl`:
 
@@ -427,23 +427,13 @@ Após a instalação, pode ser necessário abrir um novo terminal ou atualizar a
 
 ### 6.3. Instalação no Windows
 
-No Windows, a instalação oficial pode ser realizada pelo PowerShell:
+Abra o terminal do **Ubuntu**, no WSL, e siga a [seção 6.2](#62-instalacao-no-linux-no-wsl-e-no-macos).
 
-```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
-
-Nesse comando:
-
-- `irm` é um alias de `Invoke-RestMethod`, utilizado para obter o conteúdo do instalador.
-- `iex` é um alias de `Invoke-Expression`, utilizado para executar o conteúdo recebido.
-- `-ExecutionPolicy ByPass` permite executar o script sem aplicar as restrições usuais da política de execução naquela chamada.
-
-É importante executar o comando em um terminal PowerShell, e não no Prompt de Comando tradicional (CMD).
+Não use o instalador do PowerShell. Ele instala o uv apenas no Windows, e os projetos do trainee rodam dentro do Ubuntu.
 
 ### 6.4. Verificando a instalação
 
-Independentemente do sistema operacional, podemos verificar se o uv foi instalado corretamente executando:
+Feche e abra o terminal. Depois, verifique se o uv foi instalado corretamente executando:
 
 ```bash
 uv --version
@@ -458,6 +448,15 @@ uv 0.x.x
 O número exibido varia conforme a versão disponível no momento da instalação.
 
 Caso o terminal informe que o comando `uv` não foi encontrado, verifique se o diretório de instalação foi adicionado à variável de ambiente `PATH` e abra uma nova sessão do terminal.
+
+### 6.5. Instalando o Python com o uv
+
+Não é necessário baixar o Python separadamente. O uv instala a versão usada no trainee:
+
+```bash
+uv python install 3.12
+uv run --python 3.12 python --version
+```
 
 ## 7. Criando e Gerenciando um Projeto com uv
 

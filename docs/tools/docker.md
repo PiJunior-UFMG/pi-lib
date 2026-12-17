@@ -42,8 +42,8 @@ Os pilares da tecnologia incluem:
 -   **Docker Engine:** Parte do Docker que executa e gerencia os
     containers.
 -   **Docker Desktop:** Aplicativo com interface gráfica que já inclui o
-    Docker Engine. Útil principalmente no Windows (integrado via WSL 2)
-    e no macOS.
+    Docker Engine. No trainee, não é necessário: usamos o Docker Engine
+    pelo terminal.
 
 ``` mermaid
 flowchart TD
@@ -63,24 +63,24 @@ requisitos e conhecimentos devem estar estabelecidos:
 
 ### Infraestrutura e Software
 
--   Docker Engine instalado na máquina hospedeira (recomenda-se a
-    utilização nativa via terminal para servidores Linux, ou Docker
-    Desktop para Windows via WSL 2 e macOS).
--   Acesso ao terminal do sistema operacional (Bash, PowerShell ou Zsh).
+-   No Windows, [WSL](wsl-windows.md) com Ubuntu, obrigatório no trainee.
+    Todos os comandos são executados no terminal do Ubuntu.
+-   Acesso ao terminal (Bash ou Zsh). A instalação do Docker está na
+    seção 3.
 
 ### Acessos e Permissões
 
 -   Privilégios de administrador (`root` ou `sudo`) na máquina para
     execução inicial e configuração de grupos de usuário.
--   Conta ativa em um Registry de imagens, como o Docker Hub, para
-    versionamento e armazenamento em nuvem.
+-   Conta no Docker Hub apenas para publicar imagens. Ela não é
+    necessária no nivelamento.
 
 ### Conhecimento Prévio Necessário
 
 -   Noções básicas de navegação e manipulação de arquivos via linha de
     comando (CLI).
--   Entendimento básico sobre o funcionamento de redes e portas em
-    sistemas operacionais.
+-   Nenhum conhecimento prévio de redes. O essencial sobre portas está na
+    seção 3.
 
 ### Comparativo: Máquina Virtual vs. Container
 
@@ -98,15 +98,50 @@ Dockerfile).
 
 ### Passo 1: Instalação
 
-Existem duas formas de usar o Docker:
+Instale o **Docker Engine** e o **Docker Compose** pelo terminal.
 
--   Pelo terminal, instalando apenas o Docker Engine. É a opção
-    recomendada pela documentação oficial para quem pretende usar
-    somente a linha de comando.
--   Pelo Docker Desktop, com interface gráfica.
+=== "Windows com WSL"
 
-O guia oficial de instalação está em
-<https://docs.docker.com/get-started/>.
+    No terminal do **Ubuntu**:
+
+    ```bash
+    sudo apt update
+    sudo apt install -y docker.io docker-compose-v2
+    sudo usermod -aG docker $USER
+    ```
+
+    O último comando permite usar o Docker sem `sudo`. Para ele valer, abra o **PowerShell**, rode `wsl --shutdown` e abra o Ubuntu de novo.
+
+    Se o Docker não estiver ativo, inicie o serviço no Ubuntu:
+
+    ```bash
+    sudo service docker start
+    ```
+
+=== "Linux (Ubuntu)"
+
+    ```bash
+    sudo apt update
+    sudo apt install -y docker.io docker-compose-v2
+    sudo usermod -aG docker $USER
+    sudo systemctl enable --now docker
+    ```
+
+    Encerre a sessão e entre de novo, para usar o Docker sem `sudo`. Em outras distribuições, siga a [documentação oficial](https://docs.docker.com/engine/install/).
+
+=== "macOS"
+
+    Com o [Homebrew](https://brew.sh/):
+
+    ```bash
+    brew install docker docker-compose colima
+    colima start
+    ```
+
+    Se `docker compose version` não funcionar, siga as instruções exibidas pelo Homebrew ao final da instalação.
+
+!!! warning "Escolha uma instalação só"
+    Se você já usa o Docker Desktop com a integração do WSL ativada, não instale o Docker de novo no Ubuntu.
 
 ### Passo 2: Validação da Instalação
 
@@ -121,6 +156,73 @@ docker run hello-world
 Se a instalação estiver correta, este comando fará o download de uma
 imagem de teste, criará um container, exibirá uma mensagem de sucesso no
 terminal e será encerrado.
+
+Confira também o Compose, usado nas trilhas para subir bancos de dados:
+
+``` bash
+docker compose version
+```
+
+### Portas: como acessar o que está no container
+
+Uma **porta** é um número que identifica um programa na máquina. O
+endereço `localhost:8080` significa "o programa que atende na porta 8080
+deste computador".
+
+O container é isolado, e suas portas não ficam acessíveis de fora. Para
+liberar uma, ligue uma porta do computador a uma porta do container:
+
+``` text
+-p 8080:80
+   │    └── porta dentro do container
+   └─────── porta no seu computador
+```
+
+Cada porta do computador só pode ser usada por um programa por vez.
+
+### Teste completo: um site em container
+
+Este teste confirma que o Docker, o Compose e as portas funcionam.
+
+**1.** Crie uma pasta e abra-a no VS Code:
+
+``` bash
+mkdir -p ~/projetos/teste-docker
+cd ~/projetos/teste-docker
+code .
+```
+
+**2.** Crie o arquivo `compose.yaml`:
+
+``` yaml
+services:
+  site:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+```
+
+**3.** No terminal, suba o container e confira se ele está ativo:
+
+``` bash
+docker compose up -d
+docker compose ps
+```
+
+**4.** Abra <http://localhost:8080> no navegador. Deve aparecer a página
+**Welcome to nginx!**. No Windows, o navegador acessa o container do WSL
+pelo mesmo endereço.
+
+**5.** Ao terminar, remova o container:
+
+``` bash
+docker compose down
+```
+
+!!! success "Nivelamento concluído"
+    Se a página apareceu, seu Docker está pronto para as trilhas. O
+    restante deste guia serve para quando você precisar criar as próprias
+    imagens.
 
 ### Passo 3: Criação do Dockerfile
 
@@ -281,9 +383,18 @@ grupo `docker`:
 sudo usermod -aG docker $USER
 ```
 
-Reinicie a sessão em seguida.
+Em seguida, reinicie a sessão. No WSL, rode `wsl --shutdown` no
+PowerShell e abra o Ubuntu de novo.
 
-### Problema 3: Erro "Port is already allocated" ou "Address already in use"
+### Problema 3: "Cannot connect to the Docker daemon"
+
+**Causa:** o serviço do Docker está parado. No WSL, isso pode acontecer
+depois de reiniciar o Windows.
+
+**Solução:** inicie o serviço com `sudo service docker start`. No macOS,
+use `colima start`.
+
+### Problema 4: Erro "Port is already allocated" ou "Address already in use"
 
 **Causa:** A porta da máquina hospedeira mapeada com a flag `-p` já está
 sendo utilizada por outra aplicação ou container.
@@ -304,8 +415,8 @@ de `-p 80:80` para `-p 8080:80`).
 -   **Kernel:** Núcleo do sistema operacional compartilhado entre o
     container e a máquina hospedeira.
 -   **Registry:** Serviço de distribuição e armazenamento de imagens.
--   **WSL 2:** Subsistema do Windows para Linux utilizado para executar
-    o Docker Desktop de forma nativa.
+-   **WSL 2:** Subsistema do Windows para Linux. No trainee, é onde o
+    Docker é instalado no Windows.
 
 ------------------------------------------------------------------------
 

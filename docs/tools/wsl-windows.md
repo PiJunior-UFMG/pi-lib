@@ -4,11 +4,14 @@
     Para trainees e membros da Pi Júnior que usam **Windows 10 ou 11** e querem desenvolver em um
     ambiente Linux sem precisar de outro computador, de dual boot ou de uma máquina virtual completa.
 
+    **No trainee, o uso do WSL é obrigatório no Windows.** Os demais guias da Pi lib partem dele: depois de
+    instalar, siga sempre as instruções de **Linux**, no terminal do Ubuntu.
+
     **Tempo estimado:** de 30 a 45 minutos (a maior parte é download e reinicialização).
 
 **Ao final, você será capaz de:**
 
-- explicar o que é o WSL e por que a Pi Júnior o recomenda;
+- explicar o que é o WSL e por que a Pi Júnior o adota;
 - instalar o WSL com uma distribuição Linux e criar seu usuário;
 - abrir o Linux pelo Windows Terminal;
 - abrir projetos do Linux no VS Code com o comando `code .`.
@@ -64,14 +67,14 @@ Windows 10/11
 | **Linux, para arquivos do Windows** | pelo caminho `/mnt/c/...` (o disco `C:` do Windows) |
 | **Windows, para arquivos do Linux** | pelo Explorador de Arquivos, no caminho `\\wsl$\Ubuntu` (ou `\\wsl.localhost\Ubuntu`). Atalho: dentro do Linux, rode `explorer.exe .` |
 
-!!! "Cuidado com a localização dos projetos"
+!!! warning "Cuidado com a localização dos projetos"
     Acessar arquivos do Windows pelo Linux (`/mnt/c/...`) é **bem mais lento** do que usar os arquivos
     do próprio Linux (`~`). Guarde os seus projetos de desenvolvimento **dentro do Linux**
     (por exemplo, em `~/projetos`). Veja a seção 8.
 
 ---
 
-## 3. Por que a Pi Júnior recomenda o WSL
+## 3. Por que a Pi Júnior adota o WSL
 
 - **Paridade com produção:** os servidores onde nossos projetos rodam (scrapers agendados, dashboards,
   chatbots e agentes de IA) são Linux. Desenvolver em Linux reduz o "na minha máquina funciona".
@@ -95,7 +98,7 @@ Você precisa de:
   Na maioria dos computadores ela já vem ativada; se a instalação reclamar disso, veja a seção 10.
 - Conexão com a internet e alguns GB de espaço livre.
 
-!!! Dica: "Já tenho o WSL"
+!!! tip "Já tenho o WSL"
     Se você já usa WSL, pule para a seção 6 e confira apenas a versão (`wsl --list --verbose`, seção 5.4).
 
 ---
@@ -116,22 +119,21 @@ Você precisa de:
 
 3. **Reinicie o computador** quando o comando terminar.
 
-!!! "O comando mostrou um texto de ajuda?"
+!!! note "O comando mostrou um texto de ajuda?"
     Isso acontece quando o WSL já está instalado. Nesse caso, veja as distribuições disponíveis e instale
     a que quiser: `wsl --list --online` e depois `wsl --install -d Ubuntu`.
 
-### 5.2 Escolher a distribuição
+### 5.2 Conferir a distribuição
 
-A distribuição padrão é o **Ubuntu**, e é a que recomendamos na Pi Júnior (a maioria dos tutoriais usa
-Ubuntu). Também é possível usar o **Debian**.
+Use o **Ubuntu**, que é a distribuição padrão do WSL e a única usada nos guias da Pi Júnior. Se ele não foi
+instalado na etapa anterior, rode:
 
 ```powershell
 wsl --list --online          # mostra as distribuições disponíveis
 wsl --install -d Ubuntu      # instala o Ubuntu
-wsl --install -d Debian      # ou o Debian
 ```
 
-!!! Dica: "A instalação parou em 0%?"
+!!! tip "A instalação parou em 0%?"
     Tente baixar a distribuição antes de instalar: `wsl --install --web-download -d Ubuntu`.
 
 ### 5.3 Criar o usuário do Linux
@@ -144,7 +146,7 @@ Ela pede:
 2. **Senha**: ao digitar, **nada aparece na tela** (nem asteriscos). É normal. Digite a senha, aperte
    Enter e repita para confirmar.
 
-!!! "Anote a senha"
+!!! warning "Anote a senha"
     Você usará essa senha toda vez que rodar um comando com `sudo` (comandos de administrador do Linux).
     Ela é independente da senha do Windows.
 
@@ -173,10 +175,12 @@ Dentro do terminal do Ubuntu (não no PowerShell), rode:
 
 ```bash
 sudo apt update && sudo apt upgrade -y
-sudo apt install -y git python3 python3-venv python3-pip build-essential curl
+sudo apt install -y git curl openssh-client build-essential
 ```
 
-Depois, configure o Git **dentro do Linux** (ele é separado do Git que você tem no Windows):
+O Python não entra nessa lista: ele é instalado pelo [uv](python-uv.md), em uma etapa seguinte.
+
+Depois, configure o Git **dentro do Linux** (se você já tem o Git no Windows, ele é separado e não será usado):
 
 ```bash
 git config --global user.name "Seu Nome"
@@ -189,7 +193,6 @@ Para conferir que tudo está certo:
 ```bash
 cat /etc/os-release     # mostra a distribuição (Ubuntu)
 git --version
-python3 --version
 ```
 
 ---
@@ -205,7 +208,7 @@ Comando, Ubuntu...). No Windows 11, costuma já vir instalado; no Windows 10, in
 3. (Opcional) Para abrir o Ubuntu sempre que iniciar o Terminal: **Configurações → Inicialização →
    Perfil padrão** e escolha **Ubuntu**.
 
-!!! Dica: "Do PowerShell para o Linux"
+!!! tip "Do PowerShell para o Linux"
     Em uma aba de PowerShell, o comando `wsl` entra no Linux, e o comando `exit` volta. Por padrão, o Linux
     abre na mesma pasta em que você estava no Windows (aparece como `/mnt/c/...`). Para ir direto à sua
     pasta no Linux, use `wsl ~`, ou rode `cd ~` depois de entrar.
@@ -242,7 +245,7 @@ code .
   editando e executando dentro do Linux.
 - O terminal integrado do VS Code (`Ctrl + '`) já abre o `bash` do Linux, na pasta do projeto.
 
-!!! "Como saber que deu certo"
+!!! success "Como saber que deu certo"
     Dentro do terminal do VS Code, rode `uname -a`. A resposta deve mencionar **Linux** (e não Windows).
 
 ### 7.3 Outra forma de conectar
@@ -267,8 +270,8 @@ modo WSL, abra as Extensões e clique em **Instalar em WSL: Ubuntu** nas que voc
   Alternar entre o Git do Windows e o do WSL no mesmo repositório gera avisos de quebra de linha.
 - **Abra os arquivos pelo Windows quando precisar:** dentro do Linux, `explorer.exe .` abre a pasta atual no
   Explorador de Arquivos.
-- **Ambientes virtuais Python:** funcionam como na documentação de Python da Pi Júnior (`python3 -m venv .venv`
-  e `source .venv/bin/activate`). No Ubuntu, isso exige o pacote `python3-venv`, que instalamos na seção 5.5.
+- **Ferramentas dentro do WSL:** instale Git, `uv` e Docker no Ubuntu, e não no Windows. A exceção é o VS Code.
+- **Ambientes Python:** crie com o [uv](python-uv.md), dentro da pasta do projeto.
 - **Mantenha atualizado:** de vez em quando, rode `wsl --update` no PowerShell e `sudo apt update && sudo apt upgrade`
   no Ubuntu.
 
@@ -289,7 +292,7 @@ Rode no **PowerShell** (Windows):
 | `wsl --shutdown` | Desliga o WSL por completo (útil quando algo trava). |
 | `wsl --status` | Mostra a configuração geral do WSL. |
 
-!!! Atenção: "Cuidado com `wsl --unregister`"
+!!! danger "Cuidado com `wsl --unregister`"
     O comando `wsl --unregister <Distribuição>` **apaga a distribuição e todos os arquivos dela**, sem
     possibilidade de recuperar. Antes de usar, copie para fora tudo o que for importante.
 
@@ -300,7 +303,8 @@ Rode no **PowerShell** (Windows):
 | Problema | O que fazer |
 |----------|-------------|
 | `wsl --install` mostra um texto de ajuda | O WSL já está instalado: use `wsl --list --online` e `wsl --install -d Ubuntu`. |
-| Erro mencionando **virtualização** ao abrir o Ubuntu | A virtualização está desligada na BIOS/UEFI. Reinicie, entre na BIOS e ative *Intel VT-x*, *AMD-V* ou *SVM*. Se não souber como, peça ajuda ao líder. |
+| Erro mencionando **virtualização** ao abrir o Ubuntu | A virtualização está desligada na BIOS/UEFI. Reinicie, entre na BIOS e ative *Intel VT-x*, *AMD-V* ou *SVM*. Se não souber como, peça ajuda ao mentor ou ao líder. |
+| O computador não atende aos requisitos ou você não é administrador | Avise o mentor antes de começar a trilha, para combinar uma alternativa. |
 | Instalação travada em 0% | Use `wsl --install --web-download -d Ubuntu`. |
 | "Nenhuma distribuição instalada" | Rode `wsl --list --online` e depois `wsl --install -d Ubuntu`. |
 | `code .` diz que o comando não foi encontrado | Instale o VS Code **no Windows**, confirme que ele foi adicionado ao PATH e **feche e reabra** o terminal. |
@@ -317,11 +321,22 @@ Marque o que você já consegue fazer:
 - [ ] Rodei `wsl --install` e reiniciei o computador.
 - [ ] Criei meu usuário e minha senha no Ubuntu.
 - [ ] `wsl --list --verbose` mostra a versão **2**.
-- [ ] Atualizei o Ubuntu e instalei Git e Python.
+- [ ] Atualizei o Ubuntu e instalei o Git.
 - [ ] Abro o Ubuntu pelo Windows Terminal.
 - [ ] Instalei a extensão **WSL** no VS Code.
 - [ ] Rodo `code .` em uma pasta do Linux e vejo **WSL: Ubuntu** no canto inferior esquerdo.
 - [ ] Meus projetos ficam em `~/projetos`.
+
+## 12. Próximos passos
+
+Siga nesta ordem, sempre no terminal do Ubuntu:
+
+1. [Terminal Bash](terminal-bash.md), até a seção 4.2.
+2. [VS Code](vscode.md): extensões e Python do projeto.
+3. [Git](git.md).
+4. [GitHub](github.md): chave SSH, fork e primeiro Pull Request.
+5. [Python com uv](python-uv.md), seções 5 a 7.
+6. [Docker](docker.md), seção 3.
 
 ---
 
@@ -333,4 +348,4 @@ Marque o que você já consegue fazer:
 | [Boas práticas para configurar um ambiente de desenvolvimento no WSL](https://learn.microsoft.com/windows/wsl/setup/environment) | Documentação oficial (Microsoft) | pt / en | Usuário, Git, VS Code, arquivos e banco de dados. |
 | [Desenvolvimento no WSL com o VS Code](https://code.visualstudio.com/docs/remote/wsl) | Documentação oficial (VS Code) | en | Detalhes da extensão WSL e do modo remoto. |
 
-*Links verificados em: [PREENCHER: dia/mês/ano]*
+*Links verificados em: 17/12/2026*

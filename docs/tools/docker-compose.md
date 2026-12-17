@@ -29,7 +29,7 @@ mindmap
 
 ## 2. Pré-requisitos e Contexto
 
-* **Docker Compose Instalado:** A ferramenta é nativamente incluída no Docker Desktop. Em sistemas Linux, deve ser validada a presença do plugin através do comando `docker compose version`.
+* **Docker Compose Instalado:** É instalado junto com o Docker, conforme a [seção 3 do guia de Docker](docker.md#3-estruturacao-e-setup). No Windows, use o terminal do Ubuntu, no [WSL](wsl-windows.md). Confira com `docker compose version`.
 
 
 * **Conhecimento em YAML:** O arquivo de configuração baseia-se na sintaxe YAML, onde o aninhamento estrito através de recuos (indentação com exatos dois espaços por nível) é mandatório e tabulações são proibidas.

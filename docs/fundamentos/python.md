@@ -15,7 +15,7 @@ Na organização, o domínio desta base permite que os membros compreendam códi
 Um **ambiente virtual** é um diretório isolado ("caixa") que armazena as bibliotecas e versões específicas necessárias para um único projeto, impedindo que dependências de projetos distintos entrem em conflito no mesmo computador.
 
 * A pasta `.venv/` deve constar no `.gitignore` (nunca deve ser versionada).
-* O arquivo `requirements.txt`, que lista todas as bibliotecas instaladas, **deve ser versionado** para que outros integrantes possam reproduzir o mesmo ambiente.
+* Os arquivos `pyproject.toml` e `uv.lock`, que registram as bibliotecas do projeto, **devem ser versionados** para que outros integrantes possam reproduzir o mesmo ambiente.
 
 ### Tipos de Dados Fundamentais
 
@@ -51,8 +51,8 @@ flowchart LR
 ## 2. Pré-requisitos e Contexto
 
 * **Estudo conjunto:** recomenda-se estudar este guia em paralelo com **[Lógica de Programação](logica-programacao.md)**, pois programar consiste em traduzir raciocínio lógico em instruções.
-* **Ambiente operacional:** computador com permissão para instalação de interpretador Python e editor de código.
-* **Conhecimento prévio de Git:** noções básicas de `.gitignore` e *commits* ([Git: Fundamentos](../tools/git.md)) para versionamento dos scripts e do arquivo `requirements.txt`.
+* **Ambiente operacional:** terminal Linux ou macOS. No Windows, use o terminal do Ubuntu, dentro do [WSL](../tools/wsl-windows.md).
+* **Conhecimento prévio de Git:** noções básicas de `.gitignore` e *commits* ([Git: Fundamentos](../tools/git.md)) para versionamento dos scripts e dos arquivos de dependências.
 
 ---
 
@@ -60,59 +60,57 @@ flowchart LR
 
 ### 3.1. Instalação do Python 3
 
-1. Acesse [https://www.python.org/downloads/](https://www.python.org/downloads/) e baixe o instalador da versão atual do **Python 3**.
-2. **Importante (Windows):** na primeira tela do instalador, marque obrigatoriamente a caixa **"Add Python to PATH"**. Esquecer essa opção é a causa principal do erro *"comando não reconhecido"*.
-3. Valide a instalação abrindo o terminal:
+Na Pi Júnior, o Python é instalado e gerenciado pelo **uv**. Não é preciso baixar o instalador do site oficial.
+
+1. Instale o uv pela [seção 6 do guia](../tools/python-uv.md#6-instalacao-do-uv).
+2. Instale o Python e confira a versão:
 
 ```bash
-python --version
-# Em macOS e Linux, o executável geralmente responde por:
-python3 --version
+uv python install 3.12
+uv run --python 3.12 python --version
 ```
 
 ### 3.2. Editor de Código
 
-Recomenda-se a instalação do **Visual Studio Code** acompanhado da extensão oficial **Python** (Microsoft), que fornece destaque de sintaxe, diagnóstico de erros e terminal integrado.
+Use o **Visual Studio Code** com a extensão oficial **Python**. O passo a passo, inclusive com WSL, está no guia de [VS Code](../tools/vscode.md).
 
-### 3.3. Criação e Ativação de Ambiente Virtual
-
-Na pasta raiz do projeto, crie e ative o ambiente virtual:
+### 3.3. Criação do Projeto e do Ambiente Virtual
 
 ```bash
-# Criar o ambiente virtual
-python -m venv .venv
+# Criar a pasta e iniciar o projeto
+mkdir -p ~/projetos/meu-projeto
+cd ~/projetos/meu-projeto
+uv init --bare --python 3.12
 
-# Ativar no Windows (PowerShell):
-.venv\Scripts\Activate.ps1
+# Instalar uma biblioteca (cria o .venv e o uv.lock)
+uv add requests
 
-# Ativar no macOS / Linux:
-source .venv/bin/activate
+# Preparar o ambiente de um projeto clonado
+uv sync
 ```
 
-!!! tip "Padrão da Pi Júnior: `uv`"
-    Nos projetos e nas trilhas de trainee usamos o **uv** para criar o ambiente e gerenciar dependências (`uv sync`, `uv run`, `uv add`). O `venv` + `pip` acima continua válido para entender o que acontece por baixo; para o dia a dia, siga [Ambientes virtuais Python e uv](../tools/python-uv.md).
+Com `uv run`, não é preciso ativar o ambiente. Para entender os arquivos criados, veja [Ambientes virtuais Python e uv](../tools/python-uv.md).
 
-Quando ativo, o terminal exibirá o prefixo `(.venv)` no início da linha. Com o ambiente ativo, gerencie as dependências:
+??? note "O que acontece por baixo: `venv` e `pip`"
+    O uv substitui duas ferramentas que você ainda vai encontrar em projetos e tutoriais. O equivalente no terminal Linux é:
 
-```bash
-# Instalar uma biblioteca
-pip install requests
+    ```bash
+    python3 -m venv .venv              # cria o ambiente
+    source .venv/bin/activate          # ativa; o prompt passa a mostrar (.venv)
+    pip install requests               # instala uma biblioteca
+    pip freeze > requirements.txt      # registra as dependências
+    ```
 
-# Exportar dependências instaladas para arquivo versionável
-pip freeze > requirements.txt
-
-# Instalar dependências de um projeto clonado
-pip install -r requirements.txt
-```
+    Em um mesmo projeto, não misture os dois caminhos.
 
 ### 3.4. Execução de Scripts e Modo Interativo
 
 ```bash
 # Executar um arquivo Python
-python <MEU_SCRIPT>.py
+uv run <MEU_SCRIPT>.py
 
 # Abrir o modo interativo (REPL) para testes rápidos de linha única
-python
+uv run python
 # Para sair do REPL: exit()
 ```
 
@@ -317,7 +315,7 @@ with open("dados/produtos.json", "r", encoding="utf-8") as f:
 mkdir analisador
 cd analisador
 git init
-python -m venv .venv
+uv init --bare --python 3.12
 mkdir dados
 ```
 Crie o arquivo `.gitignore` contendo `.venv/` e `dados/`.
@@ -376,7 +374,7 @@ salvar(produtos)
 
 #### Passo 3: Executar e conferir
 ```bash
-python analisador.py
+uv run analisador.py
 ```
 *Saída esperada:*
 ```text
@@ -422,7 +420,6 @@ Verifique no `git status` que `.venv/` e `dados/` foram ignorados conforme esper
 
 ## 7. Referências
 
-* **Python Downloads e Documentação Oficial:** [https://www.python.org/downloads/](https://www.python.org/downloads/)
 * **Documentação Oficial Python 3 (Tutorial em Português):** [https://docs.python.org/pt-br/3/tutorial/](https://docs.python.org/pt-br/3/tutorial/)
 * **Guia PEP 8 (Estilo de Código Python):** [https://peps.python.org/pep-0008/](https://peps.python.org/pep-0008/)
 * **Visual Studio Code Python Extension:** [https://marketplace.visualstudio.com/items?itemName=ms-python.python](https://marketplace.visualstudio.com/items?itemName=ms-python.python)
@@ -446,7 +443,7 @@ Verifique no `git status` que `.venv/` e `dados/` foram ignorados conforme esper
 
 ### Checklist de Aprendizagem
 
-- [ ] Criar e ativar um ambiente virtual.
+- [ ] Criar um projeto com `uv` e executar um script com `uv run`.
 - [ ] Distinguir `=` de `==`.
 - [ ] Escrever `if`/`elif`/`else` com indentação correta.
 - [ ] Percorrer uma lista com `for` e usar o padrão do acumulador.

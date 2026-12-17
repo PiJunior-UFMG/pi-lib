@@ -10,6 +10,25 @@ Nossa missão com esta iniciativa é criar uma base de conhecimento viva e colab
 
 ---
 
+## Comece por aqui
+
+Primeira vez na Pi lib? Prepare seu computador nesta ordem:
+
+1. **[WSL](tools/wsl-windows.md)**: obrigatório para quem usa Windows. Em Linux ou macOS, pule esta etapa.
+2. **[Terminal Bash](tools/terminal-bash.md)**: até a seção 4.2.
+3. **[VS Code](tools/vscode.md)**: editor e extensões.
+4. **[Git](tools/git.md)**: instalação e primeiros commits.
+5. **[GitHub](tools/github.md)**: chave SSH, fork e seu primeiro Pull Request no [pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino).
+6. **[Python com uv](tools/python-uv.md)**: seções 5 a 7.
+7. **[Docker](tools/docker.md)**: seção 3.
+
+Está começando a programar? Leia também **[Lógica de Programação](fundamentos/logica-programacao.md)** e **[Python: Fundamentos](fundamentos/python.md)**.
+
+!!! info "Padrão no Windows"
+    Os guias partem do WSL. Rode os comandos no terminal do **Ubuntu** e siga sempre as instruções de **Linux**.
+
+---
+
 ## Nosso Propósito
 
 Em um ambiente de constante evolução, a memória técnica é o nosso maior ativo. A Pi lib foi construída para:

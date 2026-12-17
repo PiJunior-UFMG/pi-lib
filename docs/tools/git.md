@@ -93,10 +93,10 @@ gitGraph
 
 Antes de iniciar as atividades deste módulo, certifique-se de atender aos seguintes requisitos:
 
-* **Conhecimentos básicos de terminal:** saber abrir um terminal (Prompt de Comando ou PowerShell no Windows; Terminal no macOS e Linux) e navegar entre diretórios utilizando o comando `cd`.
+* **Conhecimentos básicos de terminal:** saber abrir um terminal (Ubuntu no [WSL](wsl-windows.md), para quem usa Windows; Terminal no macOS e Linux) e navegar entre diretórios utilizando o comando `cd`.
 * **Conhecimento prévio de Git:** nenhum conhecimento prévio é exigido.
 * **Permissões no sistema:** acesso de administrador ou permissão para instalação de pacotes no sistema operacional.
-* **Material complementar (opcional):** recomenda-se consultar materiais introdutórios sobre navegação em linha de comando ou interfaces gráficas alternativas (como o GitHub Desktop) caso haja dificuldade inicial com o terminal.
+* **Material complementar (opcional):** consulte o guia de [Terminal Bash](terminal-bash.md) caso haja dificuldade inicial com a linha de comando.
 
 ---
 
@@ -108,7 +108,7 @@ Siga o procedimento correspondente ao seu sistema operacional:
 
 | Sistema Operacional | Procedimento de Instalação |
 | :--- | :--- |
-| **Windows** | Baixe o instalador oficial em `https://git-scm.com/downloads` e avance mantendo as opções padrão. O pacote instala também o **Git Bash**, um terminal pronto para uso. |
+| **Windows** | Use o Git do Ubuntu, dentro do [WSL](wsl-windows.md). No terminal do Ubuntu, execute `sudo apt update && sudo apt install -y git`. **Não use o instalador do Windows.** |
 | **macOS** | No Terminal, execute `xcode-select --install` ou, caso utilize o gerenciador Homebrew, execute `brew install git`. |
 | **Linux (Debian/Ubuntu)** | Atualize os pacotes e instale via APT: `sudo apt update && sudo apt install git`. |
 
@@ -141,6 +141,8 @@ Para validar todas as configurações gravadas:
 ```bash
 git config --list
 ```
+
+> **No Windows:** a configuração feita no Git do Windows não vale para o Ubuntu. Execute os comandos acima no terminal do Ubuntu, mesmo que você já use Git no Windows.
 
 > **Atenção:** A flag `--global` aplica as configurações para todo o usuário no sistema operacional. Em computadores compartilhados, certifique-se de usar seu nome e e-mail corretos, pois essas informações ficam registradas permanentemente no histórico.
 
@@ -434,7 +436,6 @@ git branch -d feature/coleta-precos
 * **Documentação Oficial e Downloads do Git:** [https://git-scm.com/downloads](https://git-scm.com/downloads)
 * **Pro Git Book (Referência Oficial):** [https://git-scm.com/book/pt-br/v2](https://git-scm.com/book/pt-br/v2)
 * **Conventional Commits (Padrão de Mensagens):** [https://www.conventionalcommits.org/pt-br/](https://www.conventionalcommits.org/pt-br/)
-* **GitHub Desktop (Alternativa Visual):** [https://desktop.github.com/](https://desktop.github.com/)
 
 ---
 

@@ -8,7 +8,7 @@ O objetivo é reduzir a barreira de entrada de trainees e novos membros, que fre
 
 ## 1. Introdução
 
-O **terminal** é a janela em que o usuário digita comandos. O **shell** é o programa que interpreta esses comandos e os repassa ao sistema operacional. O **Bash** (Bourne Again Shell) é o shell mais difundido em sistemas Linux e está disponível também em macOS e no Windows (via WSL ou Git Bash).
+O **terminal** é a janela em que o usuário digita comandos. O **shell** é o programa que interpreta esses comandos e os repassa ao sistema operacional. O **Bash** (Bourne Again Shell) é o shell mais difundido em sistemas Linux e está disponível também em macOS e no Windows (via WSL).
 
 ### CLI versus GUI
 
@@ -38,7 +38,7 @@ flowchart LR
 - Acesso a um terminal Bash:
     - **Linux:** disponível por padrão (atalho comum: `Ctrl + Alt + T`).
     - **macOS:** aplicativo Terminal (o shell padrão atual é o Zsh, mas o Bash está disponível com sintaxe compatível).
-    - **Windows:** WSL2 (recomendado) ou Git Bash.
+    - **Windows:** Ubuntu no [WSL](wsl-windows.md), obrigatório no trainee.
 - Editor de texto para escrever scripts (VS Code, Vim ou Nano).
 - Noções básicas de estrutura de diretórios (pastas e arquivos).
 - Convenção de leitura deste guia: o símbolo `$` indica o prompt do terminal e **não** deve ser digitado. Termos entre `<>` são variáveis a serem substituídas.

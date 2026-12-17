@@ -56,42 +56,94 @@ Para executar os procedimentos deste módulo, são necessários:
 
 * **[Git: Fundamentos](git.md) concluído:** domínio básico de `init`, `status`, `add`, `commit`, `branch` e `merge`, com Git instalado e configurado localmente.
 * **Conta no GitHub:** conta ativa configurada com o mesmo e-mail definido no `git config --global user.email`.
-* **Permissão de acesso:** ter sido adicionado como colaborador no repositório de treino indicado pelo líder. Quem não tem permissão de escrita no repositório (caso dos trainees) usa o fluxo de **Fork + Pull Request** descrito na seção 4.2.
-* **Método de autenticação:** configuração prévia de autenticação para operações Git (o GitHub não aceita mais senhas de conta no terminal).
+* **Permissão de acesso:** membros da equipe do projeto são adicionados como colaboradores. Quem não tem permissão de escrita no repositório (caso dos trainees) usa o fluxo de **Fork + Pull Request** descrito na seção 4.2.
+* **Chave SSH:** configurada na seção 3.1 (o GitHub não aceita mais senhas de conta no terminal).
+* **No Windows:** todos os comandos são executados no terminal do Ubuntu, dentro do [WSL](wsl-windows.md).
 
 ---
 
 ## 3. Estruturação e Setup
 
-### 3.1. Autenticação no GitHub
+### 3.1. Autenticação no GitHub com chave SSH
 
-Configure um dos três métodos suportados (verifique com o líder o padrão adotado pela Pi Júnior):
+A Pi Júnior usa **chave SSH**. Ela é um par de arquivos: a chave **privada** fica no seu computador e a **pública** é cadastrada no GitHub. A configuração é feita uma única vez por computador.
 
-1. **Git Credential Manager:** gerenciador integrado ao instalador do Git no Windows que autentica via navegador.
-2. **Personal Access Token (PAT):** *token* gerado nas configurações de desenvolvedor do GitHub, utilizado no lugar da senha. **Nunca compartilhe seu token.**
-3. **Chave SSH:** par de chaves criptográficas configurado na máquina local e vinculado à conta do GitHub.
+#### Passo 1: verificar se você já tem uma chave
+
+```bash
+ls ~/.ssh/id_ed25519.pub
+```
+
+Se o arquivo aparecer, vá para o passo 3. Se a resposta for `No such file or directory`, continue.
+
+> **No Windows:** uma chave criada no Windows não aparece no Ubuntu. Crie uma nova dentro do WSL.
+
+#### Passo 2: criar a chave
+
+```bash
+ssh-keygen -t ed25519 -C "<SEU_EMAIL@EXEMPLO.COM>"
+```
+
+1. Na pergunta sobre o local do arquivo, aperte **Enter** para aceitar o padrão.
+2. Escolha uma senha para a chave e repita. Nada aparece na tela enquanto você digita; isso é normal. A senha é opcional, mas protege a chave se alguém acessar seu computador.
+
+#### Passo 3: copiar a chave pública
+
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+
+Copie a linha inteira, que começa com `ssh-ed25519`.
+
+!!! danger "Copie o arquivo certo"
+    Compartilhe apenas o arquivo que termina em **`.pub`**. O arquivo `id_ed25519`, sem extensão, é a chave privada: nunca o envie a ninguém nem o coloque em um repositório.
+
+#### Passo 4: cadastrar no GitHub
+
+1. Abra [github.com/settings/keys](https://github.com/settings/keys) e clique em **New SSH key**.
+2. Dê um título que identifique o computador, como `Notebook - WSL`.
+3. Mantenha o tipo **Authentication Key**, cole a chave e salve.
+
+#### Passo 5: testar
+
+```bash
+ssh -T git@github.com
+```
+
+Na primeira vez, o terminal pergunta se você confia no servidor. Compare o código exibido com as [chaves oficiais do GitHub](https://docs.github.com/pt/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) e digite `yes`. A resposta esperada é:
+
+```text
+Hi <SEU_USUARIO>! You've successfully authenticated, but GitHub does not provide shell access.
+```
 
 ### 3.2. Conectando ou Clonando Repositórios
 
 #### Cenário A: Clonar um repositório existente no GitHub
-Utilize `git clone` uma única vez por projeto para baixar o código, todo o histórico e configurar o `origin` automaticamente:
+Utilize `git clone` uma única vez por projeto para baixar o código, todo o histórico e configurar o `origin` automaticamente. No GitHub, copie o endereço em **Code → SSH**; ele começa com `git@github.com:`.
 
 ```bash
-git clone https://github.com/<ORGANIZACAO>/<NOME_DO_REPOSITORIO>.git
+mkdir -p ~/projetos && cd ~/projetos
+git clone git@github.com:<ORGANIZACAO>/<NOME_DO_REPOSITORIO>.git
 cd <NOME_DO_REPOSITORIO>
 ```
 
 #### Cenário B: Conectar um repositório local existente a um repositório remoto vazio
 ```bash
-git remote add origin https://github.com/<ORGANIZACAO>/<NOME_DO_REPOSITORIO>.git
+git remote add origin git@github.com:<ORGANIZACAO>/<NOME_DO_REPOSITORIO>.git
 ```
 
 #### Verificar remotos configurados
 ```bash
 git remote -v
 # Saída esperada:
-# origin  https://github.com/<ORGANIZACAO>/pi-treino.git (fetch)
-# origin  https://github.com/<ORGANIZACAO>/pi-treino.git (push)
+# origin  git@github.com:<ORGANIZACAO>/<NOME_DO_REPOSITORIO>.git (fetch)
+# origin  git@github.com:<ORGANIZACAO>/<NOME_DO_REPOSITORIO>.git (push)
+```
+
+Se o endereço começar com `https://`, troque para SSH:
+
+```bash
+git remote set-url origin git@github.com:<ORGANIZACAO>/<NOME_DO_REPOSITORIO>.git
 ```
 
 ### 3.3. Estrutura Padrão de `README.md`
@@ -107,11 +159,10 @@ Uma ou duas frases dizendo o que o projeto faz.
 
 ## Como instalar
 1. git clone <ENDERECO_DO_REPOSITORIO>
-2. python -m venv .venv e ativar o ambiente
-3. pip install -r requirements.txt
+2. uv sync
 
 ## Como usar
-python scraper.py
+uv run scraper.py
 
 ## Estrutura
 * `scraper.py`: coleta os dados
@@ -158,6 +209,62 @@ flowchart LR
 5. **Abrir um Pull Request (no GitHub):** solicitar revisão formal indicando os revisores (*Reviewers*) e descrevendo o que foi alterado.
 6. **Revisão e integração:** aplicar eventuais ajustes solicitados (novos *commits* e `git push` na mesma *branch* atualizam o PR automaticamente). Após aprovação, realiza-se o *merge* (via *merge commit*, *squash* ou *rebase*, conforme padrão definido pelo líder) e a exclusão da *branch* remota. Todos os membros então executam `git switch main` e `git pull`.
 
+#### Fork + Pull Request: o fluxo dos trainees
+
+Um **fork** é uma cópia do repositório oficial na **sua** conta do GitHub. Nela você pode enviar o que quiser, sem afetar o original. O Pull Request leva as suas mudanças do fork para o repositório oficial.
+
+```mermaid
+flowchart LR
+    O[(Repositório oficial<br/>upstream)] -->|1. Fork| F[(Seu fork<br/>origin)]
+    F -->|2. Clone| L[Seu computador]
+    L -->|3. Push da branch| F
+    F -->|4. Pull Request| O
+    O -.->|5. Atualizar a main| L
+```
+
+| Apelido | Aponta para | Você usa para |
+| :--- | :--- | :--- |
+| `origin` | Seu fork | Enviar suas branches (`git push`) |
+| `upstream` | Repositório oficial | Buscar novidades (`git pull upstream main`) |
+
+**Preparação, uma vez por repositório:**
+
+1. Na página do repositório oficial, clique em **Fork** e depois em **Create fork**.
+2. Clone o **seu fork** e cadastre o repositório oficial como `upstream`:
+
+```bash
+cd ~/projetos
+git clone git@github.com:<SEU_USUARIO>/<NOME_DO_REPOSITORIO>.git
+cd <NOME_DO_REPOSITORIO>
+git remote add upstream git@github.com:<ORGANIZACAO>/<NOME_DO_REPOSITORIO>.git
+git remote -v
+```
+
+**A cada entrega:**
+
+```bash
+# 1. Atualizar a main com o repositório oficial
+git switch main
+git pull upstream main
+
+# 2. Criar a branch da entrega
+git switch -c <NOME_DA_BRANCH>
+
+# 3. Trabalhar e registrar
+git add <ARQUIVOS>
+git commit -m "<MENSAGEM>"
+
+# 4. Enviar para o seu fork
+git push -u origin <NOME_DA_BRANCH>
+```
+
+Depois do envio, abra o seu fork no GitHub e clique em **Compare & pull request**. Confira os dois lados antes de criar:
+
+* **base repository:** o repositório oficial, branch `main`;
+* **head repository:** o seu fork, com a branch da entrega.
+
+> **Atenção:** criar o fork ou enviar a branch não entrega o trabalho. A entrega só existe depois que o Pull Request é aberto.
+
 ### 4.3. Critérios e Etiqueta de Code Review
 
 #### O que o revisor deve verificar
@@ -191,7 +298,7 @@ O scraper para de coletar produtos a partir da pagina 2.
 Coletar todas as paginas da listagem.
 
 ## Como reproduzir
-1. Rodar `python scraper.py`
+1. Rodar `uv run scraper.py`
 2. Observar que o programa termina apos a pagina 1.
 ```
 
@@ -204,7 +311,7 @@ Adiciona paginacao ao scraper de produtos.
 Closes #12
 
 ## Como testar
-1. Rodar `python scraper.py`
+1. Rodar `uv run scraper.py`
 2. Conferir que o arquivo `dados/produtos.csv` tem os produtos de todas as paginas.
 
 ## Checklist
@@ -214,65 +321,24 @@ Closes #12
 ```
 > **Dica:** A palavra-chave `Closes #12` faz com que o GitHub feche automaticamente a *issue* `#12` no momento em que o PR for integrado à `main`. Prefira PRs pequenos e focados; PRs gigantes tendem a ser aprovados sem revisão profunda ou ficam parados por dias.
 
-### Guia Prático: Do Clone ao Pull Request (`pi-treino`)
+### Guia Prático: Seu Primeiro Pull Request (`pi-treino`)
 
-**Objetivo:** Percorrer na prática todas as etapas do fluxo colaborativo no repositório de treino da Pi Júnior.
+**Objetivo:** Percorrer o fluxo de Fork + Pull Request antes da primeira entrega que vale.
 
-#### Passo 1: Clonar e inspecionar
-```bash
-git clone https://github.com/<ORGANIZACAO>/pi-treino.git
-cd pi-treino
-git remote -v
-git log --oneline
-git branch
-```
+O **[pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino)** é o repositório de treino do trainee. Nele, cada pessoa adiciona um arquivo com a própria apresentação e o envia por Pull Request. O passo a passo, com todos os comandos e as soluções para os erros mais comuns, está no [README do repositório](https://github.com/Pijunior-TRAINEE/pi-treino#readme).
 
-#### Passo 2: Atualizar a `main` e criar a branch
-```bash
-git pull
-git switch -c feature/<SEU_NOME>-boas-vindas
-```
+| Etapa | O que você pratica |
+| :--- | :--- |
+| 1. Fork e clone | `git clone`, `origin` e `upstream` |
+| 2. Branch | `git switch -c` a partir da `main` atualizada |
+| 3. Arquivo e commit | `git add` e `git commit` |
+| 4. Push | `git push -u origin` para o seu fork |
+| 5. Pull Request | Conferir base e comparação antes de criar |
+| 6. Revisão | Ajustar na mesma *branch* |
+| 7. Sincronização | Atualizar a `main` e apagar a *branch* |
 
-#### Passo 3: Modificar o arquivo
-Abra `participantes.md` e adicione uma nova linha ao final:
-```markdown
-<SEU_NOME> | trilha: <SUA_TRILHA>
-```
-
-#### Passo 4: Registrar o commit
-```bash
-git status
-git diff
-git add participantes.md
-git commit -m "Adiciona <SEU_NOME> a lista de participantes"
-```
-
-#### Passo 5: Enviar a branch ao GitHub
-```bash
-git push -u origin feature/<SEU_NOME>-boas-vindas
-```
-
-#### Passo 6: Abrir o Pull Request no GitHub
-1. Acesse o repositório no GitHub e clique em **Compare & pull request**.
-2. Confirme que a *branch* base é `main` e a de comparação é `feature/<SEU_NOME>-boas-vindas`.
-3. Preencha o título e a descrição seguindo o template da Seção 5.
-4. Selecione um revisor no painel lateral (**Reviewers**) e clique em **Create pull request**.
-
-#### Passo 7: Aplicar ajustes de revisão (se solicitados)
-```bash
-# Após editar o arquivo localmente na mesma branch:
-git add participantes.md
-git commit -m "Corrige formatacao da linha"
-git push
-```
-
-#### Passo 8 e 9: Integração e sincronização local
-Após o revisor clicar em **Merge pull request** e **Delete branch** no GitHub, atualize seu repositório local e limpe a *branch*:
-```bash
-git switch main
-git pull
-git branch -d feature/<SEU_NOME>-boas-vindas
-```
+!!! success "Pronto quando"
+    O seu Pull Request aparece como **Merged**. No trainee, isso conclui a etapa de Git e GitHub do nivelamento inicial.
 
 ---
 
@@ -284,16 +350,20 @@ git branch -d feature/<SEU_NOME>-boas-vindas
 | **Conflito ao executar `git pull`** | Como `git pull` executa `git merge`, ocorreram edições concorrentes nas mesmas linhas. Resolva o conflito manualmente removendo as marcações, execute `git add <ARQUIVO>` e conclua com `git commit`. |
 | **Esqueci de criar a branch e fiz commit direto na `main`** | **Não execute `git push`.** Avise o líder imediatamente para que o *commit* seja movido com segurança para uma nova *branch*. |
 | **Enviei uma chave de API ou senha ao GitHub** | Avise o líder imediatamente, remova o segredo e **gere uma nova chave/senha na plataforma de origem**. A chave exposta deve ser considerada comprometida permanentemente. |
-| **Erro de autenticação ao executar `git push`** | O GitHub rejeitou as credenciais. Verifique a validade do seu *Personal Access Token*, a configuração da chave SSH ou o *Git Credential Manager* (Seção 3.1). |
+| **`Permission denied (publickey)`** | O GitHub não reconheceu sua chave. Execute `ssh -T git@github.com` e revise a seção 3.1. No Windows, confirme que a chave foi criada dentro do Ubuntu. |
+| **O Git pede usuário e senha** | O repositório foi clonado por HTTPS. Troque o endereço com `git remote set-url` (seção 3.2). |
+| **`ssh: connect to host github.com port 22` falha ou demora** | A rede pode bloquear a porta 22. Tente outra rede ou use o [SSH pela porta 443](https://docs.github.com/pt/authentication/troubleshooting-ssh/using-ssh-over-the-https-port). |
+| **`Permission to <ORGANIZACAO>/... denied` ao executar `git push`** | Você está enviando para o repositório oficial. Confira em `git remote -v` se `origin` é o seu fork. |
 
 ---
 
 ## 7. Referências
 
 * **Documentação Oficial do GitHub (Pull Requests e Issues):** [https://docs.github.com/pt](https://docs.github.com/pt)
-* **Autenticação no GitHub via Token e SSH:** [https://docs.github.com/pt/authentication](https://docs.github.com/pt/authentication)
+* **Conexão com o GitHub por SSH:** [https://docs.github.com/pt/authentication/connecting-to-github-with-ssh](https://docs.github.com/pt/authentication/connecting-to-github-with-ssh)
+* **Repositório de treino da Pi Júnior:** [https://github.com/Pijunior-TRAINEE/pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino)
+* **Como criar um fork:** [https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo)
 * **Fechando Issues via Palavras-chave em PRs:** [https://docs.github.com/pt/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue](https://docs.github.com/pt/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue)
-* **Repositório de treino:** `https://github.com/<ORGANIZACAO>/pi-treino.git`
 
 ---
 
@@ -312,11 +382,13 @@ git branch -d feature/<SEU_NOME>-boas-vindas
 
 ### Checklist de Aprendizagem
 
+- [ ] Autenticar no GitHub com chave SSH.
+- [ ] Criar um fork e explicar a diferença entre `origin` e `upstream`.
 - [ ] Explicar o que é um repositório remoto e o `origin`.
 - [ ] Clonar um repositório e conferir o remoto.
 - [ ] Diferenciar `fetch`, `pull` e `push`.
 - [ ] Escrever uma *issue* clara.
-- [ ] Abrir um *Pull Request* com descrição adequada.
+- [ ] Abrir um *Pull Request* com descrição adequada e vê-lo integrado no `pi-treino`.
 - [ ] Dar e receber *feedback* em um *code review*.
 - [ ] Escrever um `README` básico.
 - [ ] Descrever o fluxo de seis passos sem consultar o material.
