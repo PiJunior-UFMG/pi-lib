@@ -11,6 +11,7 @@ copyright: >
 theme:
   name: material
   language: pt-BR
+  favicon: imagens/favicon.png
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -90,6 +91,9 @@ nav:
   - Fundamentos:
       - Lógica de Programação: fundamentos/logica-programacao.md
       - "Python: Fundamentos": fundamentos/python.md
+      - "Desenvolvimento Web: HTML e CSS": fundamentos/html-css.md
+      - "Desenvolvimento Web: JavaScript": fundamentos/javascript.md
+      - "Estatística: R": fundamentos/r.md
   - Ferramentas:
       - Versionamento e colaboração:
           - "Git: Fundamentos": tools/git.md

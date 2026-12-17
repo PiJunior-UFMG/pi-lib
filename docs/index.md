@@ -1,12 +1,37 @@
 # Bem-vindo à Pi lib
 
+
 ![Pi Júnior](https://img.shields.io/badge/Pi_Júnior-Gestão_de_Conhecimento-blue)
 ![Status](https://img.shields.io/badge/Status-Ativa-success)
 ![Contribuições](https://img.shields.io/badge/Contribuições-Abertas-orange)
 
-A **Pi lib** é o repositório oficial de conhecimento, ferramentas, processos estruturais e projetos conceito da **Pi Júnior**. 
+A **Pi lib** é a wiki técnica da **Pi Júnior**: guias para aprender uma tecnologia, configurar o computador e consultar durante um projeto.
 
-Nossa missão com esta iniciativa é criar uma base de conhecimento viva e colaborativa. Aqui, consolidamos nossos aprendizados, padronizamos tecnologias e garantimos que a inteligência gerada em cada semestre seja preservada e facilmente acessada por todos os membros da empresa.
+Cada guia funciona sozinho. Procure pelo tema na **busca**, no topo da página, ou escolha um caminho abaixo.
+
+---
+
+## O que você precisa?
+
+| Quero... | Vá para |
+|---|---|
+| Preparar meu computador | [Comece por aqui](#comece-por-aqui) |
+| Aprender a programar | [Lógica de Programação](fundamentos/logica-programacao.md) e [Python](fundamentos/python.md) |
+| Criar uma página web | [HTML e CSS](fundamentos/html-css.md) e [JavaScript](fundamentos/javascript.md) |
+| Analisar dados | [Guias de Dados](aprofundamento/dados/index.md) e [R](fundamentos/r.md) |
+| Usar IA em um projeto | [Como escolher a solução](aprofundamento/ia/escolher-a-solucao.md) |
+| Trabalhar em equipe no código | [Git](tools/git.md) e [GitHub](tools/github.md) |
+| Testar código sem instalar nada | [Notebooks Jupyter no Colab](tools/jupyter-notebook.md) |
+| Ver exemplos de projetos | [Chatbot Pi Importadora](poc/piimportadora.md) e [extração de dados do iFood](poc/ifood-scraping.md) |
+
+---
+
+## Novidades
+
+- **Fundamentos de Web e Estatística:** primeiros passos em [HTML e CSS](fundamentos/html-css.md), [JavaScript](fundamentos/javascript.md) e [R](fundamentos/r.md), com exemplos, exercícios e indicação de cursos.
+- **Aprofundamento em IA:** 11 guias, dos [fundamentos de LLM](aprofundamento/ia/fundamentos-de-llm.md) a [RAG](aprofundamento/ia/rag.md), [agentes](aprofundamento/ia/agentes.md) e [testes](aprofundamento/ia/suite-de-testes-llm.md).
+- **Aprofundamento em Dados:** 7 guias, de [Pandas](aprofundamento/dados/pandas.md) a [testes de hipótese](aprofundamento/dados/testes-de-hipotese.md), e um [estudo de caso completo](aprofundamento/dados/diagnostico-de-campanha.md), com bases para baixar.
+- **[Notebooks Jupyter](tools/jupyter-notebook.md):** do primeiro uso no Colab ao VS Code.
 
 ---
 
@@ -23,48 +48,25 @@ Primeira vez na Pi lib? Prepare seu computador nesta ordem:
 7. **[Python com uv](tools/python-uv.md)**: seções 5 a 7.
 8. **[Docker](tools/docker.md)**: seção 3.
 
-Está começando a programar? Leia também **[Lógica de Programação](fundamentos/logica-programacao.md)** e **[Python: Fundamentos](fundamentos/python.md)**. Dá para praticar no navegador, sem instalar nada, com **[Notebooks Jupyter](tools/jupyter-notebook.md)**.
-
 !!! info "Padrão no Windows"
     Os guias partem do WSL. Rode os comandos no terminal do **Ubuntu** e siga sempre as instruções de **Linux**.
 
 ---
 
-## Nosso Propósito
+## Como o site está organizado
 
-Em um ambiente de constante evolução, a memória técnica é o nosso maior ativo. A Pi lib foi construída para:
-
-* **Consulta Rápida:** Servir como um guia de referência para destravar o dia a dia de desenvolvimento e gestão.
-* **Consolidação de Aprendizados:** Evitar que soluções arquiteturais, configurações complexas ou processos validados se percam no tempo.
-* **Onboarding Ágil:** Acelerar a curva de aprendizado e o ganho de autonomia dos novos membros da equipe.
-
----
-
-## Para quem é?
-
-Esta biblioteca é mantida **por e para** a nossa equipe, unindo gestão e tecnologia em um só lugar:
-
-* **Desenvolvedores:** Encontrem documentações técnicas, arquiteturas de referência, tutoriais de infraestrutura, deploys e configurações de contêineres.
-* **Gerentes:** Acessem frameworks de trabalho, métricas, fluxos ágeis, gestão de boards e ferramentas de acompanhamento de projetos para garantir entregas de excelência.
+| Seção | O que tem |
+|---|---|
+| **Fundamentos** | A primeira visão de cada linguagem, com exercícios |
+| **Ferramentas** | Instalação e uso de Git, Docker, VS Code, WSL e outras |
+| **[Aprofundamento](aprofundamento/index.md)** | Guias de IA e Dados para quando o projeto pedir |
+| **Projetos Conceito** | Provas de conceito que a equipe construiu, documentadas |
 
 ---
 
-## O que você vai encontrar aqui?
+## Como contribuir
 
-1. **Ferramentas e Infraestrutura:** Guias de configuração de ambientes, servidores, proxies e bancos de dados utilizados nos nossos projetos.
-2. **[Aprofundamento](aprofundamento/index.md):** Guias de referência de IA e de Dados, para consultar quando o projeto pedir.
-3. **Projetos Conceito (PoCs):** Documentação detalhada de provas de conceito e MVPs que desenvolvemos para validar novas tecnologias (ex: integrações, extração de dados).
-4. **Processos e Metodologias:** Nossos fluxos de trabalho ágeis, estruturação de OKRs semestrais e rotinas de gestão.
-5. **Templates e Padrões:** Modelos prontos para atas de reunião, escopos, documentação de sistemas e requisitos técnicos para padronizar nossas entregas.
+Resolveu um problema difícil, testou uma ferramenta ou terminou uma prova de conceito? **Documente.** O que ajuda você hoje ajuda a empresa inteira amanhã.
 
----
-
-## Como Contribuir
-
-A **Pi lib** só cumpre seu papel se evoluirmos juntos. A documentação técnica e a boa gestão caminham lado a lado. Se você resolveu um bug complexo, configurou um serviço novo, estruturou um processo ágil ou finalizou uma prova de conceito: **documente**. 
-
-Todo membro da Pi Júnior é responsável por manter este repositório atualizado. Sinta-se à vontade para editar os arquivos Markdown e adicionar novas páginas. O conhecimento que ajuda você hoje, ajudará a empresa inteira amanhã.
-
----
-
-*Use o menu lateral para navegar pelas categorias ou a barra de busca no topo da página para encontrar um assunto específico.*
+- **Corrigir uma página:** clique no ícone de edição, ao lado do título.
+- **Criar um guia:** veja [MkDocs](tools/docs.md) e o [modelo de guia](aprofundamento/index.md#como-adicionar-um-tema), e abra um Pull Request.

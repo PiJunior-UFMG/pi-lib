@@ -37,7 +37,7 @@ Para prompts, contexto e skills, veja [Engenharia de contexto, skills e agentes]
 | [Testes de hipótese](dados/testes-de-hipotese.md) | Você quer saber se uma diferença é real ou só variação dos dados |
 | [Estudo de caso: campanha comercial](dados/diagnostico-de-campanha.md) | Você quer praticar uma análise completa, do funil ao relatório executivo |
 
-Para estudar em sequência ou baixar as bases, comece pela [página de Dados](dados/index.md).
+Para estudar em sequência ou baixar as bases, comece pela [página de Dados](dados/index.md). Para fazer essas análises em R, veja [Estatística: R](../fundamentos/r.md).
 
 ## Web
 
@@ -45,6 +45,8 @@ Ainda não há guias próprios desta área. O que já existe na Pi lib:
 
 | Tema | Consulte quando |
 |---|---|
+| [HTML e CSS](../fundamentos/html-css.md) | Você vai montar uma página ou localizar dados em uma |
+| [JavaScript](../fundamentos/javascript.md) | A página precisa reagir ao usuário ou buscar dados em uma API |
 | [Chrome DevTools](../tools/devtools.md) | Você precisa ver as requisições que uma página faz |
 | [Chatbots: Pi Importadora](../poc/piimportadora.md) | Você vai construir um chatbot que recebe mensagens |
 | [Extração iFood e Mitmproxy](../poc/ifood-scraping.md) | Você quer um exemplo de coleta e tratamento de dados |

@@ -16,7 +16,7 @@ O projeto existe para preservar conhecimento entre semestres, acelerar o onboard
 | Item | Descrição |
 | --- | --- |
 | Início | Apresenta o propósito da Pi-lib, o público-alvo e os tipos de conteúdo disponíveis. |
-| Fundamentos | Guias de Lógica de Programação e Python: Fundamentos, com exercícios e checklists de aprendizagem. |
+| Fundamentos | Guias de Lógica de Programação, Python, HTML e CSS, JavaScript e R, com exercícios e checklists de aprendizagem. |
 | Versionamento e colaboração | Git: Fundamentos, Conectar ao GitHub (SSH e HTTPS) e GitHub: Colaboração e Code Review, incluindo branches, conflitos e Pull Requests. |
 | Contêineres e deploy | Docker, Docker Compose e Docker Hub aplicados ao fluxo dos projetos. |
 | Desenvolvimento e depuração | WSL no Windows, Terminal Bash, VS Code, Notebooks Jupyter (Colab e VS Code) e Chrome DevTools. |
