@@ -8,3 +8,10 @@
     max-width: none !important; /* Impede o MkDocs de espremer o gráfico */
     min-width: 900px; /* Garante uma largura mínima confortável para leitura */
 }
+
+/* O "Jr" do logo é azul-escuro e some no modo escuro */
+[data-md-color-scheme="slate"] .logo-pi {
+    padding: 10px;
+    background-color: white;
+    border-radius: 8px;
+}
