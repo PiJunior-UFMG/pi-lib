@@ -1,0 +1,65 @@
+Cliente,Produto,Quantidade,Valor,Regiao,Data
+Ana,Notebook,1.0,3500.0,Sul,2026-01-05
+Carlos,Mouse,3.0,150.0,Sudeste,2026-01-07
+Mariana,Teclado,2.0,250.0,Norte,2026-01-10
+Ana,Notebook,1.0,3500.0,Sul,2026-01-12
+Pedro,Monitor,,1200.0,,2026-01-15
+Pedro,Notebook,3.0,3500.0,Sudeste,2026-01-18
+Bruno,Notebook,2.0,R$ 3500,Norte,2026-01-20
+Amanda,Notebook,1.0,3500.0,Centro-Oeste,2026-01-23
+Juliana,Mouse,5.0,150.0,Sudeste,2026-01-26
+Diego,Mouse,2.0,150.0,Sudeste,2026-01-28
+Bruno,SSD 1TB,2.0,480.0,Nordeste,2026-01-31
+Thiago,Mouse,3.0,150.0,Nordeste,2026-02-03
+Carlos,Mouse,2.0,"150,00",Norte,2026-02-05
+Felipe,SSD 1TB,2.0,480.0,Nordeste,2026-02-08
+Carlos,Monitor,3.0,1200.0,Centro-Oeste,2026-02-11
+Beatriz,Webcam,5.0,450.0,Sudeste,2026-02-13
+Rodrigo,Notebook,,3500.0,Nordeste,2026-02-16
+Felipe,Mouse,1.0,150.0,,2026-02-19
+Fernanda,Hub USB-C,1.0,180.0,Nordeste,2026-02-21
+Larissa,Webcam,3.0,450.0,Nordeste,2026-02-24
+Carolina,Monitor,4.0,1200.0,Nordeste,2026-02-27
+Diego,Headset,2.0,320.0,Sudeste,2026-03-01
+Carolina,Cadeira Ergonomica,2.0,1400.0,Sudeste,2026-03-04
+Mariana,SSD 1TB,1.0,480.0,Sul,2026-03-07
+Thiago,Headset,1.0,320.0,Sudeste,2026-03-09
+Gabriel,Notebook,3.0,3500.0,Centro-Oeste,2026-03-12
+Carlos,Mouse,1.0,150.0,Sudeste,2026-03-15
+Carlos,Monitor,1.0,1200.0,Centro-Oeste,2026-03-17
+Carlos,Mouse,3.0,150.0,Sudeste,2026-03-20
+Bruno,Mouse,2.0,150.0,Sudeste,2026-03-23
+Gabriel,Hub USB-C,1.0,180.0,Centro-Oeste,2026-03-25
+Gabriel,Hub USB-C,3.0,180.0,Centro-Oeste,2026-03-28
+Beatriz,Mouse,5.0,150.0,Sudeste,2026-03-31
+Juliana,Teclado,10.0,250.0,Sudeste,2026-04-02
+Lucas,Hub USB-C,10.0,180.0,Sul,2026-04-05
+Fernanda,Hub USB-C,1.0,180.0,Sudeste,2026-04-07
+Carlos,Notebook,1.0,3500.0,Sudeste,2026-04-10
+Larissa,SSD 1TB,10.0,480.0,Sul,2026-04-13
+Letícia,Webcam,2.0,450.0,Nordeste,2026-04-15
+Camila,Hub USB-C,2.0,180.0,Sul,2026-04-18
+Carolina,SSD 1TB,2.0,480.0,Sudeste,2026-04-21
+Rafael,Headset,5.0,320.0,Centro-Oeste,2026-04-23
+Mariana,Hub USB-C,2.0,180.0,Sul,2026-04-26
+Diego,Mouse,3.0,150.0,Sudeste,2026-04-29
+Carolina,Monitor,2.0,250.00,Sul,2026-05-01
+Lucas,Mouse,1.0,150.0,Sudeste,2026-05-04
+Thiago,SSD 1TB,2.0,480.0,Sudeste,2026-05-07
+Carlos,Notebook,1.0,3500.0,Sudeste,2026-05-09
+Amanda,Monitor,2.0,1200.0,Nordeste,2026-05-12
+Letícia,Cadeira Ergonomica,2.0,1400.0,Centro-Oeste,2026-05-15
+Camila,Monitor,1.0,1200.0,Sudeste,2026-05-17
+Beatriz,Cadeira Ergonomica,4.0,1400.0,Sudeste,2026-05-20
+Beatriz,Monitor,1.0,1200.0,Sul,2026-05-23
+Thiago,Mouse,3.0,150.0,Nordeste,2026-05-25
+Juliana,Hub USB-C,3.0,180.0,,2026-05-28
+Carlos,Monitor,1.0,1200.0,Nordeste,2026-05-31
+Carolina,Monitor,4.0,1200.0,Nordeste,2026-06-02
+Felipe,Webcam,2.0,,Norte,2026-06-05
+Diego,Mouse,1.0,150.0,,2026-06-08
+Juliana,Mouse,4.0,150.0,Sul,2026-06-10
+Larissa,Teclado,,250.0,Sudeste,2026-06-13
+Ana,Mouse,,150.0,Nordeste,2026-06-16
+Diego,Mouse,2.0,150.0,Sul,2026-06-18
+Amanda,Hub USB-C,2.0,180.0,Sudeste,2026-06-21

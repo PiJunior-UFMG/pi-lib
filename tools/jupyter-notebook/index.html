@@ -1,0 +1,3606 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentação técnica e guias da Pi Júnior">
+      
+      
+        <meta name="author" content="Diretoria de Projetos">
+      
+      
+        <link rel="canonical" href="https://pijunior-ufmg.github.io/pi-lib/tools/jupyter-notebook/">
+      
+      
+        <link rel="prev" href="../vscode/">
+      
+      
+        <link rel="next" href="../devtools/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Notebooks Jupyter (Colab e VS Code) - pi-lib</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#notebooks-jupyter-do-colab-ao-vs-code" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="pi-lib" class="md-header__button md-logo" aria-label="pi-lib" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            pi-lib
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Notebooks Jupyter (Colab e VS Code)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Mudar para o modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Mudar para o modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/PiJunior-UFMG/pi-lib" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    PiJunior-UFMG/pi-lib
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../fundamentos/logica-programacao/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Fundamentos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../git/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Ferramentas
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../aprofundamento/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Aprofundamento
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../poc/piimportadora/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Projetos Conceito
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="pi-lib" class="md-nav__button md-logo" aria-label="pi-lib" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    pi-lib
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/PiJunior-UFMG/pi-lib" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    PiJunior-UFMG/pi-lib
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fundamentos/logica-programacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lógica de Programação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fundamentos/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python: Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ferramentas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ferramentas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versionamento e colaboração
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Versionamento e colaboração
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git: Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conexao-HTTPS-vs-SSH/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conectar ao GitHub (SSH e HTTPS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub: Colaboração e Code Review
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contêineres e deploy
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contêineres e deploy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dockerhub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Hub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desenvolvimento e depuração
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Desenvolvimento e depuração
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wsl-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL no Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terminal-bash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminal Bash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vscode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VS Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notebooks Jupyter (Colab e VS Code)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notebooks Jupyter (Colab e VS Code)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-o-que-e-um-notebook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. O que é um notebook
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. O que é um notebook">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notebook-ou-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notebook ou script?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-ordem-que-vale-e-a-da-execucao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A ordem que vale é a da execução
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-comecar-no-google-colab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Começar no Google Colab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Começar no Google Colab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-criar-e-executar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Criar e executar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-atalhos-uteis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Atalhos úteis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-carregar-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Carregar dados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-instalar-uma-biblioteca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Instalar uma biblioteca
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-o-que-o-colab-guarda-e-o-que-ele-perde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 O que o Colab guarda e o que ele perde
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-baixar-o-notebook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Baixar o notebook
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-do-colab-para-o-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Do Colab para o VS Code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Do Colab para o VS Code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-preparar-o-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Preparar o projeto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-trazer-o-arquivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Trazer o arquivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-abrir-e-escolher-o-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Abrir e escolher o kernel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-trocar-o-que-so-funciona-no-colab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Trocar o que só funciona no Colab
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-recursos-que-ajudam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Recursos que ajudam
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-jupyterlab-no-seu-computador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. JupyterLab no seu computador
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-boas-praticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Boas práticas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-antes-de-entregar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Antes de entregar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Antes de entregar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-confirme-que-executa-do-inicio-ao-fim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Confirme que executa do início ao fim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-confira-o-que-vai-para-o-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Confira o que vai para o Git
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-problemas-comuns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Problemas comuns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chrome DevTools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambientes e dependências
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ambientes e dependências
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-uv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambientes virtuais Python e uv
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentação
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentação
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MkDocs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inteligência artificial
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inteligência artificial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentes-skills-llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engenharia de contexto, skills e agentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../aprofundamento/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aprofundamento
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Aprofundamento
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inteligência artificial
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inteligência artificial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/ia/escolher-a-solucao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Como escolher a solução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/ia/fundamentos-de-llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos de LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/ia/extracao-e-pipelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extração e pipelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/ia/rag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/ia/memoria-em-conversas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memória em conversas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/ia/agentes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentes e orquestração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/ia/arquitetura-de-assistentes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura de um assistente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/ia/ranking-com-rodizio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ranking com rodízio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/ia/operacao-de-automacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operação de automações
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/ia/avaliacao-de-sistemas-com-llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avaliação de sistemas com LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/ia/suite-de-testes-llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Suíte de testes com pytest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../aprofundamento/dados/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dados
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dados
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/dados/introducao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introdução à Ciência de Dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/dados/pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pandas: manipulação, limpeza e filtragem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/dados/visualizacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualização de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/dados/probabilidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/dados/amostragem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Amostragem e distribuições
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/dados/intervalos-de-confianca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intervalos de confiança
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/dados/testes-de-hipotese/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testes de hipótese e p-valor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../aprofundamento/dados/diagnostico-de-campanha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudo de caso: campanha comercial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projetos Conceito
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projetos Conceito
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../poc/piimportadora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chatbots - Pi Importadora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../poc/ifood-scraping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extração iFood e Mitmproxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-o-que-e-um-notebook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. O que é um notebook
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. O que é um notebook">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notebook-ou-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notebook ou script?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-ordem-que-vale-e-a-da-execucao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A ordem que vale é a da execução
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-comecar-no-google-colab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Começar no Google Colab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Começar no Google Colab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-criar-e-executar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Criar e executar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-atalhos-uteis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Atalhos úteis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-carregar-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Carregar dados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-instalar-uma-biblioteca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Instalar uma biblioteca
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-o-que-o-colab-guarda-e-o-que-ele-perde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 O que o Colab guarda e o que ele perde
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-baixar-o-notebook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Baixar o notebook
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-do-colab-para-o-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Do Colab para o VS Code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Do Colab para o VS Code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-preparar-o-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Preparar o projeto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-trazer-o-arquivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Trazer o arquivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-abrir-e-escolher-o-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Abrir e escolher o kernel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-trocar-o-que-so-funciona-no-colab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Trocar o que só funciona no Colab
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-recursos-que-ajudam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Recursos que ajudam
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-jupyterlab-no-seu-computador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. JupyterLab no seu computador
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-boas-praticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Boas práticas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-antes-de-entregar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Antes de entregar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Antes de entregar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-confirme-que-executa-do-inicio-ao-fim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Confirme que executa do início ao fim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-confira-o-que-vai-para-o-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Confira o que vai para o Git
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-problemas-comuns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Problemas comuns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/PiJunior-UFMG/pi-lib/edit/master/docs/tools/jupyter-notebook.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="notebooks-jupyter-do-colab-ao-vs-code">Notebooks Jupyter: do Colab ao VS Code<a class="headerlink" href="#notebooks-jupyter-do-colab-ao-vs-code" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Para quem é este guia</p>
+<p>Para quem vai usar notebooks Python pela primeira vez, ou já usa o Google Colab e quer trabalhar no próprio computador.</p>
+<p><strong>Tempo estimado:</strong> de 30 a 40 minutos.</p>
+</div>
+<p><strong>Ao final, você será capaz de:</strong></p>
+<ul>
+<li>criar e executar um notebook no Google Colab;</li>
+<li>levar esse notebook para o VS Code, com as dependências do projeto;</li>
+<li>entregar um notebook que outra pessoa consiga executar.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>O que você quer fazer</th>
+<th>Vá para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Começar agora, sem instalar nada</td>
+<td><a href="#2-comecar-no-google-colab">2. Google Colab</a></td>
+</tr>
+<tr>
+<td>Continuar no seu computador</td>
+<td><a href="#3-do-colab-para-o-vs-code">3. Do Colab para o VS Code</a></td>
+</tr>
+<tr>
+<td>Usar o Jupyter no navegador, sem Colab</td>
+<td><a href="#4-jupyterlab-no-seu-computador">4. JupyterLab</a></td>
+</tr>
+<tr>
+<td>Enviar o notebook para o GitHub</td>
+<td><a href="#6-antes-de-entregar">6. Antes de entregar</a></td>
+</tr>
+<tr>
+<td>Resolver um erro</td>
+<td><a href="#7-problemas-comuns">7. Problemas comuns</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-o-que-e-um-notebook">1. O que é um notebook<a class="headerlink" href="#1-o-que-e-um-notebook" title="Permanent link">&para;</a></h2>
+<p>Um <strong>notebook</strong> é um documento que mistura texto, código e resultado. Ele é dividido em <strong>células</strong>, e cada uma pode ser executada
+separadamente. O arquivo tem a extensão <code>.ipynb</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Célula de código</strong></td>
+<td>Trecho de Python. O resultado aparece logo abaixo.</td>
+</tr>
+<tr>
+<td><strong>Célula de texto</strong></td>
+<td>Explicações em Markdown: títulos, listas, links.</td>
+</tr>
+<tr>
+<td><strong>Kernel</strong></td>
+<td>O Python que executa as células e guarda as variáveis na memória.</td>
+</tr>
+<tr>
+<td><strong>Saída</strong></td>
+<td>O que a célula mostrou: texto, tabela, gráfico ou erro. Fica salva no arquivo.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Jupyter</strong> é o projeto que criou esse formato. Colab, VS Code e JupyterLab são programas diferentes que abrem o <strong>mesmo arquivo</strong>.</p>
+<h3 id="notebook-ou-script">Notebook ou script?<a class="headerlink" href="#notebook-ou-script" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Use um notebook para</th>
+<th>Use um arquivo <code>.py</code> para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explorar uma base de dados</td>
+<td>Um programa que roda sozinho ou com frequência</td>
+</tr>
+<tr>
+<td>Mostrar o raciocínio junto com gráficos</td>
+<td>Código reaproveitado em mais de um lugar</td>
+</tr>
+<tr>
+<td>Estudar e testar uma ideia</td>
+<td>Painéis, servidores e testes automáticos</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-ordem-que-vale-e-a-da-execucao">A ordem que vale é a da execução<a class="headerlink" href="#a-ordem-que-vale-e-a-da-execucao" title="Permanent link">&para;</a></h3>
+<p>O kernel lembra de tudo o que já foi executado, <strong>na ordem em que você executou</strong>, e não na ordem da página. O número ao lado da
+célula, como <code>[3]</code>, mostra essa ordem.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Célula 1</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">total</span> <span class="o">=</span> <span class="mi">100</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Célula 2</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="mi">10</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+</code></pre></div>
+<p>Execute a célula 2 uma vez: <code>110</code>. Execute de novo: <code>120</code>. E, se você apagar a célula 1, a variável continua na memória até o kernel
+reiniciar. É por isso que um notebook "funciona aqui" e quebra no computador de outra pessoa.</p>
+<div class="admonition tip">
+<p class="admonition-title">O teste que evita o problema</p>
+<p>De vez em quando, <strong>reinicie o kernel e execute tudo</strong>, do início ao fim.</p>
+</div>
+<hr />
+<h2 id="2-comecar-no-google-colab">2. Começar no Google Colab<a class="headerlink" href="#2-comecar-no-google-colab" title="Permanent link">&para;</a></h2>
+<p>O <strong>Google Colab</strong> roda notebooks no navegador, em um computador do Google. É gratuito, só exige uma conta Google e já vem com
+bibliotecas comuns, como Pandas e Matplotlib. É o caminho mais curto para a primeira linha de código.</p>
+<h3 id="21-criar-e-executar">2.1 Criar e executar<a class="headerlink" href="#21-criar-e-executar" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Acesse <a href="https://colab.research.google.com/">colab.research.google.com</a>.</li>
+<li>Escolha <strong>Novo notebook</strong>. Para abrir um arquivo que você já tem, use <strong>Arquivo → Fazer upload de notebook</strong>.</li>
+<li>Clique no nome, no alto da página, e troque por algo claro, como <code>analise-vendas.ipynb</code>.</li>
+<li>
+<p>Escreva na primeira célula e clique em <strong>▶</strong>, ou aperte <code>Shift + Enter</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">nome</span> <span class="o">=</span> <span class="s2">"Pi Júnior"</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Olá, </span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">!"</span><span class="p">)</span>
+</code></pre></div>
+</li>
+<li>
+<p>Use <strong>+ Código</strong> e <strong>+ Texto</strong> para acrescentar células.</p>
+</li>
+</ol>
+<p>A primeira execução demora alguns segundos, porque o Colab está ligando o computador.</p>
+<div class="admonition tip">
+<p class="admonition-title">Recebeu o link de um notebook?</p>
+<p>Antes de editar, escolha <strong>Arquivo → Salvar uma cópia no Drive</strong>. Sem isso, suas alterações podem se perder.</p>
+</div>
+<h3 id="22-atalhos-uteis">2.2 Atalhos úteis<a class="headerlink" href="#22-atalhos-uteis" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Ação</th>
+<th>Colab</th>
+<th>VS Code e JupyterLab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Executar e ir para a próxima</td>
+<td><code>Shift + Enter</code></td>
+<td><code>Shift + Enter</code></td>
+</tr>
+<tr>
+<td>Executar e ficar na mesma</td>
+<td><code>Ctrl + Enter</code></td>
+<td><code>Ctrl + Enter</code></td>
+</tr>
+<tr>
+<td>Nova célula abaixo</td>
+<td><code>Ctrl + M</code>, depois <code>B</code></td>
+<td><code>Esc</code>, depois <code>B</code></td>
+</tr>
+<tr>
+<td>Transformar em texto</td>
+<td><code>Ctrl + M</code>, depois <code>M</code></td>
+<td><code>Esc</code>, depois <code>M</code></td>
+</tr>
+<tr>
+<td>Transformar em código</td>
+<td><code>Ctrl + M</code>, depois <code>Y</code></td>
+<td><code>Esc</code>, depois <code>Y</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-carregar-dados">2.3 Carregar dados<a class="headerlink" href="#23-carregar-dados" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Da internet</label><label for="__tabbed_1_2">Do seu computador</label><label for="__tabbed_1_3">Do Google Drive</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>É a opção mais simples para um arquivo público. No GitHub, abra o arquivo, clique em <strong>Raw</strong> e copie o endereço:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">url</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/Pijunior-TRAINEE/trainee-dados/main/data/vendas.csv"</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Clique no ícone de <strong>pasta</strong>, na lateral, e arraste o arquivo. Depois:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"vendas.csv"</span><span class="p">)</span>
+</code></pre></div>
+<p>O arquivo <strong>some</strong> quando a sessão termina. Será preciso enviar de novo.</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">drive</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">drive</span><span class="o">.</span><span class="n">mount</span><span class="p">(</span><span class="s2">"/content/drive"</span><span class="p">)</span>
+</code></pre></div>
+<p>O caminho começa com <code>/content/drive/MyDrive/</code>. Isso dá ao notebook acesso a <strong>todos</strong> os arquivos do seu Drive: só autorize em
+um notebook em que você confia.</p>
+</div>
+</div>
+</div>
+<h3 id="24-instalar-uma-biblioteca">2.4 Instalar uma biblioteca<a class="headerlink" href="#24-instalar-uma-biblioteca" title="Permanent link">&para;</a></h3>
+<p>Se o <code>import</code> falhar com <code>ModuleNotFoundError</code>, instale em uma célula:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="o">%</span><span class="n">pip</span> <span class="n">install</span> <span class="n">qdrant</span><span class="o">-</span><span class="n">client</span>
+</code></pre></div>
+<p>A instalação vale só para aquela sessão. Deixe a célula no começo do notebook.</p>
+<h3 id="25-o-que-o-colab-guarda-e-o-que-ele-perde">2.5 O que o Colab guarda e o que ele perde<a class="headerlink" href="#25-o-que-o-colab-guarda-e-o-que-ele-perde" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Continua salvo no Drive</th>
+<th>Some quando a sessão termina</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Texto, código e saídas do notebook</td>
+<td>Variáveis na memória</td>
+</tr>
+<tr>
+<td></td>
+<td>Arquivos enviados pela lateral</td>
+</tr>
+<tr>
+<td></td>
+<td>Bibliotecas instaladas</td>
+</tr>
+</tbody>
+</table>
+<p>A sessão é encerrada depois de um tempo sem uso e tem duração máxima. Ao voltar, execute tudo de novo.</p>
+<div class="admonition danger">
+<p class="admonition-title">Dados de clientes</p>
+<p>No Colab, os dados vão para um computador do Google. <strong>Não envie</strong> dados pessoais ou de clientes sem autorização, e nunca
+escreva senhas ou chaves em uma célula.</p>
+</div>
+<h3 id="26-baixar-o-notebook">2.6 Baixar o notebook<a class="headerlink" href="#26-baixar-o-notebook" title="Permanent link">&para;</a></h3>
+<p><strong>Arquivo → Fazer o download → Fazer o download do .ipynb</strong>. Esse é o arquivo que vai para a sua entrega ou para o próximo passo.</p>
+<p>Os nomes dos menus podem mudar um pouco conforme a versão e o idioma.</p>
+<hr />
+<h2 id="3-do-colab-para-o-vs-code">3. Do Colab para o VS Code<a class="headerlink" href="#3-do-colab-para-o-vs-code" title="Permanent link">&para;</a></h2>
+<p>O Colab é ótimo para começar. No projeto, você vai querer versões fixas das bibliotecas, arquivos que não somem, Git e outros
+módulos Python por perto.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Colab</th>
+<th>VS Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instalação</td>
+<td>Nenhuma</td>
+<td><a href="../vscode/">VS Code</a>, <a href="../python-uv/">uv</a> e, no Windows, <a href="../wsl-windows/">WSL</a></td>
+</tr>
+<tr>
+<td>Bibliotecas</td>
+<td>Já vêm; as extras somem</td>
+<td>Ficam registradas no <code>pyproject.toml</code></td>
+</tr>
+<tr>
+<td>Arquivos</td>
+<td>Temporários ou no Drive</td>
+<td>Na pasta do projeto</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>À parte</td>
+<td>Integrado</td>
+</tr>
+<tr>
+<td>Dados de clientes</td>
+<td>Saem do seu computador</td>
+<td>Ficam nele</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-preparar-o-projeto">3.1 Preparar o projeto<a class="headerlink" href="#31-preparar-o-projeto" title="Permanent link">&para;</a></h3>
+<p>No terminal (do Ubuntu, se você usa Windows), dentro da pasta do projeto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>uv<span class="w"> </span>init<span class="w"> </span>--bare<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>uv<span class="w"> </span>add<span class="w"> </span>pandas
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>uv<span class="w"> </span>add<span class="w"> </span>--dev<span class="w"> </span>ipykernel
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>src<span class="w"> </span>data
+</code></pre></div>
+<p>O <code>ipykernel</code> permite que o VS Code use o Python do projeto como kernel. Se o projeto já tem um <code>pyproject.toml</code>, pule a primeira
+linha.</p>
+<div class="admonition question">
+<p class="admonition-title">Quais bibliotecas adicionar?</p>
+<p>Olhe os <code>import</code> do notebook. O que não faz parte do Python precisa de um <code>uv add</code>. As exceções mais comuns no nome são
+<code>sklearn</code> (<code>scikit-learn</code>) e <code>bs4</code> (<code>beautifulsoup4</code>).</p>
+</div>
+<h3 id="32-trazer-o-arquivo">3.2 Trazer o arquivo<a class="headerlink" href="#32-trazer-o-arquivo" title="Permanent link">&para;</a></h3>
+<p>Coloque o <code>.ipynb</code> em <code>src/</code> e os dados em <code>data/</code>. No Windows, dá para arrastar o arquivo até a lista de pastas do VS Code ou copiar
+pelo terminal do Ubuntu:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>cp<span class="w"> </span>/mnt/c/Users/&lt;SEU_USUARIO&gt;/Downloads/analise-vendas.ipynb<span class="w"> </span>src/
+</code></pre></div>
+<h3 id="33-abrir-e-escolher-o-kernel">3.3 Abrir e escolher o kernel<a class="headerlink" href="#33-abrir-e-escolher-o-kernel" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Abra a pasta com <code>code .</code> e clique no <code>.ipynb</code>. As extensões <strong>Python</strong> e <strong>Jupyter</strong> precisam estar <a href="../vscode/#4-extensoes">instaladas</a>.</li>
+<li>No canto superior direito, clique em <strong>Selecionar Kernel</strong>.</li>
+<li>Escolha <strong>Ambientes Python</strong> e a opção que contém <strong><code>.venv</code></strong>.</li>
+<li>
+<p>Confira em uma célula:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">)</span>
+</code></pre></div>
+<p>O caminho precisa passar pelo <code>.venv</code> do seu projeto.</p>
+</li>
+</ol>
+<p>Para começar um notebook do zero, crie um arquivo com a extensão <code>.ipynb</code>.</p>
+<h3 id="34-trocar-o-que-so-funciona-no-colab">3.4 Trocar o que só funciona no Colab<a class="headerlink" href="#34-trocar-o-que-so-funciona-no-colab" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>No Colab</th>
+<th>No seu computador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%pip install ...</code> ou <code>!pip install ...</code></td>
+<td>Apague a célula e use <code>uv add ...</code> no terminal</td>
+</tr>
+<tr>
+<td><code>from google.colab import ...</code></td>
+<td>Apague: só existe no Colab</td>
+</tr>
+<tr>
+<td><code>"/content/vendas.csv"</code></td>
+<td><code>"../data/vendas.csv"</code></td>
+</tr>
+<tr>
+<td><code>/content/drive/MyDrive/...</code></td>
+<td>Copie o arquivo para <code>data/</code></td>
+</tr>
+</tbody>
+</table>
+<p>O <code>../</code> existe porque, no VS Code, o notebook procura os arquivos a partir da <strong>pasta onde ele está</strong>. De <code>src/</code>, é preciso subir um
+nível para chegar a <code>data/</code>.</p>
+<p>Para trocar de ambiente mudando uma linha só, guarde o caminho no começo do notebook:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">PASTA</span> <span class="o">=</span> <span class="s2">"../data"</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">PASTA</span><span class="si">}</span><span class="s2">/vendas.csv"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="35-recursos-que-ajudam">3.5 Recursos que ajudam<a class="headerlink" href="#35-recursos-que-ajudam" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Variáveis:</strong> o botão na barra do notebook lista tudo o que está na memória e abre tabelas para inspecionar.</li>
+<li><strong>Reiniciar</strong> e <strong>Executar Tudo:</strong> na mesma barra. Use os dois em sequência.</li>
+<li><strong>Sumário:</strong> os títulos em Markdown aparecem no painel <strong>Estrutura do Código</strong>.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Precisa de GPU, mas gosta do VS Code?</p>
+<p>A <a href="https://marketplace.visualstudio.com/items?itemName=Google.colab">extensão Google Colab</a> executa o notebook aberto no VS Code em
+um computador do Colab. Os cuidados com dados da seção 2.5 continuam valendo.</p>
+</div>
+<hr />
+<h2 id="4-jupyterlab-no-seu-computador">4. JupyterLab no seu computador<a class="headerlink" href="#4-jupyterlab-no-seu-computador" title="Permanent link">&para;</a></h2>
+<p>É a interface oficial do Jupyter, no navegador, sem enviar nada à internet. Na pasta do projeto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--with<span class="w"> </span>jupyter<span class="w"> </span>jupyter<span class="w"> </span>lab
+</code></pre></div>
+<p>Se o navegador não abrir sozinho, o que é comum no WSL, copie do terminal o endereço que começa com <code>http://localhost:8888/lab?token=</code>.
+Para encerrar, use <code>Ctrl + C</code> no terminal.</p>
+<p>O <code>--with jupyter</code> usa o programa sem acrescentá-lo às dependências do projeto.</p>
+<hr />
+<h2 id="5-boas-praticas">5. Boas práticas<a class="headerlink" href="#5-boas-praticas" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Comece com contexto:</strong> título, objetivo e de onde vêm os dados.</li>
+<li><strong>Deixe os <code>import</code> na primeira célula de código.</strong></li>
+<li><strong>Uma ideia por célula.</strong> Células longas são difíceis de ler e de corrigir.</li>
+<li><strong>Explique a decisão, não o comando:</strong> "removi estas linhas porque não têm quantidade" diz mais do que "remove linhas".</li>
+<li><strong>Escreva o que o resultado significa,</strong> logo abaixo de cada tabela ou gráfico.</li>
+<li><strong>Não altere a base original.</strong> Salve o resultado em outro arquivo.</li>
+<li><strong>Copiou uma célula três vezes?</strong> Transforme em função. Se for usar em outro notebook, leve para um <code>.py</code> em <code>src/</code> e importe.</li>
+</ul>
+<hr />
+<h2 id="6-antes-de-entregar">6. Antes de entregar<a class="headerlink" href="#6-antes-de-entregar" title="Permanent link">&para;</a></h2>
+<h3 id="61-confirme-que-executa-do-inicio-ao-fim">6.1 Confirme que executa do início ao fim<a class="headerlink" href="#61-confirme-que-executa-do-inicio-ao-fim" title="Permanent link">&para;</a></h3>
+<p>No VS Code, clique em <strong>Reiniciar</strong> e depois em <strong>Executar Tudo</strong>. No Colab, use <strong>Ambiente de execução → Reiniciar sessão e executar
+tudo</strong>.</p>
+<p>Pelo terminal, na pasta do projeto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--with<span class="w"> </span>jupyter<span class="w"> </span>jupyter<span class="w"> </span>nbconvert<span class="w"> </span>--to<span class="w"> </span>notebook<span class="w"> </span>--execute<span class="w"> </span>--inplace<span class="w"> </span>src/analise-vendas.ipynb
+</code></pre></div>
+<p>O comando executa tudo em um kernel novo e salva as saídas no próprio arquivo. Se uma célula falhar, ele para e mostra o erro.</p>
+<h3 id="62-confira-o-que-vai-para-o-git">6.2 Confira o que vai para o Git<a class="headerlink" href="#62-confira-o-que-vai-para-o-git" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Vai para o Git?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.ipynb</code>, com as saídas</td>
+<td>Sim. O GitHub mostra os gráficos, e quem revisa não precisa executar.</td>
+</tr>
+<tr>
+<td><code>pyproject.toml</code> e <code>uv.lock</code></td>
+<td>Sim. Sem eles, ninguém consegue repetir o resultado.</td>
+</tr>
+<tr>
+<td><code>.venv/</code> e <code>.ipynb_checkpoints/</code></td>
+<td>Não. Coloque no <code>.gitignore</code>.</td>
+</tr>
+<tr>
+<td>Senhas, chaves e dados pessoais</td>
+<td><strong>Nunca</strong>, nem no código <strong>nem nas saídas</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>As saídas ficam gravadas no arquivo. Se uma delas mostrou algo que não pode ser público, limpe antes do commit:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--with<span class="w"> </span>jupyter<span class="w"> </span>jupyter<span class="w"> </span>nbconvert<span class="w"> </span>--clear-output<span class="w"> </span>--inplace<span class="w"> </span>src/analise-vendas.ipynb
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Duas pessoas no mesmo notebook</p>
+<p>O <code>.ipynb</code> é um JSON, e um conflito nele é difícil de resolver à mão. Combinem quem edita cada arquivo.</p>
+</div>
+<hr />
+<h2 id="7-problemas-comuns">7. Problemas comuns<a class="headerlink" href="#7-problemas-comuns" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NameError: name 'df' is not defined</code></td>
+<td>A célula que cria a variável não foi executada neste kernel. Execute tudo desde o início.</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError</code> no Colab</td>
+<td>Instale com <code>%pip install &lt;PACOTE&gt;</code> e execute a célula de novo.</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError</code> no VS Code</td>
+<td>Rode <code>uv add &lt;PACOTE&gt;</code> no terminal e confira se o kernel é o do <code>.venv</code> (seção 3.3).</td>
+</tr>
+<tr>
+<td><code>No module named 'google.colab'</code></td>
+<td>Esse código só funciona no Colab. Veja a seção 3.4.</td>
+</tr>
+<tr>
+<td><code>FileNotFoundError</code> no Colab</td>
+<td>A sessão terminou e o arquivo sumiu. Envie de novo.</td>
+</tr>
+<tr>
+<td><code>FileNotFoundError</code> no VS Code</td>
+<td>O caminho parte da pasta do notebook. Rode <code>import os; print(os.getcwd())</code> para conferir.</td>
+</tr>
+<tr>
+<td>O <code>.venv</code> não aparece na lista de kernels</td>
+<td>Rode <code>uv add --dev ipykernel</code> e execute <strong>Developer: Reload Window</strong> no VS Code.</td>
+</tr>
+<tr>
+<td>A célula fica em <code>[*]</code> e não termina</td>
+<td>Ela ainda está executando. Clique em <strong>Interromper</strong>; se não resolver, reinicie o kernel.</td>
+</tr>
+<tr>
+<td>Mudei o código, mas o resultado é o mesmo</td>
+<td>Execute a célula alterada <strong>e</strong> as que dependem dela.</td>
+</tr>
+<tr>
+<td>Alterei um <code>.py</code> importado e nada mudou</td>
+<td>Reinicie o kernel: ele guarda a versão antiga.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-checklist">8. Checklist<a class="headerlink" href="#8-checklist" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Criei e executei um notebook no Colab.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Sei o que o Colab perde quando a sessão termina.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Abri um notebook no VS Code com o kernel do <code>.venv</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Reiniciei o kernel, executei tudo e não houve erro.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Conferi as saídas antes de enviar ao GitHub.</li>
+</ul>
+<hr />
+<h2 id="9-referencias">9. Referências<a class="headerlink" href="#9-referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://research.google.com/colaboratory/faq.html">Google Colab: perguntas frequentes</a> (en): limites, armazenamento e compartilhamento.</li>
+<li><a href="https://code.visualstudio.com/docs/datascience/jupyter-notebooks">Notebooks no VS Code</a> (en)</li>
+<li><a href="https://docs.astral.sh/uv/guides/integration/jupyter/">uv com Jupyter</a> (en)</li>
+<li><a href="https://docs.jupyter.org/en/latest/">Documentação do Jupyter</a> (en)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Equipe de Projetos — Pi Júnior UFMG
+
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://pijunior-ufmg.github.io/pi-lib/" target="_blank" rel="noopener" title="Pi-Lib (Base de Conhecimento)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M384 512H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h304c26.5 0 48 21.5 48 48v288c0 20.9-13.4 38.7-32 45.3V448c17.7 0 32 14.3 32 32s-14.3 32-32 32zM96 384c-17.7 0-32 14.3-32 32s14.3 32 32 32h256v-64zm32-232c0 13.3 10.7 24 24 24h176c13.3 0 24-10.7 24-24s-10.7-24-24-24H152c-13.3 0-24 10.7-24 24m24 72c-13.3 0-24 10.7-24 24s10.7 24 24 24h176c13.3 0 24-10.7 24-24s-10.7-24-24-24z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.pijunior.com.br/" target="_blank" rel="noopener" title="Site Oficial Pi Júnior" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.instagram.com/pijunior_/" target="_blank" rel="noopener" title="Instagram @pijunior_" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:projetos@pijunior.com.br" target="_blank" rel="noopener" title="E-mail de contato" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.instant", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

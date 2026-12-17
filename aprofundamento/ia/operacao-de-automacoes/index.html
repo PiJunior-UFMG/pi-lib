@@ -1,0 +1,3699 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentação técnica e guias da Pi Júnior">
+      
+      
+        <meta name="author" content="Diretoria de Projetos">
+      
+      
+        <link rel="canonical" href="https://pijunior-ufmg.github.io/pi-lib/aprofundamento/ia/operacao-de-automacoes/">
+      
+      
+        <link rel="prev" href="../ranking-com-rodizio/">
+      
+      
+        <link rel="next" href="../avaliacao-de-sistemas-com-llm/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Operação de automações - pi-lib</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#operacao-de-automacoes" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../../.." title="pi-lib" class="md-header__button md-logo" aria-label="pi-lib" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            pi-lib
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Operação de automações
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Mudar para o modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Mudar para o modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/PiJunior-UFMG/pi-lib" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    PiJunior-UFMG/pi-lib
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../fundamentos/logica-programacao/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Fundamentos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../tools/git/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Ferramentas
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Aprofundamento
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../poc/piimportadora/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Projetos Conceito
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="pi-lib" class="md-nav__button md-logo" aria-label="pi-lib" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    pi-lib
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/PiJunior-UFMG/pi-lib" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    PiJunior-UFMG/pi-lib
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../fundamentos/logica-programacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lógica de Programação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../fundamentos/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python: Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ferramentas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ferramentas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versionamento e colaboração
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Versionamento e colaboração
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git: Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/conexao-HTTPS-vs-SSH/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conectar ao GitHub (SSH e HTTPS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub: Colaboração e Code Review
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contêineres e deploy
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contêineres e deploy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/docker-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/dockerhub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Hub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desenvolvimento e depuração
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Desenvolvimento e depuração
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/wsl-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSL no Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/terminal-bash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminal Bash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/vscode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VS Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/jupyter-notebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notebooks Jupyter (Colab e VS Code)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/devtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chrome DevTools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambientes e dependências
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ambientes e dependências
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/python-uv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambientes virtuais Python e uv
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentação
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentação
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MkDocs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inteligência artificial
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inteligência artificial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/agentes-skills-llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engenharia de contexto, skills e agentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aprofundamento
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Aprofundamento
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inteligência artificial
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inteligência artificial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../escolher-a-solucao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Como escolher a solução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fundamentos-de-llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos de LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extracao-e-pipelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extração e pipelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memoria-em-conversas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memória em conversas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentes e orquestração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitetura-de-assistentes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura de um assistente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ranking-com-rodizio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ranking com rodízio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operação de automações
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operação de automações
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que é
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quando-usar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando usar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cinco-perguntas-sobre-cada-etapa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cinco perguntas sobre cada etapa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#escolher-o-gatilho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escolher o gatilho
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retomar-de-onde-parou" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retomar de onde parou
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nao-repetir-o-efeito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Não repetir o efeito
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Não repetir o efeito">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gravar-e-depois-enviar-outbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gravar e depois enviar (outbox)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempo-limite-e-nova-tentativa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tempo limite e nova tentativa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarefas-com-prazo-o-varredor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarefas com prazo: o varredor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tarefas com prazo: o varredor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dois-processos-ao-mesmo-tempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dois processos ao mesmo tempo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trabalho-em-segundo-plano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trabalho em segundo plano
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controlar-o-gasto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controlar o gasto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#registrar-e-avisar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registrar e avisar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuração
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguranca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Segurança
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-entregar-a-quem-vai-operar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que entregar a quem vai operar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#como-testar-as-falhas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como testar as falhas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#veja-tambem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Veja também
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../avaliacao-de-sistemas-com-llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avaliação de sistemas com LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../suite-de-testes-llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Suíte de testes com pytest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../dados/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dados
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dados
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dados/introducao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introdução à Ciência de Dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dados/pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pandas: manipulação, limpeza e filtragem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dados/visualizacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualização de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dados/probabilidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dados/amostragem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Amostragem e distribuições
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dados/intervalos-de-confianca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intervalos de confiança
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dados/testes-de-hipotese/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testes de hipótese e p-valor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dados/diagnostico-de-campanha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudo de caso: campanha comercial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projetos Conceito
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projetos Conceito
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../poc/piimportadora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chatbots - Pi Importadora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../poc/ifood-scraping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extração iFood e Mitmproxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que é
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quando-usar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando usar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cinco-perguntas-sobre-cada-etapa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cinco perguntas sobre cada etapa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#escolher-o-gatilho" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escolher o gatilho
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retomar-de-onde-parou" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retomar de onde parou
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nao-repetir-o-efeito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Não repetir o efeito
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Não repetir o efeito">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gravar-e-depois-enviar-outbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gravar e depois enviar (outbox)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tempo-limite-e-nova-tentativa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tempo limite e nova tentativa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tarefas-com-prazo-o-varredor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tarefas com prazo: o varredor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tarefas com prazo: o varredor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dois-processos-ao-mesmo-tempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dois processos ao mesmo tempo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trabalho-em-segundo-plano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trabalho em segundo plano
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controlar-o-gasto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controlar o gasto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#registrar-e-avisar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registrar e avisar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuração
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguranca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Segurança
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-entregar-a-quem-vai-operar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que entregar a quem vai operar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#como-testar-as-falhas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como testar as falhas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#veja-tambem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Veja também
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/PiJunior-UFMG/pi-lib/edit/master/docs/aprofundamento/ia/operacao-de-automacoes.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="operacao-de-automacoes">Operação de automações<a class="headerlink" href="#operacao-de-automacoes" title="Permanent link">&para;</a></h1>
+<p>Como transformar um script que funciona na sua máquina em algo que roda sozinho, falha com segurança e avisa.</p>
+<h2 id="o-que-e">O que é<a class="headerlink" href="#o-que-e" title="Permanent link">&para;</a></h2>
+<p>Uma demonstração funciona uma vez, com você olhando. Uma <strong>automação em operação</strong> funciona na terceira segunda-feira do
+mês, com o site fora do ar, um arquivo estranho e ninguém por perto.</p>
+<pre class="mermaid"><code>flowchart TD
+    G[Gatilho:&lt;br/&gt;horário, arquivo novo ou mensagem] --&gt; N{Já foi feito?}
+    N --&gt;|sim| P[Pula]
+    N --&gt;|não| T[Tenta, com tempo limite]
+    T --&gt;|deu certo| S[Salva o resultado]
+    T --&gt;|falha passageira| R[Espera e tenta de novo]
+    R --&gt; T
+    T --&gt;|falha definitiva| Q[Separa para uma pessoa]
+    S --&gt; L[Registra e avisa]
+    Q --&gt; L</code></pre>
+<table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>O que significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gatilho</td>
+<td>O que inicia a execução: horário, evento ou pedido.</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td>Tempo máximo de espera por uma resposta.</td>
+</tr>
+<tr>
+<td>Backoff</td>
+<td>Espera crescente entre uma tentativa e outra.</td>
+</tr>
+<tr>
+<td>Idempotência</td>
+<td>Repetir a operação não repete o efeito.</td>
+</tr>
+<tr>
+<td>Outbox</td>
+<td>Tabela com o que precisa ser enviado, gravada junto com o dado.</td>
+</tr>
+<tr>
+<td>Varredor</td>
+<td>Rotina que roda de tempos em tempos e procura trabalho pendente.</td>
+</tr>
+<tr>
+<td>Observabilidade</td>
+<td>Conseguir entender o que aconteceu pelos registros.</td>
+</tr>
+<tr>
+<td>Privilégio mínimo</td>
+<td>Dar ao sistema só o acesso de que ele precisa.</td>
+</tr>
+<tr>
+<td>Injeção de prompt indireta</td>
+<td>Ordem escondida em um documento ou página que o modelo lê.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quando-usar">Quando usar<a class="headerlink" href="#quando-usar" title="Permanent link">&para;</a></h2>
+<p>Quanto maior a consequência de uma falha, mais desses cuidados o projeto precisa.</p>
+<table>
+<thead>
+<tr>
+<th>Projeto</th>
+<th>O mínimo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Script de uso único</td>
+<td>Erro visível</td>
+</tr>
+<tr>
+<td>Rotina semanal para um cliente</td>
+<td>Estado salvo, tempo limite, resumo, aviso de falha, manual</td>
+</tr>
+<tr>
+<td>Serviço que envia mensagens ou altera dados</td>
+<td>Tudo acima, mais idempotência, outbox e teto de gasto</td>
+</tr>
+<tr>
+<td>Sistema com prazos e vários usuários</td>
+<td>Tudo acima, mais varredor e bloqueio de concorrência</td>
+</tr>
+</tbody>
+</table>
+<p>Uma rotina entregue a quem não programa precisa avisar: se ela parar em silêncio, o cliente descobre semanas depois.</p>
+<h2 id="cinco-perguntas-sobre-cada-etapa">Cinco perguntas sobre cada etapa<a class="headerlink" href="#cinco-perguntas-sobre-cada-etapa" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Pergunta</th>
+<th>Se a resposta for ruim</th>
+<th>Veja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E se parar exatamente aqui?</td>
+<td>Falta salvar o estado</td>
+<td><a href="#retomar-de-onde-parou">Retomar de onde parou</a></td>
+</tr>
+<tr>
+<td>E se rodar duas vezes?</td>
+<td>Falta idempotência</td>
+<td><a href="#nao-repetir-o-efeito">Não repetir o efeito</a></td>
+</tr>
+<tr>
+<td>E se o serviço demorar dez minutos?</td>
+<td>Falta tempo limite</td>
+<td><a href="#tempo-limite-e-nova-tentativa">Tempo limite e nova tentativa</a></td>
+</tr>
+<tr>
+<td>E se vierem mil itens em vez de dez?</td>
+<td>Falta teto de gasto</td>
+<td><a href="#controlar-o-gasto">Controlar o gasto</a></td>
+</tr>
+<tr>
+<td>Como alguém fica sabendo?</td>
+<td>Falta resumo ou aviso</td>
+<td><a href="#registrar-e-avisar">Registrar e avisar</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="escolher-o-gatilho">Escolher o gatilho<a class="headerlink" href="#escolher-o-gatilho" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>O trabalho começa com...</th>
+<th>Use</th>
+<th>Cuidado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Um horário</td>
+<td><code>cron</code>, agendador do sistema ou do provedor</td>
+<td>Duas execuções podem se sobrepor. Confira o fuso</td>
+</tr>
+<tr>
+<td>Um arquivo ou registro novo</td>
+<td>Verificação periódica</td>
+<td>Guarde o que já foi visto</td>
+</tr>
+<tr>
+<td>Uma mensagem ou evento externo</td>
+<td><em>Webhook</em></td>
+<td>Responda rápido e processe depois. O mesmo evento pode chegar duas vezes</td>
+</tr>
+<tr>
+<td>Um prazo que vence</td>
+<td><a href="#tarefas-com-prazo-o-varredor">Varredor</a></td>
+<td>O prazo fica no banco, não na memória</td>
+</tr>
+</tbody>
+</table>
+<p>Um agendamento na máquina de alguém para quando o computador desliga. Se o cliente depende do resultado, rode em um servidor.</p>
+<h2 id="retomar-de-onde-parou">Retomar de onde parou<a class="headerlink" href="#retomar-de-onde-parou" title="Permanent link">&para;</a></h2>
+<p><strong>Guarde o estado fora da memória:</strong> arquivo ou banco. O que está só em uma variável some quando o processo cai. O SQLite já
+vem com o Python e basta para começar. Execute duas vezes:</p>
+<div class="highlight"><span class="filename">estado.py</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">with</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"teste.sqlite3"</span><span class="p">)</span> <span class="k">as</span> <span class="n">banco</span><span class="p">:</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">banco</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"CREATE TABLE IF NOT EXISTS execucao (id INTEGER PRIMARY KEY)"</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">banco</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO execucao DEFAULT VALUES"</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"execuções:"</span><span class="p">,</span> <span class="n">banco</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT COUNT(*) FROM execucao"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+<p>O resultado é <code>execuções: 1</code> na primeira vez e <code>execuções: 2</code> na segunda.</p>
+<ul>
+<li><strong>Desenhe os estados de um item:</strong> novo, analisado, avisado, com falha. O campo que guarda o estado diz de onde continuar.</li>
+<li><strong>Salve após cada item,</strong> e não só no fim. Se cair no sétimo, os seis primeiros já estão prontos.</li>
+<li><strong>Estado em variável global também se perde em um reinício</strong> e não é compartilhado entre processos. Vale para sessões de conversa, filas e prazos.</li>
+<li><strong>Para saber se um documento mudou,</strong> guarde o <em>hash</em> do conteúdo.</li>
+</ul>
+<h2 id="nao-repetir-o-efeito">Não repetir o efeito<a class="headerlink" href="#nao-repetir-o-efeito" title="Permanent link">&para;</a></h2>
+<p>Uma resposta perdida não significa que a ação não aconteceu. <strong>Antes de repetir, garanta a idempotência.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Como funciona</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chave única no banco</td>
+<td>A segunda gravação do mesmo item é recusada</td>
+</tr>
+<tr>
+<td>Definir em vez de somar</td>
+<td><code>situacao = 'pago'</code> pode repetir; <code>saldo = saldo + 10</code> não pode</td>
+</tr>
+<tr>
+<td>Chave de idempotência</td>
+<td>Você envia um identificador, e o serviço ignora o repetido</td>
+</tr>
+<tr>
+<td>Registro do que foi recebido</td>
+<td>O ID de cada evento é guardado, e o repetido é descartado</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gravar-e-depois-enviar-outbox">Gravar e depois enviar (outbox)<a class="headerlink" href="#gravar-e-depois-enviar-outbox" title="Permanent link">&para;</a></h3>
+<p>Imagine o processo caindo entre "enviei o aviso" e "gravei que enviei". Agora inverta as duas. Nenhuma ordem é perfeita:</p>
+<table>
+<thead>
+<tr>
+<th>Ordem</th>
+<th>Se cair no meio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enviar, depois gravar</td>
+<td>O aviso pode sair <strong>duas vezes</strong></td>
+</tr>
+<tr>
+<td>Gravar, depois enviar</td>
+<td>O aviso pode <strong>não sair</strong></td>
+</tr>
+</tbody>
+</table>
+<p>O padrão <strong>outbox</strong> elimina a segunda perda: o dado e a intenção de enviar são gravados <strong>na mesma transação</strong>, e outra rotina envia o que
+está pendente.</p>
+<div class="highlight"><span class="filename">outbox.py</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">banco</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">":memory:"</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">banco</span><span class="o">.</span><span class="n">executescript</span><span class="p">(</span><span class="s2">"""</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="s2">    CREATE TABLE pedido (id TEXT PRIMARY KEY, produto TEXT);</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="s2">    CREATE TABLE envio (</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="s2">        chave TEXT PRIMARY KEY, texto TEXT, enviado INTEGER DEFAULT 0, tentativas INTEGER DEFAULT 0</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="s2">    );</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="s2">"""</span><span class="p">)</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">registrar_pedido</span><span class="p">(</span><span class="n">pedido_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">produto</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="k">with</span> <span class="n">banco</span><span class="p">:</span>  <span class="c1"># as duas gravações acontecem juntas, ou nenhuma acontece</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        <span class="n">banco</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT OR IGNORE INTO pedido VALUES (?, ?)"</span><span class="p">,</span> <span class="p">(</span><span class="n">pedido_id</span><span class="p">,</span> <span class="n">produto</span><span class="p">))</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>        <span class="n">banco</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>            <span class="s2">"INSERT OR IGNORE INTO envio (chave, texto) VALUES (?, ?)"</span><span class="p">,</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>            <span class="p">(</span><span class="sa">f</span><span class="s2">"pedido-</span><span class="si">{</span><span class="n">pedido_id</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Novo pedido: </span><span class="si">{</span><span class="n">produto</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>        <span class="p">)</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="k">def</span><span class="w"> </span><span class="nf">enviar_pendentes</span><span class="p">(</span><span class="n">enviar</span><span class="p">,</span> <span class="n">maximo</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    <span class="n">pendentes</span> <span class="o">=</span> <span class="n">banco</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>        <span class="s2">"SELECT chave, texto FROM envio WHERE enviado = 0 AND tentativas &lt; ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">maximo</span><span class="p">,)</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    <span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>    <span class="k">for</span> <span class="n">chave</span><span class="p">,</span> <span class="n">texto</span> <span class="ow">in</span> <span class="n">pendentes</span><span class="p">:</span>
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>            <span class="n">enviar</span><span class="p">(</span><span class="n">chave</span><span class="p">,</span> <span class="n">texto</span><span class="p">)</span>  <span class="c1"># a chave permite que o destino descarte repetidos</span>
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>            <span class="n">mudanca</span> <span class="o">=</span> <span class="s2">"enviado = 1"</span>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>        <span class="k">except</span> <span class="ne">ConnectionError</span><span class="p">:</span>
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>            <span class="n">mudanca</span> <span class="o">=</span> <span class="s2">"tentativas = tentativas + 1"</span>
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>        <span class="k">with</span> <span class="n">banco</span><span class="p">:</span>
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>            <span class="n">banco</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">"UPDATE envio SET </span><span class="si">{</span><span class="n">mudanca</span><span class="si">}</span><span class="s2"> WHERE chave = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">chave</span><span class="p">,))</span>
+<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>
+<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>
+<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="n">recebidos</span><span class="p">,</span> <span class="n">falhas</span> <span class="o">=</span> <span class="p">[],</span> <span class="nb">iter</span><span class="p">([</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">])</span>
+<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>
+<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a>
+<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="k">def</span><span class="w"> </span><span class="nf">enviar_instavel</span><span class="p">(</span><span class="n">chave</span><span class="p">,</span> <span class="n">texto</span><span class="p">):</span>
+<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>    <span class="k">if</span> <span class="nb">next</span><span class="p">(</span><span class="n">falhas</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>        <span class="k">raise</span> <span class="ne">ConnectionError</span>
+<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a>    <span class="n">recebidos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chave</span><span class="p">)</span>
+<a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a>
+<a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a>
+<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="n">registrar_pedido</span><span class="p">(</span><span class="s2">"7"</span><span class="p">,</span> <span class="s2">"cimento"</span><span class="p">)</span>
+<a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a><span class="n">registrar_pedido</span><span class="p">(</span><span class="s2">"7"</span><span class="p">,</span> <span class="s2">"cimento"</span><span class="p">)</span>  <span class="c1"># repetido: nada acontece</span>
+<a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+<a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a>    <span class="n">enviar_pendentes</span><span class="p">(</span><span class="n">enviar_instavel</span><span class="p">)</span>
+<a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a><span class="nb">print</span><span class="p">(</span><span class="n">recebidos</span><span class="p">)</span>  <span class="c1"># ['pedido-7']</span>
+</code></pre></div>
+<p>Ainda resta uma brecha: cair <strong>depois</strong> de enviar e <strong>antes</strong> de marcar como enviado. Nesse caso, a mensagem sai de novo. Por isso:</p>
+<ul>
+<li>O outbox garante <strong>pelo menos uma vez</strong>. "Exatamente uma vez" só é possível se o <strong>destino</strong> reconhecer a chave e descartar o repetido.</li>
+<li>Se o destino não faz isso, escolha o erro menos grave. Um lembrete duplicado incomoda; uma cobrança duplicada é um problema sério.</li>
+<li>Torne a duplicidade <strong>visível</strong>, com o identificador no registro e na mensagem.</li>
+</ul>
+<p>Não envie <strong>dentro</strong> da transação: o banco fica bloqueado enquanto o serviço externo responde, e a mensagem não volta se a transação for
+desfeita.</p>
+<p>Para buscar mais: <em>at-least-once delivery</em>, <em>transactional outbox</em>, <em>idempotency key</em>.</p>
+<h2 id="tempo-limite-e-nova-tentativa">Tempo limite e nova tentativa<a class="headerlink" href="#tempo-limite-e-nova-tentativa" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Toda chamada externa tem <strong>tempo limite</strong> e <strong>número máximo de tentativas</strong>. Confira os valores padrão da biblioteca: alguns esperam minutos, o que não serve para um chat.</li>
+<li>Só se repete o que pode melhorar: instabilidade, sim; chave inválida, não.</li>
+<li>Entre tentativas, espere cada vez mais (<em>backoff</em>), com um pouco de sorteio (<em>jitter</em>).</li>
+<li>O que falha de forma definitiva vai para uma <strong>fila de revisão humana</strong>, com o motivo.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Falha</th>
+<th>Repetir?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo esgotado, conexão caiu</td>
+<td>Sim, se a operação for idempotente</td>
+</tr>
+<tr>
+<td><code>429</code> (limite de requisições)</td>
+<td>Sim, respeitando o <code>Retry-After</code></td>
+</tr>
+<tr>
+<td><code>500</code>, <code>502</code>, <code>503</code>, <code>504</code></td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><code>400</code>, <code>422</code> (pedido inválido)</td>
+<td>Não: o pedido continuará inválido</td>
+</tr>
+<tr>
+<td><code>401</code>, <code>403</code> (chave ou permissão)</td>
+<td>Não: pare e avise</td>
+</tr>
+<tr>
+<td>Saída do modelo fora do formato</td>
+<td>Uma vez. Depois, valor seguro ou revisão</td>
+</tr>
+</tbody>
+</table>
+<p>A espera antes da tentativa <span class="arithmatex">\(n\)</span> é sorteada até um teto que dobra a cada vez:</p>
+<div class="arithmatex">\[
+\text{espera}_n = \text{aleatório}\left(0,\ \min(\text{teto},\ \text{base} \cdot 2^{n})\right)
+\]</div>
+<p>O sorteio evita que mil clientes que falharam juntos tentem de novo juntos.</p>
+<div class="highlight"><span class="filename">retentativa.py</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">FalhaPassageira</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="sd">"""Pode dar certo na próxima: tempo esgotado, 429, 5xx."""</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">tentar</span><span class="p">(</span><span class="n">acao</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tentativas</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">teto</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">30.0</span><span class="p">,</span> <span class="n">dormir</span><span class="o">=</span><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">):</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tentativas</span><span class="p">):</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>            <span class="k">return</span> <span class="n">acao</span><span class="p">()</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="k">except</span> <span class="n">FalhaPassageira</span><span class="p">:</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>            <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="n">tentativas</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>                <span class="k">raise</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>            <span class="n">dormir</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">teto</span><span class="p">,</span> <span class="n">base</span> <span class="o">*</span> <span class="mi">2</span><span class="o">**</span><span class="n">n</span><span class="p">)))</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="n">esperas</span><span class="p">,</span> <span class="n">resultados</span> <span class="o">=</span> <span class="p">[],</span> <span class="nb">iter</span><span class="p">([</span><span class="n">FalhaPassageira</span><span class="p">(),</span> <span class="n">FalhaPassageira</span><span class="p">(),</span> <span class="s2">"ok"</span><span class="p">])</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="k">def</span><span class="w"> </span><span class="nf">acao</span><span class="p">():</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="n">resultado</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">resultados</span><span class="p">)</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">resultado</span><span class="p">,</span> <span class="ne">Exception</span><span class="p">):</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>        <span class="k">raise</span> <span class="n">resultado</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="k">return</span> <span class="n">resultado</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="nb">print</span><span class="p">(</span><span class="n">tentar</span><span class="p">(</span><span class="n">acao</span><span class="p">,</span> <span class="n">dormir</span><span class="o">=</span><span class="n">esperas</span><span class="o">.</span><span class="n">append</span><span class="p">),</span> <span class="s2">"após"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">esperas</span><span class="p">),</span> <span class="s2">"esperas"</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><strong>Muitas bibliotecas já repetem sozinhas.</strong> Três tentativas suas vezes três da biblioteca são nove. Escolha um lugar só.</li>
+<li><strong>Some o tempo total.</strong> Quatro tentativas de 30 segundos são dois minutos: em uma conversa, avise antes disso.</li>
+<li><strong>Se o serviço está fora há muito tempo, pare de insistir.</strong> O padrão <a href="https://learn.microsoft.com/pt-br/azure/architecture/patterns/circuit-breaker"><em>circuit breaker</em></a> suspende as chamadas por um período.</li>
+<li><strong>Receba <code>dormir</code> e o relógio como parâmetro.</strong> O teste roda em milissegundos.</li>
+</ul>
+<h2 id="tarefas-com-prazo-o-varredor">Tarefas com prazo: o varredor<a class="headerlink" href="#tarefas-com-prazo-o-varredor" title="Permanent link">&para;</a></h2>
+<p>"Se ninguém responder em 30 minutos, chame o próximo." Um temporizador na memória some quando o processo reinicia. A solução robusta é
+guardar o prazo <strong>no banco</strong> e ter uma rotina que roda a cada poucos segundos e procura o que venceu.</p>
+<pre class="mermaid"><code>flowchart LR
+    A[A cada N segundos] --&gt; B[Buscar itens&lt;br/&gt;com prazo vencido]
+    B --&gt; C[Bloquear&lt;br/&gt;um item]
+    C --&gt; D[Conferir&lt;br/&gt;de novo]
+    D --&gt; E[Mudar o estado e&lt;br/&gt;gravar no outbox]
+    E --&gt; F[Liberar]
+    F --&gt; B</code></pre>
+<div class="highlight"><span class="filename">varredor.py</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">banco</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">":memory:"</span><span class="p">)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">banco</span><span class="o">.</span><span class="n">executescript</span><span class="p">(</span><span class="s2">"""</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="s2">    CREATE TABLE oferta (pedido TEXT, loja TEXT, situacao TEXT, prazo REAL, PRIMARY KEY (pedido, loja));</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="s2">    INSERT INTO oferta VALUES ('p1', 'A', 'pendente', 100), ('p1', 'B', 'aceita', 100),</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="s2">                              ('p2', 'A', 'pendente', 100), ('p3', 'C', 'pendente', 900);</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="s2">"""</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">varrer</span><span class="p">(</span><span class="n">agora</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">repor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">    </span><span class="sd">"""Expira ofertas vencidas e pede reposição. Pode rodar quantas vezes for preciso."""</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="n">vencidas</span> <span class="o">=</span> <span class="n">banco</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>        <span class="s2">"SELECT pedido, loja FROM oferta WHERE situacao = 'pendente' AND prazo &lt;= ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">agora</span><span class="p">,)</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    <span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    <span class="n">feitas</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    <span class="k">for</span> <span class="n">pedido</span><span class="p">,</span> <span class="n">loja</span> <span class="ow">in</span> <span class="n">vencidas</span><span class="p">:</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>            <span class="k">with</span> <span class="n">banco</span><span class="p">:</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>                <span class="n">mudou</span> <span class="o">=</span> <span class="n">banco</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>                    <span class="s2">"UPDATE oferta SET situacao = 'expirada' "</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>                    <span class="s2">"WHERE pedido = ? AND loja = ? AND situacao = 'pendente'"</span><span class="p">,</span>  <span class="c1"># confere de novo</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>                    <span class="p">(</span><span class="n">pedido</span><span class="p">,</span> <span class="n">loja</span><span class="p">),</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>                <span class="p">)</span><span class="o">.</span><span class="n">rowcount</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>                <span class="k">if</span> <span class="n">mudou</span><span class="p">:</span>
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>                    <span class="n">repor</span><span class="p">(</span><span class="n">pedido</span><span class="p">)</span>  <span class="c1"># grava a nova oferta na mesma transação</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>                    <span class="n">feitas</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>            <span class="n">logging</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">"falha no pedido </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">pedido</span><span class="p">)</span>  <span class="c1"># um erro não para os outros</span>
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>    <span class="k">return</span> <span class="n">feitas</span>
+<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>
+<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>
+<a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a><span class="k">def</span><span class="w"> </span><span class="nf">repor</span><span class="p">(</span><span class="n">pedido</span><span class="p">):</span>
+<a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a>    <span class="k">if</span> <span class="n">pedido</span> <span class="o">==</span> <span class="s2">"p1"</span><span class="p">:</span>
+<a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"defeito só neste pedido"</span><span class="p">)</span>
+<a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a>
+<a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a>
+<a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a><span class="n">logging</span><span class="o">.</span><span class="n">disable</span><span class="p">()</span>
+<a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a><span class="nb">print</span><span class="p">(</span><span class="n">varrer</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="n">repor</span><span class="p">),</span> <span class="n">varrer</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="n">repor</span><span class="p">))</span>  <span class="c1"># 1 0</span>
+<a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a><span class="nb">print</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">banco</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT pedido || loja, situacao FROM oferta"</span><span class="p">)))</span>
+</code></pre></div>
+<p>A oferta do <code>p1</code> continua pendente porque a transação foi desfeita: será tentada na próxima volta. As outras seguiram.</p>
+<ul>
+<li><strong>Confira a condição de novo ao mudar.</strong> Entre buscar e alterar, a loja pode ter respondido.</li>
+<li><strong>Um erro por item,</strong> e não por varredura. Senão, um pedido com defeito bloqueia todos.</li>
+<li><strong>Um item que falha sempre</strong> precisa de limite de tentativas e de ir para revisão.</li>
+<li><strong>Depois de um reinício, nada se perde:</strong> a primeira varredura encontra o que venceu enquanto o sistema estava fora.</li>
+</ul>
+<h3 id="dois-processos-ao-mesmo-tempo">Dois processos ao mesmo tempo<a class="headerlink" href="#dois-processos-ao-mesmo-tempo" title="Permanent link">&para;</a></h3>
+<p>Com mais de um processo, dois varredores podem pegar o mesmo item. No PostgreSQL, bloqueie a linha dentro da transação:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">BEGIN</span><span class="p">;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pedido</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">situacao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'aberto'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">proxima_verificacao</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">now</span><span class="p">()</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">proxima_verificacao</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">LIMIT</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">SKIP</span><span class="w"> </span><span class="n">LOCKED</span><span class="p">;</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1">-- calcula a rodada, grava as ofertas e o outbox</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div>
+<p><code>FOR UPDATE</code> bloqueia a linha até o <code>COMMIT</code>. <code>SKIP LOCKED</code> faz o outro processo pular para a próxima em vez de esperar. Mantenha a
+transação <strong>curta</strong>, sem chamar o modelo nem enviar mensagem dentro dela.</p>
+<h3 id="trabalho-em-segundo-plano">Trabalho em segundo plano<a class="headerlink" href="#trabalho-em-segundo-plano" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Sobrevive a um reinício?</th>
+<th>Use para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tarefa em segundo plano do servidor web</td>
+<td><strong>Não</strong></td>
+<td>O que pode se perder sem problema</td>
+</tr>
+<tr>
+<td>Banco com varredor</td>
+<td>Sim</td>
+<td>A maioria dos projetos da Pi Júnior</td>
+</tr>
+<tr>
+<td>Fila dedicada (Celery, RQ, SQS)</td>
+<td>Sim, se configurada</td>
+<td>Volume alto ou muitos trabalhadores</td>
+</tr>
+</tbody>
+</table>
+<p>Se a perda da tarefa deixa alguém esperando para sempre, ela precisa estar no banco <strong>antes</strong> de começar.</p>
+<p>Em um servidor assíncrono, uma chamada <strong>síncrona</strong> ao modelo trava todos os usuários ao mesmo tempo. Use o cliente assíncrono ou
+<code>asyncio.to_thread</code>.</p>
+<h2 id="controlar-o-gasto">Controlar o gasto<a class="headerlink" href="#controlar-o-gasto" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Defina um <strong>teto por execução</strong> e o que fazer ao atingi-lo, como deixar o restante para a próxima.</li>
+<li>Não pague duas vezes pela mesma análise: guarde o resultado do que não mudou.</li>
+<li><strong>Estime antes de prometer:</strong> chamadas por item × tokens por chamada × preço × volume do mês.</li>
+<li><strong>Conte por agente e por cliente.</strong> A média esconde quem gasta muito.</li>
+<li><strong>Limite por usuário</strong> em sistemas abertos. Uma pessoa, ou um robô, pode gerar milhares de chamadas.</li>
+</ul>
+<div class="highlight"><span class="filename">orcamento.py</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">chave</span><span class="p">(</span><span class="n">documento</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">versao_prompt</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">modelo</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="sd">"""Mudou o texto, o prompt ou o modelo? Precisa analisar de novo."""</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="s2">"</span><span class="se">\x00</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">documento</span><span class="p">,</span> <span class="n">versao_prompt</span><span class="p">,</span> <span class="n">modelo</span><span class="p">])</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">processar</span><span class="p">(</span><span class="n">documentos</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">analisar</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]],</span> <span class="n">guardados</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">teto</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="sd">"""analisar devolve (resultado, tokens). Devolve (tokens gastos, itens adiados)."""</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    <span class="n">gasto</span><span class="p">,</span> <span class="n">adiados</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>    <span class="k">for</span> <span class="n">documento</span> <span class="ow">in</span> <span class="n">documentos</span><span class="p">:</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>        <span class="n">k</span> <span class="o">=</span> <span class="n">chave</span><span class="p">(</span><span class="n">documento</span><span class="p">,</span> <span class="s2">"v2"</span><span class="p">,</span> <span class="s2">"modelo-x"</span><span class="p">)</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>        <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">guardados</span><span class="p">:</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>            <span class="k">continue</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>        <span class="k">if</span> <span class="n">gasto</span> <span class="o">&gt;=</span> <span class="n">teto</span><span class="p">:</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>            <span class="n">adiados</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>            <span class="k">continue</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>        <span class="n">guardados</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">tokens</span> <span class="o">=</span> <span class="n">analisar</span><span class="p">(</span><span class="n">documento</span><span class="p">)</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>        <span class="n">gasto</span> <span class="o">+=</span> <span class="n">tokens</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>    <span class="k">return</span> <span class="n">gasto</span><span class="p">,</span> <span class="n">adiados</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="n">guardados</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="n">docs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">]</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">processar</span><span class="p">(</span><span class="n">docs</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">upper</span><span class="p">(),</span> <span class="mi">400</span><span class="p">),</span> <span class="n">guardados</span><span class="p">,</span> <span class="n">teto</span><span class="o">=</span><span class="mi">1000</span><span class="p">))</span>  <span class="c1"># (1200, 1)</span>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="nb">print</span><span class="p">(</span><span class="n">processar</span><span class="p">(</span><span class="n">docs</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">upper</span><span class="p">(),</span> <span class="mi">400</span><span class="p">),</span> <span class="n">guardados</span><span class="p">,</span> <span class="n">teto</span><span class="o">=</span><span class="mi">1000</span><span class="p">))</span>  <span class="c1"># (400, 0)</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="nb">print</span><span class="p">(</span><span class="n">processar</span><span class="p">(</span><span class="n">docs</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">upper</span><span class="p">(),</span> <span class="mi">400</span><span class="p">),</span> <span class="n">guardados</span><span class="p">,</span> <span class="n">teto</span><span class="o">=</span><span class="mi">1000</span><span class="p">))</span>  <span class="c1"># (0, 0)</span>
+</code></pre></div>
+<p>O teto é conferido <strong>antes</strong> de cada item, então pode ser ultrapassado por um deles. Se isso for inaceitável, estime os tokens antes de
+chamar. No sistema real, <code>guardados</code> é uma tabela.</p>
+<h2 id="registrar-e-avisar">Registrar e avisar<a class="headerlink" href="#registrar-e-avisar" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Registre com identificador:</strong> qual item, qual etapa, qual resultado.</li>
+<li><strong>Nunca registre</strong> chaves nem dados pessoais. Uma mensagem de cliente é dado pessoal.</li>
+<li><strong>Silêncio não é sucesso:</strong> toda execução termina com um resumo, inclusive quando não havia nada a fazer.</li>
+<li><strong>Avise quem pode agir.</strong> Um alerta que ninguém lê é o mesmo que nenhum.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Pergunta</th>
+<th>O que registrar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O que aconteceu com este pedido?</td>
+<td>Um mesmo identificador em todas as etapas</td>
+</tr>
+<tr>
+<td>Por que o modelo respondeu isso?</td>
+<td>Versão do prompt, modelo, tokens, resultado</td>
+</tr>
+<tr>
+<td>Está mais lento ou mais caro?</td>
+<td>Duração e tokens por chamada</td>
+</tr>
+<tr>
+<td>O modelo está piorando?</td>
+<td>Taxa de saídas inválidas e de valores seguros</td>
+</tr>
+<tr>
+<td>A rotina ainda roda?</td>
+<td>Data da última execução com sucesso</td>
+</tr>
+</tbody>
+</table>
+<p>Para o último caso, avise pela <strong>ausência</strong>: se a execução de segunda não aconteceu, ninguém vai receber um erro, porque nada rodou.</p>
+<p>Um bom resumo pode ser lido por quem não programa:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Execução de 11/01/2027, 07:00 (4 min)
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>12 documentos: 9 sem mudança, 2 analisados, 1 para revisão
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>Para revisão: edital-12.pdf (o arquivo não tem texto, parece digitalizado)
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Gasto: 8.400 tokens de um limite de 50.000
+</code></pre></div>
+<h2 id="configuracao">Configuração<a class="headerlink" href="#configuracao" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Tudo que muda entre ambientes fica fora do código:</strong> chaves, endereços, nome do modelo, prazos, limites.</li>
+<li><strong>Confira na partida.</strong> Se falta uma variável, falhe ao iniciar, com uma mensagem clara, e não na primeira mensagem do cliente.</li>
+<li><strong>O <code>.env</code> nunca vai para o Git.</strong> Mantenha um <code>.env.example</code> sem valores.</li>
+<li><strong>Importar um módulo não deve conectar a nada.</strong> Se o <code>import</code> abre conexão com o banco, nenhum teste roda sem ele. Conecte na partida do programa.</li>
+</ul>
+<h2 id="seguranca">Segurança<a class="headerlink" href="#seguranca" title="Permanent link">&para;</a></h2>
+<p><strong>Quem lê conteúdo de fora não deve ter poder demais.</strong> Se uma página conseguir enganar o modelo, o estrago se limita ao que ele
+pode fazer. Antes de entregar, responda:</p>
+<ul>
+<li>Que dados saem da máquina?</li>
+<li>Quem tem a chave?</li>
+<li>O que uma página maliciosa conseguiria causar?</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Risco</th>
+<th>Proteção</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordem escondida em documento ou mensagem</td>
+<td>Saída em formato fechado, autorização no código, sem poderes extras. Veja <a href="../fundamentos-de-llm/#injecao-de-prompt">Injeção de prompt</a></td>
+</tr>
+<tr>
+<td>Alguém finge ser o serviço que envia o <em>webhook</em></td>
+<td>Valide a assinatura ou o segredo da requisição</td>
+</tr>
+<tr>
+<td>Um usuário acessa dados de outro</td>
+<td>Filtro pelo usuário autenticado em <strong>toda</strong> consulta</td>
+</tr>
+<tr>
+<td>Chave vazada</td>
+<td>Uma chave por ambiente, com limite de gasto. Troque ao menor sinal</td>
+</tr>
+<tr>
+<td>Texto do modelo usado em SQL, HTML ou terminal</td>
+<td>Trate como entrada de usuário: parâmetros e escape</td>
+</tr>
+<tr>
+<td>Dado pessoal enviado sem necessidade</td>
+<td>Remova antes de chamar o modelo. Verifique o contrato do provedor e a LGPD</td>
+</tr>
+</tbody>
+</table>
+<h2 id="o-que-entregar-a-quem-vai-operar">O que entregar a quem vai operar<a class="headerlink" href="#o-que-entregar-a-quem-vai-operar" title="Permanent link">&para;</a></h2>
+<p>Um manual de uma página que explique como <strong>ligar, desligar, conferir e corrigir</strong>:</p>
+<ul>
+<li>como saber se está funcionando;</li>
+<li>o que fazer com um item em revisão;</li>
+<li>como executar de novo, e por que isso é seguro;</li>
+<li>quanto costuma gastar e onde ver;</li>
+<li>quem procurar.</li>
+</ul>
+<p>Peça a alguém que <strong>não</strong> participou do projeto que siga o manual. Para rodar em outra máquina sem refazer a
+instalação, veja <a href="../../../tools/docker/">Docker</a>.</p>
+<h2 id="como-testar-as-falhas">Como testar as falhas<a class="headerlink" href="#como-testar-as-falhas" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Provoque</th>
+<th>Deve acontecer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interromper no meio e reiniciar</td>
+<td>Continua, sem repetir nem pular</td>
+</tr>
+<tr>
+<td>Executar duas vezes seguidas</td>
+<td>A segunda não gasta nada</td>
+</tr>
+<tr>
+<td>Desligar a internet</td>
+<td>Tenta, desiste e avisa</td>
+</tr>
+<tr>
+<td>Usar uma chave inválida</td>
+<td>Para na primeira vez, com o motivo</td>
+</tr>
+<tr>
+<td>Incluir um arquivo corrompido</td>
+<td>Os outros seguem; ele aparece no resumo</td>
+</tr>
+<tr>
+<td>Reduzir o teto</td>
+<td>O que faltou fica para a próxima</td>
+</tr>
+<tr>
+<td>Entregar o mesmo evento duas vezes</td>
+<td>Um só efeito</td>
+</tr>
+</tbody>
+</table>
+<h2 id="referencias">Referências<a class="headerlink" href="#referencias" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Tipo</th>
+<th>Idioma</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter">Timeouts, retries and backoff with jitter</a></td>
+<td>Artigo</td>
+<td>en</td>
+<td>Quando repetir e quando <strong>não</strong> repetir.</td>
+</tr>
+<tr>
+<td><a href="https://microservices.io/patterns/data/transactional-outbox.html">Transactional outbox</a></td>
+<td>Referência</td>
+<td>en</td>
+<td>O padrão completo e suas variações.</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/pt-br/azure/architecture/patterns/circuit-breaker">Circuit breaker</a></td>
+<td>Documentação oficial</td>
+<td>pt</td>
+<td>Parar de chamar um serviço que está fora.</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/docs/current/sql-select.html">PostgreSQL: SELECT</a></td>
+<td>Documentação oficial</td>
+<td>en</td>
+<td><code>FOR UPDATE</code> e <code>SKIP LOCKED</code>.</td>
+</tr>
+<tr>
+<td><a href="https://docs.python.org/pt-br/3/howto/logging.html">Logging em Python</a></td>
+<td>Tutorial oficial</td>
+<td>pt</td>
+<td>"Tutorial Básico de Logging".</td>
+</tr>
+<tr>
+<td><a href="https://docs.python.org/pt-br/3/library/sqlite3.html">sqlite3</a></td>
+<td>Documentação oficial</td>
+<td>pt/en</td>
+<td>O tutorial e "Controle de transações".</td>
+</tr>
+<tr>
+<td><a href="https://docs.python.org/pt-br/3/library/asyncio-task.html">asyncio: tarefas</a></td>
+<td>Documentação oficial</td>
+<td>pt</td>
+<td><code>to_thread</code> e tempo limite.</td>
+</tr>
+<tr>
+<td><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">Prompt Injection (OWASP)</a></td>
+<td>Guia de segurança</td>
+<td>en</td>
+<td>Os tipos e as estratégias de prevenção.</td>
+</tr>
+<tr>
+<td><a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 para LLM</a></td>
+<td>Guia de segurança</td>
+<td>en</td>
+<td>Os outros riscos além da injeção.</td>
+</tr>
+<tr>
+<td><a href="https://crontab.guru/">Crontab.guru</a></td>
+<td>Ferramenta prática</td>
+<td>en</td>
+<td>Montar a expressão de agendamento, como "toda segunda, às 7h".</td>
+</tr>
+</tbody>
+</table>
+<h2 id="veja-tambem">Veja também<a class="headerlink" href="#veja-tambem" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../arquitetura-de-assistentes/">Arquitetura de um assistente com agentes</a>: estas peças em um sistema completo.</li>
+<li><a href="../suite-de-testes-llm/">Suíte de testes com pytest</a></li>
+<li><a href="../avaliacao-de-sistemas-com-llm/">Avaliação de sistemas com LLM</a></li>
+<li><a href="../agentes/">Agentes e orquestração</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Equipe de Projetos — Pi Júnior UFMG
+
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://pijunior-ufmg.github.io/pi-lib/" target="_blank" rel="noopener" title="Pi-Lib (Base de Conhecimento)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M384 512H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h304c26.5 0 48 21.5 48 48v288c0 20.9-13.4 38.7-32 45.3V448c17.7 0 32 14.3 32 32s-14.3 32-32 32zM96 384c-17.7 0-32 14.3-32 32s14.3 32 32 32h256v-64zm32-232c0 13.3 10.7 24 24 24h176c13.3 0 24-10.7 24-24s-10.7-24-24-24H152c-13.3 0-24 10.7-24 24m24 72c-13.3 0-24 10.7-24 24s10.7 24 24 24h176c13.3 0 24-10.7 24-24s-10.7-24-24-24z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.pijunior.com.br/" target="_blank" rel="noopener" title="Site Oficial Pi Júnior" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.instagram.com/pijunior_/" target="_blank" rel="noopener" title="Instagram @pijunior_" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:projetos@pijunior.com.br" target="_blank" rel="noopener" title="E-mail de contato" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.instant", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
