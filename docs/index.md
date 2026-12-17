@@ -25,6 +25,8 @@ Primeira vez na Pi lib? Prepare seu computador nesta ordem:
 
 Está começando a programar? Leia também **[Lógica de Programação](fundamentos/logica-programacao.md)** e **[Python: Fundamentos](fundamentos/python.md)**. Dá para praticar no navegador, sem instalar nada, com **[Notebooks Jupyter](tools/jupyter-notebook.md)**.
 
+Vai trabalhar com sites ou estatística? Veja **[HTML e CSS](fundamentos/html-css.md)**, **[JavaScript](fundamentos/javascript.md)** e **[R](fundamentos/r.md)**.
+
 !!! info "Padrão no Windows"
     Os guias partem do WSL. Rode os comandos no terminal do **Ubuntu** e siga sempre as instruções de **Linux**.
 
