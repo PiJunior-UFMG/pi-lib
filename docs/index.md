@@ -23,7 +23,7 @@ Primeira vez na Pi lib? Prepare seu computador nesta ordem:
 7. **[Python com uv](tools/python-uv.md)**: seções 5 a 7.
 8. **[Docker](tools/docker.md)**: seção 3.
 
-Está começando a programar? Leia também **[Lógica de Programação](fundamentos/logica-programacao.md)** e **[Python: Fundamentos](fundamentos/python.md)**.
+Está começando a programar? Leia também **[Lógica de Programação](fundamentos/logica-programacao.md)** e **[Python: Fundamentos](fundamentos/python.md)**. Dá para praticar no navegador, sem instalar nada, com **[Notebooks Jupyter](tools/jupyter-notebook.md)**.
 
 !!! info "Padrão no Windows"
     Os guias partem do WSL. Rode os comandos no terminal do **Ubuntu** e siga sempre as instruções de **Linux**.
@@ -52,9 +52,10 @@ Esta biblioteca é mantida **por e para** a nossa equipe, unindo gestão e tecno
 ## O que você vai encontrar aqui?
 
 1. **Ferramentas e Infraestrutura:** Guias de configuração de ambientes, servidores, proxies e bancos de dados utilizados nos nossos projetos.
-2. **Projetos Conceito (PoCs):** Documentação detalhada de provas de conceito e MVPs que desenvolvemos para validar novas tecnologias (ex: integrações, extração de dados).
-3. **Processos e Metodologias:** Nossos fluxos de trabalho ágeis, estruturação de OKRs semestrais e rotinas de gestão.
-4. **Templates e Padrões:** Modelos prontos para atas de reunião, escopos, documentação de sistemas e requisitos técnicos para padronizar nossas entregas.
+2. **[Aprofundamento](aprofundamento/index.md):** Guias de referência de IA e de Dados, para consultar quando o projeto pedir.
+3. **Projetos Conceito (PoCs):** Documentação detalhada de provas de conceito e MVPs que desenvolvemos para validar novas tecnologias (ex: integrações, extração de dados).
+4. **Processos e Metodologias:** Nossos fluxos de trabalho ágeis, estruturação de OKRs semestrais e rotinas de gestão.
+5. **Templates e Padrões:** Modelos prontos para atas de reunião, escopos, documentação de sistemas e requisitos técnicos para padronizar nossas entregas.
 
 ---
 
