@@ -19,10 +19,11 @@ O projeto existe para preservar conhecimento entre semestres, acelerar o onboard
 | Fundamentos | Guias de Lógica de Programação e Python: Fundamentos, com exercícios e checklists de aprendizagem. |
 | Versionamento e colaboração | Git: Fundamentos, Conectar ao GitHub (SSH e HTTPS) e GitHub: Colaboração e Code Review, incluindo branches, conflitos e Pull Requests. |
 | Contêineres e deploy | Docker, Docker Compose e Docker Hub aplicados ao fluxo dos projetos. |
-| Desenvolvimento e depuração | WSL no Windows, Terminal Bash, VS Code e Chrome DevTools. |
+| Desenvolvimento e depuração | WSL no Windows, Terminal Bash, VS Code, Notebooks Jupyter (Colab e VS Code) e Chrome DevTools. |
 | Ambientes e dependências | Ambiente virtual Python e uso do `uv` para gerenciar projetos e dependências. |
 | Documentação | Manual de MkDocs, estrutura de pastas, navegação, imagens e publicação. |
 | Inteligência artificial | Engenharia de contexto, skills e agentes com LLMs no dia a dia da Pi Júnior. |
+| Aprofundamento | Guias independentes de IA (fundamentos, extração, RAG, memória, agentes, arquitetura de assistentes, ranking, operação, avaliação e testes) e de Dados (introdução, Pandas, visualização, probabilidade, amostragem, intervalos de confiança, testes de hipótese e um estudo de caso completo). |
 | Projetos conceito | Chatbot Pi Importadora e extração/processamento de dados do iFood com Mitmproxy. |
 | Site publicado | Versão navegável da documentação em [pijunior-ufmg.github.io/pi-lib](https://pijunior-ufmg.github.io/pi-lib/). |
 

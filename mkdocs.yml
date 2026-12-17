@@ -58,6 +58,8 @@ extra_css:
   - stylesheets/extra.css
 extra_javascript:
   - https://unpkg.com/mermaid@11/dist/mermaid.min.js
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 markdown_extensions:
   - admonition
@@ -65,7 +67,13 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+  # Fórmulas: \(...\) no texto e $$...$$ em linha própria. O $ simples fica livre para R$ e variáveis do Bash.
+  - pymdownx.arithmatex:
+      generic: true
+      inline_syntax: [round]
   - pymdownx.details
+  - pymdownx.tasklist:
+      custom_checkbox: true
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
@@ -95,6 +103,7 @@ nav:
           - WSL no Windows: tools/wsl-windows.md
           - Terminal Bash: tools/terminal-bash.md
           - VS Code: tools/vscode.md
+          - Notebooks Jupyter (Colab e VS Code): tools/jupyter-notebook.md
           - Chrome DevTools: tools/devtools.md
       - Ambientes e dependências:
           - Ambientes virtuais Python e uv: tools/python-uv.md
@@ -102,6 +111,30 @@ nav:
           - MkDocs: tools/docs.md
       - Inteligência artificial:
           - Engenharia de contexto, skills e agentes: tools/agentes-skills-llm.md
+  - Aprofundamento:
+      - aprofundamento/index.md
+      - Inteligência artificial:
+          - Como escolher a solução: aprofundamento/ia/escolher-a-solucao.md
+          - Fundamentos de LLM: aprofundamento/ia/fundamentos-de-llm.md
+          - Extração e pipelines: aprofundamento/ia/extracao-e-pipelines.md
+          - RAG: aprofundamento/ia/rag.md
+          - Memória em conversas: aprofundamento/ia/memoria-em-conversas.md
+          - Agentes e orquestração: aprofundamento/ia/agentes.md
+          - Arquitetura de um assistente: aprofundamento/ia/arquitetura-de-assistentes.md
+          - Ranking com rodízio: aprofundamento/ia/ranking-com-rodizio.md
+          - Operação de automações: aprofundamento/ia/operacao-de-automacoes.md
+          - Avaliação de sistemas com LLM: aprofundamento/ia/avaliacao-de-sistemas-com-llm.md
+          - Suíte de testes com pytest: aprofundamento/ia/suite-de-testes-llm.md
+      - Dados:
+          - aprofundamento/dados/index.md
+          - Introdução à Ciência de Dados: aprofundamento/dados/introducao.md
+          - "Pandas: manipulação, limpeza e filtragem": aprofundamento/dados/pandas.md
+          - Visualização de dados: aprofundamento/dados/visualizacao.md
+          - Probabilidade: aprofundamento/dados/probabilidade.md
+          - Amostragem e distribuições: aprofundamento/dados/amostragem.md
+          - Intervalos de confiança: aprofundamento/dados/intervalos-de-confianca.md
+          - Testes de hipótese e p-valor: aprofundamento/dados/testes-de-hipotese.md
+          - "Estudo de caso: campanha comercial": aprofundamento/dados/diagnostico-de-campanha.md
   - Projetos Conceito:
       - Chatbots - Pi Importadora: poc/piimportadora.md
       - Extração iFood e Mitmproxy: poc/ifood-scraping.md
