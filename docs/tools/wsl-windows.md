@@ -334,9 +334,10 @@ Siga nesta ordem, sempre no terminal do Ubuntu:
 1. [Terminal Bash](terminal-bash.md), até a seção 4.2.
 2. [VS Code](vscode.md): extensões e Python do projeto.
 3. [Git](git.md).
-4. [GitHub](github.md): chave SSH, fork e primeiro Pull Request.
-5. [Python com uv](python-uv.md), seções 5 a 7.
-6. [Docker](docker.md), seção 3.
+4. [Conectar ao GitHub](conexao-HTTPS-vs-SSH.md): chave SSH.
+5. [GitHub](github.md): fork e primeiro Pull Request.
+6. [Python com uv](python-uv.md), seções 5 a 7.
+7. [Docker](docker.md), seção 3.
 
 ---
 

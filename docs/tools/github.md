@@ -57,63 +57,20 @@ Para executar os procedimentos deste módulo, são necessários:
 * **[Git: Fundamentos](git.md) concluído:** domínio básico de `init`, `status`, `add`, `commit`, `branch` e `merge`, com Git instalado e configurado localmente.
 * **Conta no GitHub:** conta ativa configurada com o mesmo e-mail definido no `git config --global user.email`.
 * **Permissão de acesso:** membros da equipe do projeto são adicionados como colaboradores. Quem não tem permissão de escrita no repositório (caso dos trainees) usa o fluxo de **Fork + Pull Request** descrito na seção 4.2.
-* **Chave SSH:** configurada na seção 3.1 (o GitHub não aceita mais senhas de conta no terminal).
+* **Chave SSH:** configurada conforme [Conectar ao GitHub](conexao-HTTPS-vs-SSH.md).
 * **No Windows:** todos os comandos são executados no terminal do Ubuntu, dentro do [WSL](wsl-windows.md).
 
 ---
 
 ## 3. Estruturação e Setup
 
-### 3.1. Autenticação no GitHub com chave SSH
+### 3.1. Conexão com o GitHub
 
-A Pi Júnior usa **chave SSH**. Ela é um par de arquivos: a chave **privada** fica no seu computador e a **pública** é cadastrada no GitHub. A configuração é feita uma única vez por computador.
-
-#### Passo 1: verificar se você já tem uma chave
-
-```bash
-ls ~/.ssh/id_ed25519.pub
-```
-
-Se o arquivo aparecer, vá para o passo 3. Se a resposta for `No such file or directory`, continue.
-
-> **No Windows:** uma chave criada no Windows não aparece no Ubuntu. Crie uma nova dentro do WSL.
-
-#### Passo 2: criar a chave
-
-```bash
-ssh-keygen -t ed25519 -C "<SEU_EMAIL@EXEMPLO.COM>"
-```
-
-1. Na pergunta sobre o local do arquivo, aperte **Enter** para aceitar o padrão.
-2. Escolha uma senha para a chave e repita. Nada aparece na tela enquanto você digita; isso é normal. A senha é opcional, mas protege a chave se alguém acessar seu computador.
-
-#### Passo 3: copiar a chave pública
-
-```bash
-cat ~/.ssh/id_ed25519.pub
-```
-
-Copie a linha inteira, que começa com `ssh-ed25519`.
-
-!!! danger "Copie o arquivo certo"
-    Compartilhe apenas o arquivo que termina em **`.pub`**. O arquivo `id_ed25519`, sem extensão, é a chave privada: nunca o envie a ninguém nem o coloque em um repositório.
-
-#### Passo 4: cadastrar no GitHub
-
-1. Abra [github.com/settings/keys](https://github.com/settings/keys) e clique em **New SSH key**.
-2. Dê um título que identifique o computador, como `Notebook - WSL`.
-3. Mantenha o tipo **Authentication Key**, cole a chave e salve.
-
-#### Passo 5: testar
+A Pi Júnior usa chave SSH. Se ainda não configurou a sua, siga **[Conectar ao GitHub](conexao-HTTPS-vs-SSH.md)**. Para conferir:
 
 ```bash
 ssh -T git@github.com
-```
-
-Na primeira vez, o terminal pergunta se você confia no servidor. Compare o código exibido com as [chaves oficiais do GitHub](https://docs.github.com/pt/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) e digite `yes`. A resposta esperada é:
-
-```text
-Hi <SEU_USUARIO>! You've successfully authenticated, but GitHub does not provide shell access.
+# Saída esperada: Hi <SEU_USUARIO>! You've successfully authenticated...
 ```
 
 ### 3.2. Conectando ou Clonando Repositórios
@@ -140,11 +97,7 @@ git remote -v
 # origin  git@github.com:<ORGANIZACAO>/<NOME_DO_REPOSITORIO>.git (push)
 ```
 
-Se o endereço começar com `https://`, troque para SSH:
-
-```bash
-git remote set-url origin git@github.com:<ORGANIZACAO>/<NOME_DO_REPOSITORIO>.git
-```
+Se o endereço começar com `https://`, [troque para SSH](conexao-HTTPS-vs-SSH.md#trocar-de-https-para-ssh).
 
 ### 3.3. Estrutura Padrão de `README.md`
 
@@ -350,17 +303,13 @@ O **[pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino)** é o repositór
 | **Conflito ao executar `git pull`** | Como `git pull` executa `git merge`, ocorreram edições concorrentes nas mesmas linhas. Resolva o conflito manualmente removendo as marcações, execute `git add <ARQUIVO>` e conclua com `git commit`. |
 | **Esqueci de criar a branch e fiz commit direto na `main`** | **Não execute `git push`.** Avise o líder imediatamente para que o *commit* seja movido com segurança para uma nova *branch*. |
 | **Enviei uma chave de API ou senha ao GitHub** | Avise o líder imediatamente, remova o segredo e **gere uma nova chave/senha na plataforma de origem**. A chave exposta deve ser considerada comprometida permanentemente. |
-| **`Permission denied (publickey)`** | O GitHub não reconheceu sua chave. Execute `ssh -T git@github.com` e revise a seção 3.1. No Windows, confirme que a chave foi criada dentro do Ubuntu. |
-| **O Git pede usuário e senha** | O repositório foi clonado por HTTPS. Troque o endereço com `git remote set-url` (seção 3.2). |
-| **`ssh: connect to host github.com port 22` falha ou demora** | A rede pode bloquear a porta 22. Tente outra rede ou use o [SSH pela porta 443](https://docs.github.com/pt/authentication/troubleshooting-ssh/using-ssh-over-the-https-port). |
-| **`Permission to <ORGANIZACAO>/... denied` ao executar `git push`** | Você está enviando para o repositório oficial. Confira em `git remote -v` se `origin` é o seu fork. |
+| **Erros de acesso: `Permission denied`, pedido de usuário e senha, `Repository not found` ou porta 22 bloqueada** | Veja a solução de cada um em [Conectar ao GitHub](conexao-HTTPS-vs-SSH.md#erros-comuns). |
 
 ---
 
 ## 7. Referências
 
 * **Documentação Oficial do GitHub (Pull Requests e Issues):** [https://docs.github.com/pt](https://docs.github.com/pt)
-* **Conexão com o GitHub por SSH:** [https://docs.github.com/pt/authentication/connecting-to-github-with-ssh](https://docs.github.com/pt/authentication/connecting-to-github-with-ssh)
 * **Repositório de treino da Pi Júnior:** [https://github.com/Pijunior-TRAINEE/pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino)
 * **Como criar um fork:** [https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo)
 * **Fechando Issues via Palavras-chave em PRs:** [https://docs.github.com/pt/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue](https://docs.github.com/pt/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue)
@@ -382,7 +331,6 @@ O **[pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino)** é o repositór
 
 ### Checklist de Aprendizagem
 
-- [ ] Autenticar no GitHub com chave SSH.
 - [ ] Criar um fork e explicar a diferença entre `origin` e `upstream`.
 - [ ] Explicar o que é um repositório remoto e o `origin`.
 - [ ] Clonar um repositório e conferir o remoto.
