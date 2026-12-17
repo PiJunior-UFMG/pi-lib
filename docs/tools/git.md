@@ -30,7 +30,7 @@ Uma confusão frequente entre iniciantes é tratar Git e GitHub como sinônimos:
 | **Git** | Programa que roda localmente no seu computador e controla as versões. Funciona sem internet. |
 | **GitHub** | Serviço na internet que hospeda repositórios Git e facilita a colaboração (outros serviços semelhantes incluem GitLab e Bitbucket). |
 
-Este guia aborda exclusivamente o uso do **Git local**. O compartilhamento remoto com a equipe é tratado no módulo de GitHub e Colaboração.
+Este guia aborda exclusivamente o uso do **Git local**. Para usar o GitHub, primeiro [conecte seu computador](conexao-HTTPS-vs-SSH.md) e depois siga o guia de [GitHub](github.md).
 
 ### As Três Áreas do Git
 

@@ -84,8 +84,8 @@ nav:
       - "Python: Fundamentos": fundamentos/python.md
   - Ferramentas:
       - Versionamento e colaboração:
-          - "Conexão SSH vs HTTPS no GitHub": tools/conexao-HTTPS-vs-SSH.md
           - "Git: Fundamentos": tools/git.md
+          - "Conectar ao GitHub (SSH e HTTPS)": tools/conexao-HTTPS-vs-SSH.md
           - "GitHub: Colaboração e Code Review": tools/github.md
       - Contêineres e deploy:
           - Docker: tools/docker.md

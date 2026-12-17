@@ -18,9 +18,10 @@ Primeira vez na Pi lib? Prepare seu computador nesta ordem:
 2. **[Terminal Bash](tools/terminal-bash.md)**: até a seção 4.2.
 3. **[VS Code](tools/vscode.md)**: editor e extensões.
 4. **[Git](tools/git.md)**: instalação e primeiros commits.
-5. **[GitHub](tools/github.md)**: chave SSH, fork e seu primeiro Pull Request no [pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino).
-6. **[Python com uv](tools/python-uv.md)**: seções 5 a 7.
-7. **[Docker](tools/docker.md)**: seção 3.
+5. **[Conectar ao GitHub](tools/conexao-HTTPS-vs-SSH.md)**: chave SSH.
+6. **[GitHub](tools/github.md)**: fork e seu primeiro Pull Request no [pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino).
+7. **[Python com uv](tools/python-uv.md)**: seções 5 a 7.
+8. **[Docker](tools/docker.md)**: seção 3.
 
 Está começando a programar? Leia também **[Lógica de Programação](fundamentos/logica-programacao.md)** e **[Python: Fundamentos](fundamentos/python.md)**.
 
