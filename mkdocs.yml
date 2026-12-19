@@ -141,4 +141,11 @@ nav:
           - "Estudo de caso: campanha comercial": aprofundamento/dados/diagnostico-de-campanha.md
   - Projetos Conceito:
       - Chatbots - Pi Importadora: poc/piimportadora.md
-      - Extração iFood e Mitmproxy: poc/ifood-scraping.md
+      - Extração de dados - Pi Delivery:
+          - Visão geral: poc/pidelivery/index.md
+          - Engenharia reversa e bloqueios: poc/pidelivery/engenharia-reversa.md
+          - "Via A: Automação em lote": poc/pidelivery/automacao-em-lote.md
+          - "Via B: Proxy no navegador": poc/pidelivery/proxy-navegador.md
+          - "Via C: Sessão assistida": poc/pidelivery/sessao-assistida.md
+          - ETL: poc/pidelivery/etl.md
+          - Tratamento com IA: poc/pidelivery/tratamento-com-ia.md

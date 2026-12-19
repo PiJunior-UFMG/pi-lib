@@ -49,7 +49,7 @@ Ainda não há guias próprios desta área. O que já existe na Pi lib:
 | [JavaScript](../fundamentos/javascript.md) | A página precisa reagir ao usuário ou buscar dados em uma API |
 | [Chrome DevTools](../tools/devtools.md) | Você precisa ver as requisições que uma página faz |
 | [Chatbots: Pi Importadora](../poc/piimportadora.md) | Você vai construir um chatbot que recebe mensagens |
-| [Extração iFood e Mitmproxy](../poc/ifood-scraping.md) | Você quer um exemplo de coleta e tratamento de dados |
+| [Extração de dados: Pi Delivery](../poc/pidelivery/index.md) | Você quer um exemplo de coleta e tratamento de dados |
 
 ## Como adicionar um tema
 
