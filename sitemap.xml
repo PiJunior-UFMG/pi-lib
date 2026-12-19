@@ -109,10 +109,6 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://pijunior-ufmg.github.io/pi-lib/poc/piimportadora/</loc>
-         <lastmod>2026-12-19</lastmod>
-    </url>
-    <url>
          <loc>https://pijunior-ufmg.github.io/pi-lib/poc/pidelivery/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -157,6 +153,22 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://pijunior-ufmg.github.io/pi-lib/poc/piimportadora/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://pijunior-ufmg.github.io/pi-lib/poc/piimportadora/dados-e-dashboard/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://pijunior-ufmg.github.io/pi-lib/poc/piimportadora/tratamento-com-ia/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://pijunior-ufmg.github.io/pi-lib/poc/piimportadora/webhook-e-estados/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://pijunior-ufmg.github.io/pi-lib/tools/agentes-skills-llm/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -182,6 +194,10 @@
     </url>
     <url>
          <loc>https://pijunior-ufmg.github.io/pi-lib/tools/docs/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://pijunior-ufmg.github.io/pi-lib/tools/documentar-pocs/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
