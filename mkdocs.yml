@@ -149,3 +149,8 @@ nav:
           - "Via C: Sessão assistida": poc/pidelivery/sessao-assistida.md
           - ETL: poc/pidelivery/etl.md
           - Tratamento com IA: poc/pidelivery/tratamento-com-ia.md
+      - Automação de documentos - Pi Editais:
+          - Visão geral: poc/pieditais/index.md
+          - Extração de texto do PDF: poc/pieditais/extracao-de-pdf.md
+          - Tratamento com IA: poc/pieditais/tratamento-com-ia.md
+          - Revisão e geração do PDF: poc/pieditais/revisao-e-geracao.md

@@ -230,4 +230,5 @@ Para buscar mais: *structured extraction*, *LLM vs regex extraction*, *hybrid ex
 
 - [Fundamentos de LLM](fundamentos-de-llm.md#saida-estruturada-do-texto-para-o-codigo): validação da saída.
 - [Extração de dados: Pi Delivery](../../poc/pidelivery/index.md): coleta, ETL e classificação com LLM feitas na Pi Júnior.
+- [Automação de documentos: Pi Editais](../../poc/pieditais/index.md): PDF longo → campos validados → revisão humana → relatório.
 - [Chrome DevTools](../../tools/devtools.md): encontrar as requisições de uma página.
