@@ -12,29 +12,31 @@
         <meta name="author" content="Diretoria de Projetos">
       
       
-        <link rel="canonical" href="https://pijunior-ufmg.github.io/pi-lib/poc/ifood-scraping/">
+        <link rel="canonical" href="https://pijunior-ufmg.github.io/pi-lib/poc/pidelivery/etl/">
       
       
-        <link rel="prev" href="../piimportadora/">
+        <link rel="prev" href="../sessao-assistida/">
       
+      
+        <link rel="next" href="../tratamento-com-ia/">
       
       
         
       
       
-      <link rel="icon" href="../../imagens/favicon.png">
+      <link rel="icon" href="../../../imagens/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
-        <title>Extração iFood e Mitmproxy - pi-lib</title>
+        <title>ETL - pi-lib</title>
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -53,9 +55,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -80,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#extracao-e-processamento-de-dados-do-ifood" class="md-skip">
+        <a href="#etl-do-json-bruto-aos-csvs" class="md-skip">
           Pular para conteúdo
         </a>
       
@@ -94,7 +96,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
-    <a href="../.." title="pi-lib" class="md-header__button md-logo" aria-label="pi-lib" data-md-component="logo">
+    <a href="../../.." title="pi-lib" class="md-header__button md-logo" aria-label="pi-lib" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -114,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Extração iFood e Mitmproxy
+              ETL
             
           </span>
         </div>
@@ -227,7 +229,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
+      <a href="../../.." class="md-tabs__link">
         
   
   
@@ -248,7 +250,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../fundamentos/logica-programacao/" class="md-tabs__link">
+        <a href="../../../fundamentos/logica-programacao/" class="md-tabs__link">
           
   
   
@@ -277,7 +279,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../tools/git/" class="md-tabs__link">
+        <a href="../../../tools/git/" class="md-tabs__link">
           
   
   
@@ -302,7 +304,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../aprofundamento/" class="md-tabs__link">
+        <a href="../../../aprofundamento/" class="md-tabs__link">
           
   
   
@@ -326,7 +328,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../piimportadora/" class="md-tabs__link">
+        <a href="../../piimportadora/" class="md-tabs__link">
           
   
   
@@ -362,7 +364,7 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="pi-lib" class="md-nav__button md-logo" aria-label="pi-lib" data-md-component="logo">
+    <a href="../../.." title="pi-lib" class="md-nav__button md-logo" aria-label="pi-lib" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -392,7 +394,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../.." class="md-nav__link">
+      <a href="../../.." class="md-nav__link">
         
   
   
@@ -483,7 +485,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../fundamentos/logica-programacao/" class="md-nav__link">
+      <a href="../../../fundamentos/logica-programacao/" class="md-nav__link">
         
   
   
@@ -511,7 +513,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../fundamentos/python/" class="md-nav__link">
+      <a href="../../../fundamentos/python/" class="md-nav__link">
         
   
   
@@ -539,7 +541,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../fundamentos/html-css/" class="md-nav__link">
+      <a href="../../../fundamentos/html-css/" class="md-nav__link">
         
   
   
@@ -567,7 +569,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../fundamentos/javascript/" class="md-nav__link">
+      <a href="../../../fundamentos/javascript/" class="md-nav__link">
         
   
   
@@ -595,7 +597,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../fundamentos/r/" class="md-nav__link">
+      <a href="../../../fundamentos/r/" class="md-nav__link">
         
   
   
@@ -756,7 +758,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/git/" class="md-nav__link">
+      <a href="../../../tools/git/" class="md-nav__link">
         
   
   
@@ -784,7 +786,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/conexao-HTTPS-vs-SSH/" class="md-nav__link">
+      <a href="../../../tools/conexao-HTTPS-vs-SSH/" class="md-nav__link">
         
   
   
@@ -812,7 +814,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/github/" class="md-nav__link">
+      <a href="../../../tools/github/" class="md-nav__link">
         
   
   
@@ -908,7 +910,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/docker/" class="md-nav__link">
+      <a href="../../../tools/docker/" class="md-nav__link">
         
   
   
@@ -936,7 +938,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/docker-compose/" class="md-nav__link">
+      <a href="../../../tools/docker-compose/" class="md-nav__link">
         
   
   
@@ -964,7 +966,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/dockerhub/" class="md-nav__link">
+      <a href="../../../tools/dockerhub/" class="md-nav__link">
         
   
   
@@ -1064,7 +1066,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/wsl-windows/" class="md-nav__link">
+      <a href="../../../tools/wsl-windows/" class="md-nav__link">
         
   
   
@@ -1092,7 +1094,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/terminal-bash/" class="md-nav__link">
+      <a href="../../../tools/terminal-bash/" class="md-nav__link">
         
   
   
@@ -1120,7 +1122,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/vscode/" class="md-nav__link">
+      <a href="../../../tools/vscode/" class="md-nav__link">
         
   
   
@@ -1148,7 +1150,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/jupyter-notebook/" class="md-nav__link">
+      <a href="../../../tools/jupyter-notebook/" class="md-nav__link">
         
   
   
@@ -1176,7 +1178,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/devtools/" class="md-nav__link">
+      <a href="../../../tools/devtools/" class="md-nav__link">
         
   
   
@@ -1268,7 +1270,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/python-uv/" class="md-nav__link">
+      <a href="../../../tools/python-uv/" class="md-nav__link">
         
   
   
@@ -1360,7 +1362,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/docs/" class="md-nav__link">
+      <a href="../../../tools/docs/" class="md-nav__link">
         
   
   
@@ -1452,7 +1454,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/agentes-skills-llm/" class="md-nav__link">
+      <a href="../../../tools/agentes-skills-llm/" class="md-nav__link">
         
   
   
@@ -1522,7 +1524,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../aprofundamento/" class="md-nav__link ">
+            <a href="../../../aprofundamento/" class="md-nav__link ">
               
   
   
@@ -1642,7 +1644,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/ia/escolher-a-solucao/" class="md-nav__link">
+      <a href="../../../aprofundamento/ia/escolher-a-solucao/" class="md-nav__link">
         
   
   
@@ -1670,7 +1672,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/ia/fundamentos-de-llm/" class="md-nav__link">
+      <a href="../../../aprofundamento/ia/fundamentos-de-llm/" class="md-nav__link">
         
   
   
@@ -1698,7 +1700,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/ia/extracao-e-pipelines/" class="md-nav__link">
+      <a href="../../../aprofundamento/ia/extracao-e-pipelines/" class="md-nav__link">
         
   
   
@@ -1726,7 +1728,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/ia/rag/" class="md-nav__link">
+      <a href="../../../aprofundamento/ia/rag/" class="md-nav__link">
         
   
   
@@ -1754,7 +1756,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/ia/memoria-em-conversas/" class="md-nav__link">
+      <a href="../../../aprofundamento/ia/memoria-em-conversas/" class="md-nav__link">
         
   
   
@@ -1782,7 +1784,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/ia/agentes/" class="md-nav__link">
+      <a href="../../../aprofundamento/ia/agentes/" class="md-nav__link">
         
   
   
@@ -1810,7 +1812,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/ia/arquitetura-de-assistentes/" class="md-nav__link">
+      <a href="../../../aprofundamento/ia/arquitetura-de-assistentes/" class="md-nav__link">
         
   
   
@@ -1838,7 +1840,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/ia/ranking-com-rodizio/" class="md-nav__link">
+      <a href="../../../aprofundamento/ia/ranking-com-rodizio/" class="md-nav__link">
         
   
   
@@ -1866,7 +1868,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/ia/operacao-de-automacoes/" class="md-nav__link">
+      <a href="../../../aprofundamento/ia/operacao-de-automacoes/" class="md-nav__link">
         
   
   
@@ -1894,7 +1896,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/ia/avaliacao-de-sistemas-com-llm/" class="md-nav__link">
+      <a href="../../../aprofundamento/ia/avaliacao-de-sistemas-com-llm/" class="md-nav__link">
         
   
   
@@ -1922,7 +1924,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/ia/suite-de-testes-llm/" class="md-nav__link">
+      <a href="../../../aprofundamento/ia/suite-de-testes-llm/" class="md-nav__link">
         
   
   
@@ -1997,7 +1999,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../aprofundamento/dados/" class="md-nav__link ">
+            <a href="../../../aprofundamento/dados/" class="md-nav__link ">
               
   
   
@@ -2041,7 +2043,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/dados/introducao/" class="md-nav__link">
+      <a href="../../../aprofundamento/dados/introducao/" class="md-nav__link">
         
   
   
@@ -2069,7 +2071,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/dados/pandas/" class="md-nav__link">
+      <a href="../../../aprofundamento/dados/pandas/" class="md-nav__link">
         
   
   
@@ -2097,7 +2099,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/dados/visualizacao/" class="md-nav__link">
+      <a href="../../../aprofundamento/dados/visualizacao/" class="md-nav__link">
         
   
   
@@ -2125,7 +2127,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/dados/probabilidade/" class="md-nav__link">
+      <a href="../../../aprofundamento/dados/probabilidade/" class="md-nav__link">
         
   
   
@@ -2153,7 +2155,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/dados/amostragem/" class="md-nav__link">
+      <a href="../../../aprofundamento/dados/amostragem/" class="md-nav__link">
         
   
   
@@ -2181,7 +2183,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/dados/intervalos-de-confianca/" class="md-nav__link">
+      <a href="../../../aprofundamento/dados/intervalos-de-confianca/" class="md-nav__link">
         
   
   
@@ -2209,7 +2211,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/dados/testes-de-hipotese/" class="md-nav__link">
+      <a href="../../../aprofundamento/dados/testes-de-hipotese/" class="md-nav__link">
         
   
   
@@ -2237,7 +2239,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../aprofundamento/dados/diagnostico-de-campanha/" class="md-nav__link">
+      <a href="../../../aprofundamento/dados/diagnostico-de-campanha/" class="md-nav__link">
         
   
   
@@ -2343,7 +2345,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../piimportadora/" class="md-nav__link">
+      <a href="../../piimportadora/" class="md-nav__link">
         
   
   
@@ -2351,6 +2353,202 @@
     
   
     Chatbots - Pi Importadora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extração de dados - Pi Delivery
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Extração de dados - Pi Delivery
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../engenharia-reversa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engenharia reversa e bloqueios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automacao-em-lote/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Via A: Automação em lote
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proxy-navegador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Via B: Proxy no navegador
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessao-assistida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Via C: Sessão assistida
   
 
     
@@ -2387,7 +2585,7 @@
   <span class="md-ellipsis">
     
   
-    Extração iFood e Mitmproxy
+    ETL
   
 
     
@@ -2405,7 +2603,7 @@
   <span class="md-ellipsis">
     
   
-    Extração iFood e Mitmproxy
+    ETL
   
 
     
@@ -2442,10 +2640,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-pre-requisitos-e-contexto" class="md-nav__link">
+  <a href="#2-pre-requisitos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Pré-requisitos e Contexto
+        2. Pré-requisitos
       
     </span>
   </a>
@@ -2453,55 +2651,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-estruturacao-e-setup" class="md-nav__link">
+  <a href="#3-configuracao" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Estruturação e Setup
+        3. Configuração
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Estruturação e Setup">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-utilizacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Utilização
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Utilização">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#inicializacao-do-interceptador-mitmproxy" class="md-nav__link">
+  <a href="#os-filtros-em-ordem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Inicialização do Interceptador (mitmproxy)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#configuracao-dos-bookmarklets-de-coleta" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuração dos Bookmarklets de Coleta
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#setup-do-motor-etl" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Setup do Motor ETL
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#parametrizacao-da-inteligencia-artificial" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Parametrização da Inteligência Artificial
+        Os filtros, em ordem
       
     </span>
   </a>
@@ -2514,33 +2690,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-aplicacao-pratica" class="md-nav__link">
+  <a href="#5-exemplos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Aplicação Prática
+        5. Exemplos
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-casos-de-uso-e-exemplos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Casos de Uso e Exemplos
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="5. Casos de Uso e Exemplos">
+    <nav class="md-nav" aria-label="5. Exemplos">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#interceptacao-automatica-de-respostas-da-api" class="md-nav__link">
+  <a href="#gramatura-por-regex" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Interceptação Automática de Respostas da API
+        Gramatura por regex
       
     </span>
   </a>
@@ -2548,10 +2713,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#exemplo-de-script-javascript-minimizado-para-bookmark" class="md-nav__link">
+  <a href="#tags-estruturadas-em-vez-de-texto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exemplo de Script JavaScript Minimizado para Bookmark
+        Tags estruturadas em vez de texto
       
     </span>
   </a>
@@ -2559,10 +2724,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#prompt-arquitetural-para-ia-de-nutricao" class="md-nav__link">
+  <a href="#normalizacao-de-campos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prompt Arquitetural para IA de Nutrição
+        Normalização de campos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#versao-com-validacao-pydantic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versão com validação (Pydantic)
       
     </span>
   </a>
@@ -2575,10 +2751,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-desafios-comuns-e-solucoes" class="md-nav__link">
+  <a href="#6-problemas-comuns" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Desafios Comuns e Soluções
+        6. Problemas comuns
       
     </span>
   </a>
@@ -2599,6 +2775,42 @@
     </ul>
   
 </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tratamento-com-ia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tratamento com IA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -2650,10 +2862,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-pre-requisitos-e-contexto" class="md-nav__link">
+  <a href="#2-pre-requisitos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Pré-requisitos e Contexto
+        2. Pré-requisitos
       
     </span>
   </a>
@@ -2661,55 +2873,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-estruturacao-e-setup" class="md-nav__link">
+  <a href="#3-configuracao" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Estruturação e Setup
+        3. Configuração
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Estruturação e Setup">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-utilizacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Utilização
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Utilização">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#inicializacao-do-interceptador-mitmproxy" class="md-nav__link">
+  <a href="#os-filtros-em-ordem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Inicialização do Interceptador (mitmproxy)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#configuracao-dos-bookmarklets-de-coleta" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuração dos Bookmarklets de Coleta
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#setup-do-motor-etl" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Setup do Motor ETL
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#parametrizacao-da-inteligencia-artificial" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Parametrização da Inteligência Artificial
+        Os filtros, em ordem
       
     </span>
   </a>
@@ -2722,33 +2912,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-aplicacao-pratica" class="md-nav__link">
+  <a href="#5-exemplos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Aplicação Prática
+        5. Exemplos
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-casos-de-uso-e-exemplos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Casos de Uso e Exemplos
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="5. Casos de Uso e Exemplos">
+    <nav class="md-nav" aria-label="5. Exemplos">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#interceptacao-automatica-de-respostas-da-api" class="md-nav__link">
+  <a href="#gramatura-por-regex" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Interceptação Automática de Respostas da API
+        Gramatura por regex
       
     </span>
   </a>
@@ -2756,10 +2935,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#exemplo-de-script-javascript-minimizado-para-bookmark" class="md-nav__link">
+  <a href="#tags-estruturadas-em-vez-de-texto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exemplo de Script JavaScript Minimizado para Bookmark
+        Tags estruturadas em vez de texto
       
     </span>
   </a>
@@ -2767,10 +2946,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#prompt-arquitetural-para-ia-de-nutricao" class="md-nav__link">
+  <a href="#normalizacao-de-campos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prompt Arquitetural para IA de Nutrição
+        Normalização de campos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#versao-com-validacao-pydantic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versão com validação (Pydantic)
       
     </span>
   </a>
@@ -2783,10 +2973,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-desafios-comuns-e-solucoes" class="md-nav__link">
+  <a href="#6-problemas-comuns" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Desafios Comuns e Soluções
+        6. Problemas comuns
       
     </span>
   </a>
@@ -2821,7 +3011,7 @@
 
 
   
-    <a href="https://github.com/PiJunior-UFMG/pi-lib/edit/master/docs/poc/ifood-scraping.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/PiJunior-UFMG/pi-lib/edit/master/docs/poc/pidelivery/etl.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -2829,169 +3019,159 @@
   
 
 
-<h1 id="extracao-e-processamento-de-dados-do-ifood">Extração e Processamento de Dados do iFood<a class="headerlink" href="#extracao-e-processamento-de-dados-do-ifood" title="Permanent link">&para;</a></h1>
-<p>Este documento estabelece o padrão arquitetural e operacional para o pipeline de extração de dados da plataforma iFood, com foco na técnica híbrida de interceptação de tráfego (via <code>mitmproxy</code>), seguida pelas etapas de extração, transformação e carga (ETL) e enriquecimento semântico utilizando Inteligência Artificial (DeepSeek).</p>
-<p>O sistema resolve o problema das severas limitações antibot (como PerimeterX e Cloudflare) ao utilizar o tráfego orgânico do navegador do usuário para capturar catálogos e informações de lojas dinamicamente, processando e classificando os dados nutricionais em escala para análises posteriores.</p>
+<h1 id="etl-do-json-bruto-aos-csvs">ETL: do JSON Bruto aos CSVs<a class="headerlink" href="#etl-do-json-bruto-aos-csvs" title="Permanent link">&para;</a></h1>
+<p>Etapa que transforma os JSON coletados em duas tabelas limpas: uma de <strong>lojas</strong> e outra de <strong>pratos</strong>. É aqui que sai a maior parte do ruído, antes de gastar tokens com a IA.</p>
 <hr />
 <h2 id="1-introducao">1. Introdução<a class="headerlink" href="#1-introducao" title="Permanent link">&para;</a></h2>
-<p>O pipeline de dados é composto por três componentes centrais: captura de tráfego, limpeza e transformação (ETL), e classificação inteligente. A interceptação ocorre localmente utilizando o <code>mitmproxy</code> integrado a um navegador com roteamento configurado. Os payloads interceptados das rotas GraphQL e REST do iFood são salvos em formato JSON. Em seguida, regras de negócio purificam o dataset (removendo anomalias e categorias indesejadas) antes que uma LLM realize a decomposição estruturada de marmitas e pratos da culinária brasileira.</p>
+<p>A entrada é a pasta de uma região com uma subpasta por estado, cada uma com os JSON das lojas (de qualquer via de coleta). A saída são dois CSVs:</p>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Uma linha por</th>
+<th>Colunas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>restaurantes.csv</code></td>
+<td>loja</td>
+<td>estado, nome, nota, selos de relevância, horários, tempo de espera, endereço, data da coleta</td>
+</tr>
+<tr>
+<td><code>pratos.csv</code></td>
+<td>prato</td>
+<td>estado, loja, nome do prato, descrição, preço, gramatura, quantas pessoas serve, tem complementos?</td>
+</tr>
+</tbody>
+</table>
 <pre class="mermaid"><code>flowchart TD
-    A[Navegador do Usuário] --&gt;|Requisições HTTP/HTTPS| B(Proxy Mitmproxy)
-    B --&gt;|Encaminha tráfego| C[Servidores iFood]
-    C --&gt;|Respostas JSON| B
-    B --&gt;|coleta_mitm.py| D[(Arquivos JSON Brutos)]
-    D --&gt;|filter_json.py| E[Limpeza e ETL CSV]
-    E --&gt;|processador_ia.py| F[Classificação via API DeepSeek]
-    F --&gt; G[(Dataset Enriquecido Final)]
-</code></pre>
-<h2 id="2-pre-requisitos-e-contexto">2. Pré-requisitos e Contexto<a class="headerlink" href="#2-pre-requisitos-e-contexto" title="Permanent link">&para;</a></h2>
-<p>Para executar e gerenciar a esteira completa, os seguintes requisitos sistêmicos e organizacionais devem ser atendidos:</p>
-<p><strong>Ambiente e Rede:</strong></p>
+    A[("JSON por loja")] --&gt; B{"Categoria da loja&lt;br/&gt;está na lista?"}
+    B --&gt;|"não"| X1["descartada&lt;br/&gt;(categoria)"]
+    B --&gt;|"sim"| C{"Nome da loja tem&lt;br/&gt;termo proibido?"}
+    C --&gt;|"sim"| X2["descartada&lt;br/&gt;(nome)"]
+    C --&gt;|"não"| D["Percorre categorias&lt;br/&gt;e itens do cardápio"]
+    D --&gt; E{"Item é bebida, doce,&lt;br/&gt;utensílio...?"}
+    E --&gt;|"sim"| X3["item ignorado"]
+    E --&gt;|"não"| F["Extrai gramatura, porção,&lt;br/&gt;complementos, preço"]
+    F --&gt; G{"Sobrou algum prato?"}
+    G --&gt;|"não"| X4["descartada&lt;br/&gt;(sem pratos)"]
+    G --&gt;|"sim"| H[("restaurantes.csv&lt;br/&gt;pratos.csv")]</code></pre>
+<p>No fim, o script mostra quantas lojas caíram em cada filtro. Esse resumo é a primeira verificação de que os filtros estão calibrados.</p>
+<h2 id="2-pre-requisitos">2. Pré-requisitos<a class="headerlink" href="#2-pre-requisitos" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Navegador web configurado com extensão de gerenciamento de proxy (ex: FoxyProxy Standard) apontando para <code>127.0.0.1:8080</code>.</li>
-<li>Instalação do certificado de autoridade raiz do <code>mitmproxy</code> no navegador (<code>mitm.it</code>) para descriptografia de tráfego HTTPS.</li>
+<li>Python 3.9+ (só biblioteca padrão no <code>filter_json.py</code>).</li>
+<li><code>pandas</code> e <code>pydantic</code> para a versão alternativa <code>converter_json_to_csv.py</code>.</li>
 </ul>
-<p><strong>Dependências de Software:</strong></p>
-<ul>
-<li>Python 3.9+.</li>
-<li>Pacotes: <code>mitmproxy</code>, <code>openai</code>, <code>playwright</code>.</li>
-</ul>
-<p><strong>Credenciais e Variáveis de Ambiente:</strong></p>
-<ul>
-<li><code>&lt;CHAVE_API_DEEPSEEK&gt;</code> configurada para a etapa de classificação semântica.</li>
-</ul>
-<p><strong>Organização de Diretórios:</strong></p>
-<ul>
-<li>Estrutura de pastas de saída parametrizada (ex: diretório <code>./output</code> e diretórios com nomes de regiões <code>sudeste</code>, <code>nordeste</code>).</li>
-</ul>
-<h2 id="3-estruturacao-e-setup">3. Estruturação e Setup<a class="headerlink" href="#3-estruturacao-e-setup" title="Permanent link">&para;</a></h2>
-<p>A configuração inicial abrange a subida do servidor proxy local, a injeção dos scripts utilitários e a parametrização do ambiente de banco de dados e arquivos.</p>
-<h3 id="inicializacao-do-interceptador-mitmproxy">Inicialização do Interceptador (mitmproxy)<a class="headerlink" href="#inicializacao-do-interceptador-mitmproxy" title="Permanent link">&para;</a></h3>
-<p>O módulo <code>coleta_mitm.py</code> atua como um addon para o <code>mitmproxy</code>. Ele deve ser iniciado no terminal sob protocolo HTTP/1.1 para contornar problemas de multiplexação e parsing de cabeçalhos complexos do HTTP/2.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Iniciar a escuta do tráfego forçando o protocolo HTTP/1.1</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>mitmdump<span class="w"> </span>-s<span class="w"> </span>src/coleta_mitm.py<span class="w"> </span>--set<span class="w"> </span><span class="nv">http2</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>-q
+<h2 id="3-configuracao">3. Configuração<a class="headerlink" href="#3-configuracao" title="Permanent link">&para;</a></h2>
+<p>Organize a entrada assim:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudeste/
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── json_mg/lote1/  *.json
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── json_sp/lote1/  *.json
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>└── json_rj/lote1/  *.json
 </code></pre></div>
-<h3 id="configuracao-dos-bookmarklets-de-coleta">Configuração dos Bookmarklets de Coleta<a class="headerlink" href="#configuracao-dos-bookmarklets-de-coleta" title="Permanent link">&para;</a></h3>
-<p>Configuração dos Bookmarklets de ColetaPara dinamizar a extração diretamente pelo navegador, os scripts JavaScript de automação foram otimizados e minimizados para uso em bookmarks. O operador deve copiar o código minimizado de um arquivo de script e salvá-lo como o URL de um favorito no navegador, iniciando com o prefixo javascript:</p>
-<ul>
-<li><strong>Script de Varredura e Disparo de Catálogo (fetch_ifood_api.js):</strong> Injeta requisições sequenciais contornando restrições de coordenadas logísticas e coletando dados de lojistas mapeados na tela.   </li>
-<li><strong>Script de Abertura Sincronizada (open_restaurant_page.js):</strong> Abre abas controladas de restaurantes e valida o status de salvamento iterativo comunicando-se com rotas locais do Python.</li>
-</ul>
-<h3 id="setup-do-motor-etl">Setup do Motor ETL<a class="headerlink" href="#setup-do-motor-etl" title="Permanent link">&para;</a></h3>
-<p>O script <code>filter_json.py</code> requer uma estrutura de diretórios baseada em regiões geográficas ou estados para processamento em lote.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># O sistema espera que exista uma pasta contendo subpastas por estado</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>filter_json.py<span class="w"> </span>&lt;NOME_DA_REGIAO_OU_PASTA&gt;
+<p>Os nomes <code>json_&lt;uf&gt;</code> são os que o <a href="../automacao-em-lote/#orquestrador">orquestrador</a> cria. Mantenha esse padrão nas outras vias: a <a href="../tratamento-com-ia/#6-problemas-comuns">etapa de IA</a> extrai o estado do prefixo <code>json_</code>.</p>
+<p>As listas de filtro ficam no fim do script e são o principal ponto de ajuste:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">categorias_selecionadas</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="s2">"Carnes"</span><span class="p">,</span> <span class="s2">"Brasileira"</span><span class="p">,</span> <span class="s2">"Marmita"</span><span class="p">,</span> <span class="s2">"Italiana"</span><span class="p">,</span> <span class="s2">"Cozinha Rápida"</span><span class="p">,</span> <span class="s2">"Saudável"</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">]</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">palavras_proibidas_restaurantes</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="s2">"Lanches"</span><span class="p">,</span> <span class="s2">"Lanchonete"</span><span class="p">,</span> <span class="s2">"Açaí"</span><span class="p">,</span> <span class="s2">"Sorveteria"</span><span class="p">,</span> <span class="s2">"Hamburgueria"</span><span class="p">,</span> <span class="s2">"Burger"</span><span class="p">,</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="s2">"Pizzaria"</span><span class="p">,</span> <span class="s2">"Pizza"</span><span class="p">,</span> <span class="s2">"Doceria"</span><span class="p">,</span> <span class="s2">"Doces"</span><span class="p">,</span> <span class="s2">"Conveniência"</span><span class="p">,</span> <span class="s2">"Salgados"</span><span class="p">,</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="s2">"Tapioca"</span><span class="p">,</span> <span class="s2">"Pastelaria"</span><span class="p">,</span> <span class="s2">"Bebidas"</span><span class="p">,</span> <span class="s2">"Embalagens"</span><span class="p">,</span> <span class="s2">"Adega"</span><span class="p">,</span> <span class="s2">"Sushi"</span><span class="p">,</span> <span class="s2">"Hot dog"</span><span class="p">,</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">]</span>
 </code></pre></div>
-<h3 id="parametrizacao-da-inteligencia-artificial">Parametrização da Inteligência Artificial<a class="headerlink" href="#parametrizacao-da-inteligencia-artificial" title="Permanent link">&para;</a></h3>
-<p>Para o <code>processador_ia.py</code>, é necessário um arquivo de texto com as definições de domínio (ex: <code>alimentos_definicoes.txt</code>) e a injeção da chave de API no código ou via variável de ambiente.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># processador_ia.py - Estrutura de configuração</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">CHAVE_API</span> <span class="o">=</span> <span class="s2">"&lt;SUA_CHAVE_AQUI&gt;"</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">MODELO</span> <span class="o">=</span> <span class="s2">"deepseek-chat"</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">TAMANHO_LOTE_CHECKPOINT</span> <span class="o">=</span> <span class="mi">500</span>
+<h2 id="4-utilizacao">4. Utilização<a class="headerlink" href="#4-utilizacao" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>scripts/filter_json.py<span class="w"> </span>sudeste
 </code></pre></div>
-<h2 id="4-aplicacao-pratica">4. Aplicação Prática<a class="headerlink" href="#4-aplicacao-pratica" title="Permanent link">&para;</a></h2>
-<p>A rotina de execução ocorre em cascata. O fluxo operacional é definido pelos seguintes passos diários:</p>
+<p>Saída no terminal (números ilustrativos):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a> Extração concluída!
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>   Restaurantes salvos: 1.234
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>   Pratos extraídos: 18.950
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a> Ignorados por categoria não permitida: 410
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a> Ignorados por nome proibido: 152
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a> Removidos por não terem pratos válidos: 37
+</code></pre></div>
+<p>Para entregar em planilha, <code>scripts/converter_para_excel.py</code> gera um <code>.xlsx</code> a partir dos CSVs.</p>
+<h3 id="os-filtros-em-ordem">Os filtros, em ordem<a class="headerlink" href="#os-filtros-em-ordem" title="Permanent link">&para;</a></h3>
 <ol>
-<li><strong>Ativação da Coleta Híbrida:</strong> O operador inicia o <code>mitmdump</code> via terminal. Com o FoxyProxy ativo, o operador navega pelo site do iFood. O script intercepta automaticamente as rotas <code>/catalog</code> e <code>site-api/v1/merchant-info/graphql</code>, salvando os JSONs em <code>./output</code>.</li>
-<li><strong>Execução via Bookmarklet:</strong> O operador navega até a página de listagem de restaurantes do iFood e clica no favorito configurado com o script minimizado. O script extrai os IDs dinâmicos de entrega e dispara as requisições controladas de catálogo para captura em segundo plano.</li>
-<li><strong>Persistência de Dados:</strong> O addon processa os headers e payloads interceptados das rotas de catálogo e GraphQL, gravando arquivos JSON estruturados no diretório de saída.</li>
-<li><strong>ETL e Enriquecimento:</strong> Executam-se os scripts de conversão e limpeza (<code>filter_json.py</code>) para remoção de ruídos e, por fim, o motor de inteligência artificial (<code>processador_ia.py</code>) para categorização estruturada dos pratos.</li>
+<li><strong>Categoria principal da loja.</strong> Só passam as categorias-alvo. Lojas sem categoria passam, para não perder dados por campo ausente.</li>
+<li><strong>Nome da loja.</strong> Muitas lojas são cadastradas em uma categoria ampla, mas o nome revela o foco ("X Burger", "Doceria Y"). Uma lista de termos proibidos pega esses casos.</li>
+<li><strong>Item do cardápio.</strong> Descarta o item se a <strong>categoria do cardápio</strong> (ex.: "Bebidas", "Sobremesas") ou o <strong>nome do item</strong> contém termos de bebida, sobremesa ou utensílio (refrigerante, suco, cerveja, bolo, pudim, talher, copo, gelo...).</li>
+<li><strong>Loja sem prato.</strong> Se nenhum item sobreviveu, a loja sai também, para que as duas tabelas sejam coerentes.</li>
 </ol>
-<pre class="mermaid"><code>sequenceDiagram
-    participant User as Operador
-    participant BM as Bookmarklet JS
-    participant Proxy as Mitmproxy
-    participant API as iFood API
-    participant ETL as ETL &amp; IA
-
-    User-&gt;&gt;BM: Aciona favorito (bookmarklet) no navegador
-    BM-&gt;&gt;API: Extrai IDs e dispara requisições controladas em fila
-    API--&gt;&gt;Proxy: Retorna rotas de Catálogo e GraphQL (JSON)
-    Proxy-&gt;&gt;Proxy: Intercepta e valida regras de rota
-    Proxy-&gt;&gt;User: Salva &lt;merchant_id&gt;.json na pasta de saída (/output)
-    User-&gt;&gt;ETL: Executa filter_json.py para limpeza e conversão CSV
-    ETL-&gt;&gt;ETL: Executa processador_ia.py para classificação com DeepSeek
-</code></pre>
-<h2 id="5-casos-de-uso-e-exemplos">5. Casos de Uso e Exemplos<a class="headerlink" href="#5-casos-de-uso-e-exemplos" title="Permanent link">&para;</a></h2>
-<h3 id="interceptacao-automatica-de-respostas-da-api">Interceptação Automática de Respostas da API<a class="headerlink" href="#interceptacao-automatica-de-respostas-da-api" title="Permanent link">&para;</a></h3>
-<p>O código abaixo demonstra como a ferramenta isola a requisição do catálogo a partir do tráfego massivo. Se a URL coincidir e o status HTTP for <code>200</code>, o payload é injetado no armazenamento pendente.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Trecho adaptado de coleta_mitm.py</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">if</span> <span class="s2">"/catalog"</span> <span class="ow">in</span> <span class="n">url</span> <span class="ow">and</span> <span class="s2">"site-api/v1/merchants/restaurant"</span> <span class="ow">in</span> <span class="n">url</span><span class="p">:</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="k">if</span> <span class="n">flow</span><span class="o">.</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">'/restaurant/([a-f0-9\-]+)/catalog'</span><span class="p">,</span> <span class="n">url</span><span class="p">)</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        <span class="k">if</span> <span class="n">match</span><span class="p">:</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>            <span class="n">restaurante_id</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>            <span class="c1"># Aciona método interno de persistência local</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_iniciar_restaurante</span><span class="p">(</span><span class="n">restaurante_id</span><span class="p">)</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">dados_pendentes</span><span class="p">[</span><span class="n">restaurante_id</span><span class="p">][</span><span class="s2">"catalogo_loja"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">flow</span><span class="o">.</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_verificar_e_salvar</span><span class="p">(</span><span class="n">restaurante_id</span><span class="p">)</span>
+<p>Esses filtros são <strong>baratos e conservadores</strong>. A decisão fina ("isto é comida caseira brasileira?") fica para a <a href="../tratamento-com-ia/">IA</a>, que vê nome e descrição juntos. Separar assim reduz o número de chamadas à LLM. Veja <a href="../../../aprofundamento/ia/extracao-e-pipelines/#separar-regra-de-interpretacao">Separar regra de interpretação</a>.</p>
+<h2 id="5-exemplos">5. Exemplos<a class="headerlink" href="#5-exemplos" title="Permanent link">&para;</a></h2>
+<h3 id="gramatura-por-regex">Gramatura por regex<a class="headerlink" href="#gramatura-por-regex" title="Permanent link">&para;</a></h3>
+<p>O peso raramente tem campo próprio. Ele aparece no nome ("Marmita 500g") ou na descrição.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">extrair_gramatura</span><span class="p">(</span><span class="n">texto</span><span class="p">):</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">texto</span><span class="p">:</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="k">return</span> <span class="s2">"Não informado"</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\d+[.,]?\d*\s*(ml|l|g|kg))"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">texto</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">return</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">m</span> <span class="k">else</span> <span class="s2">"Não informado"</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">gramatura</span> <span class="o">=</span> <span class="n">extrair_gramatura</span><span class="p">(</span><span class="n">nome_prato</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">if</span> <span class="n">gramatura</span> <span class="o">==</span> <span class="s2">"Não informado"</span><span class="p">:</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">gramatura</span> <span class="o">=</span> <span class="n">extrair_gramatura</span><span class="p">(</span><span class="n">descricao</span><span class="p">)</span>
 </code></pre></div>
-<h3 id="exemplo-de-script-javascript-minimizado-para-bookmark">Exemplo de Script JavaScript Minimizado para Bookmark<a class="headerlink" href="#exemplo-de-script-javascript-minimizado-para-bookmark" title="Permanent link">&para;</a></h3>
-<p>Abaixo encontra-se a estrutura lógica do script responsável por extrair os identificadores dos restaurantes exibidos na interface e injetar requisições controladas com espaçamento estocástico de tempo para evitar bloqueios de segurança:   JavaScriptjavascript:(async 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">elementos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s1">'a[href*="/delivery/"]'</span><span class="p">));</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">restaurantes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">idsProcessados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Set</span><span class="p">();</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="nx">elementos</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">el</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">el</span><span class="p">.</span><span class="nx">href</span><span class="p">.</span><span class="nx">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">);</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">rId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">parts</span><span class="p">[</span><span class="nx">parts</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">].</span><span class="nx">split</span><span class="p">(</span><span class="s1">'?'</span><span class="p">)[</span><span class="mf">0</span><span class="p">];</span><span class="w"> </span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">rId</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">20</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">idsProcessados</span><span class="p">.</span><span class="nx">has</span><span class="p">(</span><span class="nx">rId</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">            </span><span class="nx">idsProcessados</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="nx">rId</span><span class="p">);</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">            </span><span class="nx">restaurantes</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">rId</span><span class="p">);</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">        </span><span class="p">}</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="p">});</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">` Mapeados </span><span class="si">${</span><span class="nx">restaurantes</span><span class="p">.</span><span class="nx">length</span><span class="si">}</span><span class="sb"> restaurantes para extração via bookmarklet.`</span><span class="p">);</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="p">})();</span>
-</code></pre></div></p>
-<h3 id="prompt-arquitetural-para-ia-de-nutricao">Prompt Arquitetural para IA de Nutrição<a class="headerlink" href="#prompt-arquitetural-para-ia-de-nutricao" title="Permanent link">&para;</a></h3>
-<p>O módulo <code>processador_ia.py</code> utiliza formatação rigorosa via JSON para forçar a LLM a retornar dados exatos, restringindo alucinações. O prompt exige que a LLM valide a pertinência do prato (se é marmita/comida brasileira) e extraia os constituintes da refeição.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">// Saída esperada da LLM após o processamento da descrição de um prato</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="p">{</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">"eh_alimento"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">"extracao_texto"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">        </span><span class="nt">"prato_principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bife Acebolado"</span><span class="p">,</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">        </span><span class="nt">"prato_vegetariano_principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">        </span><span class="nt">"guarnicao"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fritas"</span><span class="p">,</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">        </span><span class="nt">"salada"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Alface e Tomate"</span><span class="p">,</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">        </span><span class="nt">"acompanhamento"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Arroz e Feijão"</span><span class="p">,</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">        </span><span class="nt">"sobremesa"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">        </span><span class="nt">"bebida"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">        </span><span class="nt">"outros_carboidratos"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Farofa"</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="p">},</span>
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">    </span><span class="nt">"marcadores_x"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">        </span><span class="nt">"Carne Vermelha"</span><span class="p">:</span><span class="w"> </span><span class="s2">"X"</span><span class="p">,</span>
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">        </span><span class="nt">"Frita"</span><span class="p">:</span><span class="w"> </span><span class="s2">"X"</span><span class="p">,</span>
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">        </span><span class="nt">"Frita (Guarnicao)"</span><span class="p">:</span><span class="w"> </span><span class="s2">"X"</span><span class="p">,</span>
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">        </span><span class="nt">"Arroz branco simples"</span><span class="p">:</span><span class="w"> </span><span class="s2">"X"</span><span class="p">,</span>
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">        </span><span class="nt">"Feijão simples"</span><span class="p">:</span><span class="w"> </span><span class="s2">"X"</span>
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="p">}</span>
+<h3 id="tags-estruturadas-em-vez-de-texto">Tags estruturadas em vez de texto<a class="headerlink" href="#tags-estruturadas-em-vez-de-texto" title="Permanent link">&para;</a></h3>
+<p>Quando a API traz o dado como código, prefira o código ao texto livre:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">MAPA_PORCAO</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"SERVES_1"</span><span class="p">:</span> <span class="s2">"1 Pessoa"</span><span class="p">,</span> <span class="s2">"SERVES_2"</span><span class="p">:</span> <span class="s2">"2 Pessoas"</span><span class="p">,</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>               <span class="s2">"SERVES_3"</span><span class="p">:</span> <span class="s2">"3 Pessoas"</span><span class="p">,</span> <span class="s2">"SERVES_4"</span><span class="p">:</span> <span class="s2">"4 Pessoas"</span><span class="p">}</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">for</span> <span class="n">grupo</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tags"</span><span class="p">,</span> <span class="p">[]):</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="k">if</span> <span class="n">grupo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"group"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"PORTION_SIZE"</span><span class="p">:</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">grupo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tags"</span><span class="p">,</span> <span class="p">[]):</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>            <span class="k">if</span> <span class="n">tag</span> <span class="o">!=</span> <span class="s2">"NOT_APPLICABLE"</span><span class="p">:</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>                <span class="n">capacidade</span> <span class="o">=</span> <span class="n">MAPA_PORCAO</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="n">tag</span><span class="p">)</span>
 </code></pre></div>
-<h2 id="6-desafios-comuns-e-solucoes">6. Desafios Comuns e Soluções<a class="headerlink" href="#6-desafios-comuns-e-solucoes" title="Permanent link">&para;</a></h2>
+<p>O mesmo vale para os <strong>selos de relevância</strong> da loja (loja destaque, alta reputação, conta estratégica): o script mantém só uma lista fechada de códigos e os traduz para nomes legíveis.</p>
+<h3 id="normalizacao-de-campos">Normalização de campos<a class="headerlink" href="#normalizacao-de-campos" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Texto: <code>" ".join(texto.split())</code> remove quebras de linha e espaços duplicados, que quebrariam o CSV.</li>
+<li>Preço: <code>float</code> convertido para vírgula decimal, para abrir direto no Excel em português.</li>
+<li>Tempo de espera: soma de tempo de preparo e de entrega.</li>
+<li>Horários: dias da semana traduzidos e juntos em uma só célula.</li>
+<li>Data da coleta: a data de modificação do arquivo JSON.</li>
+</ul>
+<h3 id="versao-com-validacao-pydantic">Versão com validação (Pydantic)<a class="headerlink" href="#versao-com-validacao-pydantic" title="Permanent link">&para;</a></h3>
+<p><code>converter_json_to_csv.py</code> faz o mesmo trabalho com modelos Pydantic, que limpam e validam cada campo na criação do objeto:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">PratoModel</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">nome_prato</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">descricao_original</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">preco</span><span class="p">:</span> <span class="nb">float</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"descricao_original"</span><span class="p">,</span> <span class="s2">"nome_prato"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"before"</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="nd">@classmethod</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">limpar</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        <span class="k">return</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">())</span> <span class="k">if</span> <span class="n">v</span> <span class="k">else</span> <span class="s2">""</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"preco"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"before"</span><span class="p">)</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="nd">@classmethod</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">preco_valido</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>            <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>        <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>            <span class="k">return</span> <span class="mf">0.0</span>
+</code></pre></div>
+<p>A vantagem é concentrar a regra de cada campo em um lugar só. Para um projeto novo, prefira esta forma.</p>
+<h2 id="6-problemas-comuns">6. Problemas comuns<a class="headerlink" href="#6-problemas-comuns" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Problema: Interrupção por Timeout ou Erro na API do DeepSeek.</strong></li>
-<li>
-<p><em>Solução:</em> O sistema foi desenhado com um mecanismo nativo de checkpoint (<code>TAMANHO_LOTE_CHECKPOINT = 500</code>). Se a execução cair, ao reiniciar apontando para o mesmo arquivo original de saída, o motor ativará o "Modo de Retomada" via função <code>carregar_itens_ja_processados</code>, pulando automaticamente as chaves <code>(Restaurante, Nome do Prato)</code> já concluídas e retomando do ponto exato de falha.</p>
-</li>
-<li>
-<p><strong>Problema: Certificado de Proxy Inválido Bloqueando a Navegação.</strong></p>
-</li>
-<li>
-<p><em>Solução:</em> Navegadores modernos barram tráfego HTTPS descriptografado no meio do caminho (MITM). Certifique-se de que o proxy está ativo (porta 8080), acesse o domínio dentro do navegador configurado e baixe a chave primária. Instale-a nas configurações de "Autoridades de Certificação Raiz Confiáveis" (Trust Root CA) do seu navegador ou sistema operacional.</p>
-</li>
-<li>
-<p><strong>Problema: Arquivos JSON não sendo gerados, mesmo com tráfego capturado.</strong></p>
-</li>
-<li><em>Solução:</em> O addon <code>coleta_mitm.py</code> requer a captura de dois componentes antes de consolidar o arquivo: os <em>metadados do restaurante</em> (GraphQL) e o <em>catálogo</em> (REST). Se a navegação não forçar o carregamento de ambos, o ID permanecerá no dicionário <code>self.dados_pendentes</code>. Pressione <code>F5</code> na página do restaurante afetado para re-disparar as requisições primárias.</li>
+<li><strong>CSV abre com colunas deslocadas.</strong> Alguma descrição tem quebra de linha ou aspas. Confirme que todo texto passa pela normalização e que o arquivo é gravado com <code>encoding="utf-8-sig"</code> (o BOM faz o Excel reconhecer o UTF-8).</li>
+<li><strong>Filtro de termos remove pratos válidos.</strong> A busca é por trecho de texto, então termos curtos acertam dentro de outras palavras. Na lista atual: <code>bolo</code> remove "Macarrão à <strong>bolo</strong>nhesa", <code>cha</code> remove "Frango na <strong>cha</strong>pa" e "Salsi<strong>cha</strong>", <code>doce</code> remove "Batata-<strong>doce</strong>", <code>torta</code> remove "Torta de frango". Revise os itens descartados por amostragem. A correção é buscar palavra inteira (<code>re.search(rf"\b{termo}\b", nome)</code>), tirar termos ambíguos da lista e deixar esses casos para a IA.</li>
+<li><strong>Estado aparece errado.</strong> O estado vem do nome da subpasta de primeiro nível. Passe a pasta da região, não a de um estado, e use subpastas <code>json_&lt;uf&gt;</code>.</li>
+<li><strong>Lojas duplicadas.</strong> A mesma loja coletada por duas vias ou em dois lotes. Remova duplicados pelo ID antes do ETL.</li>
 </ol>
 <h2 id="7-referencias">7. Referências<a class="headerlink" href="#7-referencias" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="https://docs.mitmproxy.org/stable/">Documentação Oficial Mitmproxy</a></li>
-<li><a href="https://api-docs.deepseek.com/">DeepSeek API Reference</a></li>
-<li>Repositório interno <code>Projeto_Ifood</code> (privado, acesso restrito à equipe): <code>src/coleta_mitm.py</code>, <code>scripts/filter_json.py</code> e <code>scripts/processador_ia.py</code>.</li>
-<li><a href="https://www.toptal.com/developers/javascript-minifier">Minificador de JavaScript para Bookmarklets: Toptal JS Minifier</a></li>
+<li><a href="../../../aprofundamento/dados/pandas/">Pandas: manipulação, limpeza e filtragem</a></li>
+<li><a href="https://docs.pydantic.dev/latest/concepts/validators/">Pydantic: validators</a></li>
+<li><a href="https://docs.python.org/3/library/csv.html">Módulo csv do Python</a></li>
 </ul>
+<hr />
+<p><em>Documentação mantida pela Diretoria de Projetos/TI.</em></p>
 
 
 
@@ -3084,14 +3264,14 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.instant", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.instant", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
       
-        <script src="../../javascripts/mathjax.js"></script>
+        <script src="../../../javascripts/mathjax.js"></script>
       
         <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
