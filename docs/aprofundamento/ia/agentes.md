@@ -461,4 +461,4 @@ Para buscar mais: *human-in-the-loop*, *automation bias*, *approval fatigue*.
 
 - [Arquitetura de um assistente com agentes](arquitetura-de-assistentes.md): o sistema completo em volta do fluxo.
 - [Engenharia de contexto, skills e agentes](../../tools/agentes-skills-llm.md): a diferença entre persona e agente.
-- [Chatbots: Pi Importadora](../../poc/piimportadora.md)
+- [Chatbots: Pi Importadora](../../poc/piimportadora/index.md): máquina de estados com agentes de IA em um chatbot de vendas.
