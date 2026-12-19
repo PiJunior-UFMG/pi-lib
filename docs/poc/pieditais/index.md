@@ -166,7 +166,7 @@ Upload em lote, extração de texto, validação, revisão humana e geração do
 - Repositório interno do Pi-Editais (privado). Solicite acesso à Diretoria de Projetos/TI.
 - [Extração de dados e pipelines com LLM](../../aprofundamento/ia/extracao-e-pipelines.md)
 - [Fundamentos de LLM](../../aprofundamento/ia/fundamentos-de-llm.md)
-- [Chatbots: Pi Importadora](../piimportadora.md), outro projeto com FastAPI e LLM
+- [Chatbots: Pi Importadora](../piimportadora/index.md), outro projeto com FastAPI e LLM
 - [Extração de dados: Pi Delivery](../pidelivery/index.md), outro projeto com classificação por LLM
 
 ---

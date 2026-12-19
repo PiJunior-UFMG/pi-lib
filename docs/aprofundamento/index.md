@@ -48,7 +48,7 @@ Ainda não há guias próprios desta área. O que já existe na Pi lib:
 | [HTML e CSS](../fundamentos/html-css.md) | Você vai montar uma página ou localizar dados em uma |
 | [JavaScript](../fundamentos/javascript.md) | A página precisa reagir ao usuário ou buscar dados em uma API |
 | [Chrome DevTools](../tools/devtools.md) | Você precisa ver as requisições que uma página faz |
-| [Chatbots: Pi Importadora](../poc/piimportadora.md) | Você vai construir um chatbot que recebe mensagens |
+| [Chatbots: Pi Importadora](../poc/piimportadora/index.md) | Você vai construir um chatbot que recebe mensagens |
 | [Extração de dados: Pi Delivery](../poc/pidelivery/index.md) | Você quer um exemplo de coleta e tratamento de dados |
 | [Automação de documentos: Pi Editais](../poc/pieditais/index.md) | Você vai extrair campos de PDFs com LLM e revisão humana |
 

@@ -374,6 +374,6 @@ E, no código do projeto:
 
 ## Veja também
 
-- [Chatbots: Pi Importadora](../../poc/piimportadora.md): um chatbot menor, com integração à plataforma de mensagens.
+- [Chatbots: Pi Importadora](../../poc/piimportadora/index.md): um chatbot menor, com integração à plataforma de mensagens.
 - [Docker Compose](../../tools/docker-compose.md): subir banco relacional e vetorial juntos.
 - [Como escolher a solução](escolher-a-solucao.md)

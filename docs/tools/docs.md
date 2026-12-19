@@ -47,7 +47,7 @@ pi-lib/
 │   ├── poc/
 │   │   ├── pidelivery/
 │   │   ├── pieditais/
-│   │   └── piimportadora.md
+│   │   └── piimportadora/
 │   ├── img/
 │   └── stylesheets/
 │
@@ -80,7 +80,7 @@ docs/
 └── poc/
     ├── pidelivery/
     ├── pieditais/
-    └── piimportadora.md
+    └── piimportadora/
 ```
 
 ### `mkdocs.yml`
@@ -215,7 +215,7 @@ docs/
 └── poc/
     ├── pidelivery/
     ├── pieditais/
-    └── piimportadora.md
+    └── piimportadora/
 ```
 
 Uma regra simples:
@@ -248,7 +248,7 @@ nav:
           - Docker: tools/docker.md
 
   - Projetos Conceito:
-      - Chatbots - Pi Importadora: poc/piimportadora.md
+      - Chatbots - Pi Importadora: poc/piimportadora/index.md
 ```
 
 O resultado será:
@@ -540,6 +540,8 @@ Links e materiais complementares.
 ```
 
 Essa estrutura não é obrigatória. O mais importante é que o conteúdo seja **claro, organizado e fácil de consultar**.
+
+Para projetos conceito, há um modelo mais detalhado, com regras de anonimização e de documentação de IA: [Como documentar POCs?](documentar-pocs.md)
 
 ---
 

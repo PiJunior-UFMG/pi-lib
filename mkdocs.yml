@@ -113,6 +113,7 @@ nav:
           - Ambientes virtuais Python e uv: tools/python-uv.md
       - Documentação:
           - MkDocs: tools/docs.md
+          - Como documentar POCs: tools/documentar-pocs.md
       - Inteligência artificial:
           - Engenharia de contexto, skills e agentes: tools/agentes-skills-llm.md
   - Aprofundamento:
@@ -140,7 +141,11 @@ nav:
           - Testes de hipótese e p-valor: aprofundamento/dados/testes-de-hipotese.md
           - "Estudo de caso: campanha comercial": aprofundamento/dados/diagnostico-de-campanha.md
   - Projetos Conceito:
-      - Chatbots - Pi Importadora: poc/piimportadora.md
+      - Chatbots - Pi Importadora:
+          - Visão geral: poc/piimportadora/index.md
+          - Webhook e estados: poc/piimportadora/webhook-e-estados.md
+          - Tratamento com IA: poc/piimportadora/tratamento-com-ia.md
+          - Dados e dashboard: poc/piimportadora/dados-e-dashboard.md
       - Extração de dados - Pi Delivery:
           - Visão geral: poc/pidelivery/index.md
           - Engenharia reversa e bloqueios: poc/pidelivery/engenharia-reversa.md
