@@ -46,6 +46,7 @@ pi-lib/
 │   │   └── ...
 │   ├── poc/
 │   │   ├── pidelivery/
+│   │   ├── pieditais/
 │   │   └── piimportadora.md
 │   ├── img/
 │   └── stylesheets/
@@ -78,6 +79,7 @@ docs/
 │   └── docker.md
 └── poc/
     ├── pidelivery/
+    ├── pieditais/
     └── piimportadora.md
 ```
 
@@ -212,6 +214,7 @@ docs/
 │
 └── poc/
     ├── pidelivery/
+    ├── pieditais/
     └── piimportadora.md
 ```
 

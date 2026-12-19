@@ -22,7 +22,7 @@ Cada guia funciona sozinho. Procure pelo tema na **busca**, no topo da página, 
 | Usar IA em um projeto | [Como escolher a solução](aprofundamento/ia/escolher-a-solucao.md) |
 | Trabalhar em equipe no código | [Git](tools/git.md) e [GitHub](tools/github.md) |
 | Testar código sem instalar nada | [Notebooks Jupyter no Colab](tools/jupyter-notebook.md) |
-| Ver exemplos de projetos | [Chatbot Pi Importadora](poc/piimportadora.md) e [extração de dados Pi Delivery](poc/pidelivery/index.md) |
+| Ver exemplos de projetos | [Chatbot Pi Importadora](poc/piimportadora.md) , [extração de dados Pi Delivery](poc/pidelivery/index.md) e [automação de documentos Pi Editais](poc/pieditais/index.md) |
 
 ---
 
