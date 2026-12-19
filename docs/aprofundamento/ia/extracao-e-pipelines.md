@@ -229,5 +229,5 @@ Para buscar mais: *structured extraction*, *LLM vs regex extraction*, *hybrid ex
 ## Veja também
 
 - [Fundamentos de LLM](fundamentos-de-llm.md#saida-estruturada-do-texto-para-o-codigo): validação da saída.
-- [Extração iFood e Mitmproxy](../../poc/ifood-scraping.md): outra coleta feita na Pi Júnior.
+- [Extração de dados: Pi Delivery](../../poc/pidelivery/index.md): coleta, ETL e classificação com LLM feitas na Pi Júnior.
 - [Chrome DevTools](../../tools/devtools.md): encontrar as requisições de uma página.

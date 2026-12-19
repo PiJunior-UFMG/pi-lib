@@ -45,7 +45,7 @@ pi-lib/
 │   │   ├── github.md
 │   │   └── ...
 │   ├── poc/
-│   │   ├── ifood-scraping.md
+│   │   ├── pidelivery/
 │   │   └── piimportadora.md
 │   ├── img/
 │   └── stylesheets/
@@ -77,7 +77,7 @@ docs/
 │   ├── github.md
 │   └── docker.md
 └── poc/
-    ├── ifood-scraping.md
+    ├── pidelivery/
     └── piimportadora.md
 ```
 
@@ -211,7 +211,7 @@ docs/
 │   └── python-uv.md
 │
 └── poc/
-    ├── ifood-scraping.md
+    ├── pidelivery/
     └── piimportadora.md
 ```
 

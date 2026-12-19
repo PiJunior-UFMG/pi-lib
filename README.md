@@ -24,7 +24,7 @@ O projeto existe para preservar conhecimento entre semestres, acelerar o onboard
 | Documentação | Manual de MkDocs, estrutura de pastas, navegação, imagens e publicação. |
 | Inteligência artificial | Engenharia de contexto, skills e agentes com LLMs no dia a dia da Pi Júnior. |
 | Aprofundamento | Guias independentes de IA (fundamentos, extração, RAG, memória, agentes, arquitetura de assistentes, ranking, operação, avaliação e testes) e de Dados (introdução, Pandas, visualização, probabilidade, amostragem, intervalos de confiança, testes de hipótese e um estudo de caso completo). |
-| Projetos conceito | Chatbot Pi Importadora e extração/processamento de dados do iFood com Mitmproxy. |
+| Projetos conceito | Chatbot Pi Importadora e extração/processamento de dados com IA (Pi Delivery). |
 | Site publicado | Versão navegável da documentação em [pijunior-ufmg.github.io/pi-lib](https://pijunior-ufmg.github.io/pi-lib/). |
 
 ## Uso e importância
