@@ -105,6 +105,7 @@ nav:
           - Docker: tools/docker.md
           - Docker Compose: tools/docker-compose.md
           - Docker Hub: tools/dockerhub.md
+          - "GitHub Actions: CI, testes e deploy": tools/github-actions.md
       - Desenvolvimento e depuração:
           - WSL no Windows: tools/wsl-windows.md
           - Terminal Bash: tools/terminal-bash.md
