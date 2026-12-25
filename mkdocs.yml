@@ -95,10 +95,12 @@ nav:
       - "Desenvolvimento Web: JavaScript": fundamentos/javascript.md
       - "Estatística: R": fundamentos/r.md
   - Ferramentas:
+      - "Comece aqui: guia visual de instalação": tools/instalacao-visual.md
       - Versionamento e colaboração:
           - "Git: Fundamentos": tools/git.md
           - "Conectar ao GitHub (SSH e HTTPS)": tools/conexao-HTTPS-vs-SSH.md
           - "GitHub: Colaboração e Code Review": tools/github.md
+          - Como entregar uma atividade do trainee: tools/como-entregar.md
       - Contêineres e deploy:
           - Docker: tools/docker.md
           - Docker Compose: tools/docker-compose.md

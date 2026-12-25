@@ -1,5 +1,8 @@
 # Ambientes Virtuais Python e uv
 
+!!! tip "Só quer instalar?"
+    Siga a [etapa deste assunto no guia visual](instalacao-visual.md#7-python-com-uv), com um print por passo. Esta página traz a explicação completa.
+
 ## 1. Introdução
 
 O Python é uma linguagem de programação amplamente utilizada no desenvolvimento de aplicações, automação de tarefas, análise de dados e inteligência artificial. Durante o desenvolvimento de projetos, é comum utilizar bibliotecas externas que oferecem funcionalidades adicionais, evitando a necessidade de implementar tudo do zero.
