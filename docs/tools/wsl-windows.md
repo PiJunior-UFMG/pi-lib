@@ -1,5 +1,8 @@
 # WSL no Windows: um ambiente Linux integrado ao terminal e ao VS Code
 
+!!! tip "Só quer instalar?"
+    Siga a [etapa deste assunto no guia visual](instalacao-visual.md#1-wsl-so-no-windows), com um print por passo. Esta página traz a explicação completa.
+
 !!! info "Para quem é este guia"
     Para trainees e membros da Pi Júnior que usam **Windows 10 ou 11** e querem desenvolver em um
     ambiente Linux sem precisar de outro computador, de dual boot ou de uma máquina virtual completa.

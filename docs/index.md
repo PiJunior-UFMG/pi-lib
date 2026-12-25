@@ -15,7 +15,8 @@ Cada guia funciona sozinho. Procure pelo tema na **busca**, no topo da página, 
 
 | Quero... | Vá para |
 |---|---|
-| Preparar meu computador | [Comece por aqui](#comece-por-aqui) |
+| Preparar meu computador | [Guia visual de instalação](tools/instalacao-visual.md) |
+| Entregar uma atividade do trainee | [Como entregar](tools/como-entregar.md) |
 | Aprender a programar | [Lógica de Programação](fundamentos/logica-programacao.md) e [Python](fundamentos/python.md) |
 | Criar uma página web | [HTML e CSS](fundamentos/html-css.md) e [JavaScript](fundamentos/javascript.md) |
 | Analisar dados | [Guias de Dados](aprofundamento/dados/index.md) e [R](fundamentos/r.md) |
@@ -37,7 +38,7 @@ Cada guia funciona sozinho. Procure pelo tema na **busca**, no topo da página, 
 
 ## Comece por aqui
 
-Primeira vez na Pi lib? Prepare seu computador nesta ordem:
+Primeira vez na Pi lib? Prepare seu computador nesta ordem. O [guia visual de instalação](tools/instalacao-visual.md) mostra as oito etapas em uma página só, com um print por passo; os guias abaixo trazem os detalhes.
 
 1. **[WSL](tools/wsl-windows.md)**: obrigatório para quem usa Windows. Em Linux ou macOS, pule esta etapa.
 2. **[Terminal Bash](tools/terminal-bash.md)**: até a seção 4.2.

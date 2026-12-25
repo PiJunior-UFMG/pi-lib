@@ -1,5 +1,8 @@
 # VS Code: configuração para o trainee
 
+!!! tip "Só quer instalar?"
+    Siga a [etapa deste assunto no guia visual](instalacao-visual.md#3-vs-code), com um print por passo. Esta página traz a explicação completa.
+
 !!! info "Para quem é este guia"
     Para trainees e membros da Pi Júnior que vão preparar o editor usado em todas as trilhas.
 

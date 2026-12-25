@@ -1,5 +1,8 @@
 # Conectar ao GitHub (SSH e HTTPS)
 
+!!! tip "Só quer instalar?"
+    Siga a [etapa deste assunto no guia visual](instalacao-visual.md#5-chave-ssh-no-github), com um print por passo. Esta página traz a explicação completa.
+
 Para enviar código, o GitHub precisa saber quem você é. A senha da conta **não funciona** no terminal: usa-se uma **chave SSH** ou um **token**, com HTTPS.
 
 **Na Pi Júnior, use SSH.** A configuração é feita uma vez por computador e leva cerca de 5 minutos.
