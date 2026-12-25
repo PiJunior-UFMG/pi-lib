@@ -263,7 +263,7 @@ Abra <http://localhost:8080>:
 Para desligar, rode `docker compose down`. Se algo falhar, veja [desafios comuns do Docker](docker.md#6-desafios-comuns-e-solucoes).
 
 !!! success "Nivelamento concluído"
-    Se a página abriu e o seu PR do pi-treino aparece como **Merged**, comece a trilha de [Git](https://pijunior-trainee.github.io/trainee-git/), a primeira da semana 1.
+    Se a página abriu e o seu PR do pi-treino aparece como **Merged**, comece a primeira trilha da [jornada](https://github.com/Pijunior-TRAINEE#nossa-jornada). Para enviar os módulos, veja [como entregar](como-entregar.md).
 
 ---
 

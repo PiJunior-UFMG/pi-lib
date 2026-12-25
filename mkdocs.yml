@@ -100,6 +100,7 @@ nav:
           - "Git: Fundamentos": tools/git.md
           - "Conectar ao GitHub (SSH e HTTPS)": tools/conexao-HTTPS-vs-SSH.md
           - "GitHub: Colaboração e Code Review": tools/github.md
+          - Como entregar uma atividade do trainee: tools/como-entregar.md
       - Contêineres e deploy:
           - Docker: tools/docker.md
           - Docker Compose: tools/docker-compose.md
