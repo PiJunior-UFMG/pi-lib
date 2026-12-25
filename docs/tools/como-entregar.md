@@ -1,6 +1,6 @@
 # Como entregar uma atividade do trainee
 
-O caminho da entrega é o mesmo em todas as trilhas do trainee: a sua cópia do repositório, uma branch por módulo e um Pull Request. Este guia mostra o passo a passo, o modelo da nota e como ela é avaliada.
+O caminho da entrega é o mesmo em todas as trilhas do trainee: a sua cópia do repositório, uma branch por módulo e um Pull Request. Este guia mostra o passo a passo, o modelo da nota e como é o retorno.
 
 Nos comandos, troque:
 
@@ -70,6 +70,13 @@ git commit -m "feat(<trilha>-mXX): adiciona entrega do módulo XX"
 git push -u origin feat/<trilha>-mXX-<seu-nome>
 ```
 
+??? info "Quando um módulo continua o anterior"
+    Em algumas trilhas, como IA e parte de Web, um módulo usa o código do módulo de antes. Nesse caso, crie a branch nova a partir da anterior, e não de `upstream/main`:
+
+    ```bash
+    git switch -c feat/<trilha>-m02-<seu-nome> feat/<trilha>-m01-<seu-nome>
+    ```
+
 Por fim, abra o seu fork no GitHub, clique em **Compare & pull request**, confira se o destino é a `main` do repositório oficial, em `Pijunior-TRAINEE`, e preencha o modelo que aparece na tela.
 
 ![Tela de abertura do PR: base, para onde vai, e head, de onde vem](../img/entrega/gh-13-base-e-origem.png)
@@ -106,7 +113,7 @@ entregas/<seu-nome>/<trilha>/modulo-XX/
 Os arquivos da entrega são criados por você: não há nada pronto para baixar. O `README.md` explica, em passos, como outra pessoa repete o que você fez e, se houver código, como rodar com `uv run`. O `.gitkeep` só serve para versionar uma pasta vazia e pode sair quando ela tiver arquivos.
 
 !!! tip "Guardar a saída de um comando"
-    Use `>`. Exemplo: `git log --oneline > historico.txt`.
+    Use `>`. Exemplo: `git log --oneline > historico.txt`. Se o desafio pedir um histórico Git, guarde a saída de `git log --graph --oneline --all` ou publique o repositório à parte e coloque o link na nota.
 
 ---
 
@@ -198,15 +205,22 @@ O que ainda não está claro para mim.
 
 ---
 
-## 4. Como a nota é avaliada
+## 4. Como é o retorno
 
-| Critério | Em desenvolvimento | Adequado | Excelente |
-|---|---|---|---|
-| **Funciona** | Não atende aos critérios de pronto | Atende aos critérios de pronto | Atende e trata casos especiais |
-| **Entendimento** | Descreve *o que* fez | Explica *por que* fez | Compara alternativas e justifica a escolha |
-| **Pesquisa** | Sem fontes ou fontes fracas | Fontes relevantes citadas | Fontes variadas, comparadas e testadas |
-| **Documentação** | Difícil de reproduzir | Outra pessoa consegue reproduzir | Clara, organizada e com erros e aprendizados |
-| **Autonomia** | Dependeu de ajuda para avançar | Pediu ajuda depois de tentar e registrar o que tentou | Resolveu sozinho e ajudou outros |
+Não há nota numérica. Quem corrige olha a **completude** da entrega e deixa **comentários** sobre pontos específicos, como uma decisão bem justificada ou um erro que passou despercebido.
+
+Antes de abrir o Pull Request, confira se a entrega está completa:
+
+- [ ] Os critérios de pronto do desafio foram atendidos.
+- [ ] A nota segue o modelo, com o que deu errado e a resposta à pergunta de pesquisa, com fontes.
+- [ ] O `README.md` explica como reproduzir, e você conseguiu seguir os passos do zero.
+- [ ] Só há mudanças na sua pasta, em `entregas/`.
+- [ ] Não há senhas, chaves nem uma pasta `.git` na entrega.
+
+Faltou algo? O comentário aponta o trecho, explica o motivo e sugere um caminho. Ajuste na mesma branch e envie de novo: o PR se atualiza sozinho.
+
+!!! tip "Dúvida não conta contra você"
+    Registrar na nota o que não ficou claro mostra reflexão. A sua nota só vira material de consulta para outras turmas com a sua autorização.
 
 ---
 
