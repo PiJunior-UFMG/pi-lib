@@ -95,6 +95,7 @@ nav:
       - "Desenvolvimento Web: JavaScript": fundamentos/javascript.md
       - "Estatística: R": fundamentos/r.md
   - Ferramentas:
+      - "Comece aqui: guia visual de instalação": tools/instalacao-visual.md
       - Versionamento e colaboração:
           - "Git: Fundamentos": tools/git.md
           - "Conectar ao GitHub (SSH e HTTPS)": tools/conexao-HTTPS-vs-SSH.md

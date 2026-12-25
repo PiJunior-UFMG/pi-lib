@@ -1,5 +1,8 @@
 # Docker
 
+!!! tip "Só quer instalar?"
+    Siga a [etapa deste assunto no guia visual](instalacao-visual.md#8-docker), com um print por passo. Esta página traz a explicação completa.
+
 O Docker é uma plataforma de virtualização de nível de sistema
 operacional projetada para criar, implantar e gerenciar aplicações
 dentro de ambientes isolados conhecidos como containers. Seu principal

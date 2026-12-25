@@ -1,5 +1,8 @@
 # Git: Fundamentos
 
+!!! tip "Só quer instalar?"
+    Siga a [etapa deste assunto no guia visual](instalacao-visual.md#4-git), com um print por passo. Esta página traz a explicação completa.
+
 Este documento estabelece os conceitos fundamentais e a operação prática do sistema de controle de versão **Git** na **Pi Júnior**. Ele aborda o rastreamento local de alterações, a criação de repositórios, o registro de histórico por meio de *commits*, o isolamento de tarefas em *branches* e a resolução básica de conflitos.
 
 Na organização, esta documentação resolve problemas críticos de perda de código, dificuldade de auditoria de falhas em projetos (como *scrapers* e *chatbots*), sobrescrita acidental de trabalho em equipe e exposição de dados sensíveis no histórico de versões.
